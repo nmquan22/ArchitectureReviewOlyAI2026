@@ -4,7 +4,7 @@
 
 ## 1. Bài toán và hợp đồng dữ liệu
 
-InputsourceIDs, outputtargetIDs có độ dài khác. Ví dụ translation, transliteration hoặc sửa chuỗi. CóBOS/EOS/PAD; train dùng teacherforcing, inference phải tự sinh. Không cần LLM lớn để học kiến trúc này.
+Input source IDs, output target IDs có độ dài khác. Ví dụ translation, transliteration hoặc sửa chuỗi. Có BOS/EOS/PAD; train dùng teacher forcing, inference phải tự sinh. Không cần LLM lớn để học kiến trúc này.
 
 ## 2. Từ baseline tới nâng cấp: tại sao cần bước kế tiếp?
 
@@ -18,13 +18,11 @@ Các bước là lộ trình thử nghiệm đề xuất, không phải khẳng 
 
 ## 3. Kiến trúc: theo dấu tensor
 
-![Sơ đồ kiến trúc Sequence generation: encoder–decoder RNN và attention](../../docs/assets/diagrams/nlp-24.svg)
-
-EncoderBiGRU/BiLSTM tạo memory[B,S,D]. Decoderstatequery attention lênmemory để cócontext, concat vớitargetembedding/state rồi ra vocabularylogits. AdditiveBahdanauattention dùngMLP score trênquery+key; dot-product dùng phép tích. Train target shift đúng, không cho decoder labelcùng vị trí làm input mà không shift. Code dưới minh họa một bước attention generation, không full trainloop/inference.
+Encoder BiGRU/BiLSTM tạo memory [B,S,D]. Decoder state làm query attention lên memory để lấy context, kết hợp target embedding/state rồi qua vocabulary head. Additive Bahdanau attention dùng MLP score trên query và key; dot-product dùng phép tích. Train target phải shift đúng, tránh cho decoder nhìn nhãn cùng vị trí. Code minh họa một bước attention generation, chưa có full training/inference loop.
 
 ## 4. Loss, decoding và metric
 
-TokenCE ignorePAD. Metric BLEU/chrF/CER/exactmatch theo đề, decodedtext không chứa specialtokens. Teacher-forced tokenaccuracy chưa đo exposureerror. Sourcepadding mask trướcsoftmax; attentiontoPAD làmcontext nhiễu.
+Token CE bỏ qua PAD. Metric BLEU, chrF, CER hoặc exact match theo đề; decoded text không chứa special tokens. Teacher-forced token accuracy chưa đo lỗi prefix khi tự sinh. Source padding phải mask trước softmax để không đưa PAD vào attention context.
 
 ## 5. Code thư viện: ví dụ nhỏ chạy độc lập
 
@@ -49,7 +47,7 @@ print(tuple(z.shape),float(loss.detach()))
 
 ## 6. Thử nghiệm trong ngân sách 5 giờ
 
-Copybaseline hoặc editdistance rule cho task gầnidentity. Train smallGRU+attention trướcT 5 scratch nếu data ít. SocharvsBPE theo alphabet/outputconstraints. Chấmgreedy sau mỗiepoch để thấyend-to-end sớm.
+Dùng copy baseline hoặc edit rules khi task gần identity. Train GRU+attention nhỏ trước T5 scratch nếu dữ liệu ít. So char và BPE dựa alphabet và output constraints. Chấm greedy sau mỗi epoch để thấy kết quả end-to-end sớm.
 
 ## 7. Chẩn đoán failure mode
 

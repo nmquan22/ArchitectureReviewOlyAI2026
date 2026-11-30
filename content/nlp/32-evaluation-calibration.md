@@ -12,7 +12,7 @@ Metric là định nghĩa thành công của đề, split là mô phỏng test. 
 | --- | --- | --- | --- |
 | 1 | Một random split | Có thể leakage nguồn, agent, template hoặc document. | Group/stratified split phù hợp deployment. |
 | 2 | Model logits → argmax0.5 | Threshold/calibration chưa phù hợp metric. | Tune held-out/OOF decisions và lưu raw predictions. |
-| 3 | Nhiều experiments | Chọnmaxvalquánhiềulầntạooverfitvalidation. | Giới hạnsearch,báocáoseedsvàgiữfinalholdoutnếuđủdata. |
+| 3 | Nhiều experiments | Chọn điểm val cao nhất sau quá nhiều lần thử có thể overfit validation. | Giới hạn search, báo kết quả nhiều seeds và giữ final holdout nếu đủ dữ liệu. |
 
 Các bước là lộ trình thử nghiệm đề xuất, không phải khẳng định mô hình sau luôn thắng mô hình trước. Đo cùng split, cùng ngân sách thời gian; phần giải thích thực hành dưới đây là phân tích thiết kế cho ôn thi.
 

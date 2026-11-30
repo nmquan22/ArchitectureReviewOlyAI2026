@@ -24,7 +24,7 @@ BM25 cân bằngTF saturation và documentlength; TF-IDF không giống hệt BM
 
 ## 4. Loss, decoding và metric
 
-Recall@K ởretrieve,MRR/nDCG@K hoặc accuracy ởrerank tùy task. BinaryBCE hoặc pairwise/listwise rankingloss. Báo tổnglatency gồm tokenize và encoding. Code dưới là TF-IDF retrieval, không giả làm BM25 implementation.
+Recall@K ởretrieve,MRR/nDCG@K hoặc accuracy ởrerank tùy task. BinaryBCE hoặc pairwise/listwise rankingloss. Báo tổnglatency gồm tokenize và encoding. Code dưới là TF-IDF retrieval; công thức BM25 được mô tả riêng.
 
 ## 5. Code thư viện: ví dụ nhỏ chạy độc lập
 

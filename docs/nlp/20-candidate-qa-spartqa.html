@@ -42,7 +42,7 @@
 <p><img alt="Sơ đồ kiến trúc Candidate QA và SpartQA: chọn vật thay vì sinh token vocab" src="../assets/diagrams/nlp-20.svg" /></p>
 <p>Encoder(story,question) trả token states, gather các mention của từng entity rồi pool thành[B,M,D]. Question vector làmquery; score_i=MLP([q,e_i,q⊙e_i,…]). Mask padded candidates trước softmax. Candidate order không nên là shortcut: shuffle train và đảo order khi kiểm thử tính equivariance. Yes/no dùng 3 class nếu task cóunknown, không ép thành binary khi annotation chounknown. Một encoder có thể có nhiềuhead routes theo question type.</p>
 <h2 id="4-loss-decoding-va-metric">4. Loss, decoding và metric</h2>
-<p>CE nếu chọn một object, BCE nếu chọn nhiều objects. Candidate recall cần đo trước accuracy: entity chưa được tạo thành candidate thì không chọn được. Không cần LMhead vocab chỉ để xuất tên vật đã có trong input; map candidateID về original answer string.</p>
+<p>CE nếu chọn một object, BCE nếu chọn nhiều objects. Candidate recall cần đo trước accuracy: entity chưa được tạo thành candidate thì không chọn được. Không cần LMhead vocab chỉ để xuất tên vật đã có trong input; map candidate ID về original answer string.</p>
 <h2 id="5-code-thu-vien-vi-du-nho-chay-oc-lap">5. Code thư viện: ví dụ nhỏ chạy độc lập</h2>
 <p>Chạy từ thư mục repo: <code>python examples/nlp/20-candidate-qa-spartqa.py</code>. Tensor tổng hợp dùng để kiểm tra API, shape và phép tính; kết quả in ra không phải chất lượng trên dữ liệu thật. Ví dụ tối giản có thể lược decoder hoặc head phụ; phạm vi được ghi trong code và phần phân tích.</p>
 <pre><code class="language-python">import torch

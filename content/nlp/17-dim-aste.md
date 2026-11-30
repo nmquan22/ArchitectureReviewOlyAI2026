@@ -10,7 +10,7 @@ Output tập(A,O,VA): model phải tìm đúng hai spans, liên kết đúng và
 
 | Bước | Thiết kế | Lỗi hoặc giới hạn cần giải quyết | Động cơ của bước tiếp |
 | --- | --- | --- | --- |
-| 1 | Predict VA toàn câu | Không biết target và không xuất được nhiều tuple. | Extract aspect/opinion rồi pair VA head. |
+| 1 | Dự đoán VA toàn câu | Không biết target và không xuất được nhiều tuple. | Extract aspect/opinion rồi pair VA head. |
 | 2 | Pipeline BIO→pair→VA | Boundary/link errors lan truyền, VA tốt không cứu tuple sai. | Shared encoder, joint loss và candidate pair representation. |
 | 3 | Joint pair VA | Nhiều negative pairs không có VA hợp lệ. | Tách relation existence và masked regression trên positive pairs. |
 

@@ -42,7 +42,7 @@
 <p><img alt="Sơ đồ kiến trúc Retrieval → reranking: BM25, dense search và upper-bound recall" src="../assets/diagrams/nlp-23.svg" /></p>
 <p>BM25 cân bằngTF saturation và documentlength; TF-IDF không giống hệt BM25. Reciprocal Rank Fusion dùng tổng1/(k+rank) để kết hợp ranking mà không đòi score calibration. Cross-encoder[q SEP doc]→relevance score học tương tác token. Hard negatives từretrieval thật làmtraining gầninference; random negatives dễ có thể cho val giả đẹp. Data split cần giữqueries/docs liên quan đúng theo kịch bản triển khai.</p>
 <h2 id="4-loss-decoding-va-metric">4. Loss, decoding và metric</h2>
-<p>Recall@K ởretrieve,MRR/nDCG@K hoặc accuracy ởrerank tùy task. BinaryBCE hoặc pairwise/listwise rankingloss. Báo tổnglatency gồm tokenize và encoding. Code dưới là TF-IDF retrieval, không giả làm BM25 implementation.</p>
+<p>Recall@K ởretrieve,MRR/nDCG@K hoặc accuracy ởrerank tùy task. BinaryBCE hoặc pairwise/listwise rankingloss. Báo tổnglatency gồm tokenize và encoding. Code dưới là TF-IDF retrieval; công thức BM25 được mô tả riêng.</p>
 <h2 id="5-code-thu-vien-vi-du-nho-chay-oc-lap">5. Code thư viện: ví dụ nhỏ chạy độc lập</h2>
 <p>Chạy từ thư mục repo: <code>python examples/nlp/23-retrieval-reranking.py</code>. Tensor tổng hợp dùng để kiểm tra API, shape và phép tính; kết quả in ra không phải chất lượng trên dữ liệu thật. Ví dụ tối giản có thể lược decoder hoặc head phụ; phạm vi được ghi trong code và phần phân tích.</p>
 <pre><code class="language-python">from sklearn.feature_extraction.text import TfidfVectorizer

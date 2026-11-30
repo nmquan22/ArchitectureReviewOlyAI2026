@@ -42,7 +42,7 @@
 <p><img alt="Sơ đồ kiến trúc Semantic similarity: bi-encoder và contrastive sentence embeddings" src="../assets/diagrams/nlp-22.svg" /></p>
 <p>Shared encoder f, maskedpool,L 2 normalize→u,v. Similarity matrixS_ij=u_i·v_j/τ; diagonal làpositive trong demo. InfoNCE CE trên mỗi hàng học phân biệt positive vớiin-batch negatives. Nếu haiqueries cùng relevantdocument, coi off-diagonal lànegative tạo supervision sai; cần mask hoặcmulti-positive objective. Temperature nhỏ làm distribution sắc và gradient khó nếu labels nhiễu.</p>
 <h2 id="4-loss-decoding-va-metric">4. Loss, decoding và metric</h2>
-<p>Contrastive CE/triplet hoặc regression STS theo annotation. Retrieval dùngRecall@K,MRR,nDCG; STS dùngSpearman/Pearson theo task. Embeddingcosine calibration không tương đương xác suất relevance. Đánh giá identity/group split nếu pairs tạo từ cùng câu.</p>
+<p>Contrastive CE/triplet hoặc regression STS theo annotation. Retrieval dùngRecall@K, MRR, nDCG; STS dùngSpearman/Pearson theo task. Embeddingcosine calibration không tương đương xác suất relevance. Đánh giá identity/group split nếu pairs tạo từ cùng câu.</p>
 <h2 id="5-code-thu-vien-vi-du-nho-chay-oc-lap">5. Code thư viện: ví dụ nhỏ chạy độc lập</h2>
 <p>Chạy từ thư mục repo: <code>python examples/nlp/22-sentence-contrastive.py</code>. Tensor tổng hợp dùng để kiểm tra API, shape và phép tính; kết quả in ra không phải chất lượng trên dữ liệu thật. Ví dụ tối giản có thể lược decoder hoặc head phụ; phạm vi được ghi trong code và phần phân tích.</p>
 <pre><code class="language-python">import torch

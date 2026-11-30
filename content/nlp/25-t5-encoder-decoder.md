@@ -4,7 +4,7 @@
 
 ## 1. Bài toán và hợp đồng dữ liệu
 
-Encoder đọc toàn source; decoder nhận target prefix và cross-attend vào encoder memory. T5 là một kiến trúc và recipe pretraining; T 5 ForConditionalGeneration(config) là random model, khác from_pretrained. Dùng tokenizer của bạn với special IDs khớp config.
+Encoder đọc toàn source; decoder nhận target prefix và cross-attend vào encoder memory. T5 là một kiến trúc và recipe pretraining; T5 ForConditionalGeneration(config) là random model, khác from_pretrained. Dùng tokenizer của bạn với special IDs khớp config.
 
 ## 2. Từ baseline tới nâng cấp: tại sao cần bước kế tiếp?
 

@@ -24,7 +24,7 @@ Shared encoder f, maskedpool,L 2 normalize→u,v. Similarity matrixS_ij=u_i·v_j
 
 ## 4. Loss, decoding và metric
 
-Contrastive CE/triplet hoặc regression STS theo annotation. Retrieval dùngRecall@K,MRR,nDCG; STS dùngSpearman/Pearson theo task. Embeddingcosine calibration không tương đương xác suất relevance. Đánh giá identity/group split nếu pairs tạo từ cùng câu.
+Contrastive CE/triplet hoặc regression STS theo annotation. Retrieval dùngRecall@K, MRR, nDCG; STS dùngSpearman/Pearson theo task. Embeddingcosine calibration không tương đương xác suất relevance. Đánh giá identity/group split nếu pairs tạo từ cùng câu.
 
 ## 5. Code thư viện: ví dụ nhỏ chạy độc lập
 

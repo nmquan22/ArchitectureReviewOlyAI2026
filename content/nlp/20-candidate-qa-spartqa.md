@@ -24,7 +24,7 @@ Encoder(story,question) trả token states, gather các mention của từng ent
 
 ## 4. Loss, decoding và metric
 
-CE nếu chọn một object, BCE nếu chọn nhiều objects. Candidate recall cần đo trước accuracy: entity chưa được tạo thành candidate thì không chọn được. Không cần LMhead vocab chỉ để xuất tên vật đã có trong input; map candidateID về original answer string.
+CE nếu chọn một object, BCE nếu chọn nhiều objects. Candidate recall cần đo trước accuracy: entity chưa được tạo thành candidate thì không chọn được. Không cần LMhead vocab chỉ để xuất tên vật đã có trong input; map candidate ID về original answer string.
 
 ## 5. Code thư viện: ví dụ nhỏ chạy độc lập
 

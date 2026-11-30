@@ -5,7 +5,7 @@
 <p>NLP-25 · Generation · Ưu tiên A · Huấn luyện từ đầu nếu đề cấm checkpoint.</p>
 </blockquote>
 <h2 id="1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</h2>
-<p>Encoder đọc toàn source; decoder nhận target prefix và cross-attend vào encoder memory. T5 là một kiến trúc và recipe pretraining; T 5 ForConditionalGeneration(config) là random model, khác from_pretrained. Dùng tokenizer của bạn với special IDs khớp config.</p>
+<p>Encoder đọc toàn source; decoder nhận target prefix và cross-attend vào encoder memory. T5 là một kiến trúc và recipe pretraining; T5 ForConditionalGeneration(config) là random model, khác from_pretrained. Dùng tokenizer của bạn với special IDs khớp config.</p>
 <h2 id="2-tu-baseline-toi-nang-cap-tai-sao-can-buoc-ke-tiep">2. Từ baseline tới nâng cấp: tại sao cần bước kế tiếp?</h2>
 <table>
 <thead>
