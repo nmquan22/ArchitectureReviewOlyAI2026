@@ -1,0 +1,8 @@
+# Versions used for the 200 CPU mechanism/API checks.
+# Install CPU torch/torchvision wheels first when GPU support is unnecessary.
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.51.3
+numpy==2.3.5
+scipy==1.17.0
+Markdown==3.7

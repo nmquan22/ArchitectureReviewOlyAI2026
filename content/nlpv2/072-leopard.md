@@ -18,7 +18,7 @@ Encode support texts, class-conditioned aggregation/generator tạo output weigh
 (w_c,b_c)=g_\phi(\{h(x):y=c\}),\quad \theta^\prime=\theta-\alpha\nabla_\theta L_{support},\quad L_{meta}=L_{query}(\theta^\prime)
 ```
 
-Support/query leakage và source-target task overlap làm gains giả. Few-shot class imbalance thay quality generated head. Meta-training resources lớn hơn target fine-tuning, cần report. Lab class prototypes generating head là simplified interface, không LEOPARD full met a-gradient.
+Support/query leakage và source-target task overlap làm gains giả. Few-shot class imbalance thay quality generated head. Meta-training resources lớn hơn target fine-tuning, cần report. Lab class prototypes generating head là simplified interface, không LEOPARD full meta-gradient.
 
 ## Đọc hình gốc trong paper
 

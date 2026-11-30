@@ -1,0 +1,10 @@
+{
+  "equations_checked": 200,
+  "search": "accent/case parity",
+  "progress": "toggle and persistence",
+  "theme": "toggle",
+  "menu": "open/escape",
+  "figures": "dialog source and close",
+  "code": "copy button exists",
+  "scope": "JSDOM functional checks and KaTeX syntax; no pixel/browser-layout claim"
+}
