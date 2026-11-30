@@ -1,0 +1,13 @@
+# Python 3.10+; install a matching torch/torchvision wheel for your GPU first.
+torch==2.6.0
+torchvision==0.21.0
+transformers==4.51.3
+tokenizers==0.21.1
+segmentation-models-pytorch==0.5.0
+timm==1.0.15
+scikit-learn==1.6.1
+scipy==1.15.2
+scikit-image==0.25.2
+pytorch-crf==0.7.2
+seqeval==1.2.2
+Markdown==3.7

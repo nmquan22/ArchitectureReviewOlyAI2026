@@ -1,0 +1,455 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "results": [
+    {
+      "path": "examples/nlp/01-tfidf-linear.py",
+      "ok": true,
+      "seconds": 1.1,
+      "stdout": "[[0.4077846404643285, 0.5922153595356715], [0.6014806274268019, 0.39851937257319814]]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/02-tokenization.py",
+      "ok": true,
+      "seconds": 0.04,
+      "stdout": "[('battery', (0, 7)), ('life', (8, 12)), ('is', (13, 15)), ('good', (16, 20))]\nvocab 44",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/03-embedding-pooling.py",
+      "ok": true,
+      "seconds": 1.5,
+      "stdout": "(2, 16) 1.2101455926895142",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/04-textcnn.py",
+      "ok": true,
+      "seconds": 1.34,
+      "stdout": "(2, 3) 1.4869602918624878",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/05-bilstm-attention.py",
+      "ok": true,
+      "seconds": 1.32,
+      "stdout": "(2, 4, 48) 1.143710732460022",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/06-transformer-scratch.py",
+      "ok": true,
+      "seconds": 3.9,
+      "stdout": "(2, 5, 32) (2, 32)",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/07-encoder-heads.py",
+      "ok": true,
+      "seconds": 1.17,
+      "stdout": "sentence (2, 3) token (2, 6, 5) reg (2, 2)",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/08-sentence-pair-nli.py",
+      "ok": true,
+      "seconds": 4.0,
+      "stdout": "1.103438138961792",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/09-ner-bio.py",
+      "ok": true,
+      "seconds": 3.61,
+      "stdout": "1.4783202409744263",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/10-crf.py",
+      "ok": true,
+      "seconds": 1.25,
+      "stdout": "[[2, 0, 3, 0], [1, 4]] 5.4762420654296875",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/11-span-ner.py",
+      "ok": true,
+      "seconds": 1.25,
+      "stdout": "candidates 21 loss 1.966401219367981",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/12-relation-extraction.py",
+      "ok": true,
+      "seconds": 1.3,
+      "stdout": "(2, 64) 1.5431135892868042",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/13-absa-target.py",
+      "ok": true,
+      "seconds": 1.3,
+      "stdout": "1.0925679206848145",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/14-aspect-opinion-extraction.py",
+      "ok": true,
+      "seconds": 1.17,
+      "stdout": "2.3957905769348145",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/15-aste-table.py",
+      "ok": true,
+      "seconds": 1.15,
+      "stdout": "(2, 6, 6, 4) 1.3870885372161865",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/16-dim-asr.py",
+      "ok": true,
+      "seconds": 1.2,
+      "stdout": "pred [[3.883472442626953, 3.4208974838256836], [5.136117935180664, 4.903670787811279], [4.923123836517334, 3.458771228790283], [3.4978256225585938, 4.840403079986572]] toy RMSE 2.86480975151062",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/17-dim-aste.py",
+      "ok": true,
+      "seconds": 1.19,
+      "stdout": "1.3448904752731323 positive pairs 3",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/18-dim-asqp.py",
+      "ok": true,
+      "seconds": 1.27,
+      "stdout": "valid category pairs [[2, 0], [2, 0], [2, 0], [1, 1]]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/19-extractive-qa.py",
+      "ok": true,
+      "seconds": 1.19,
+      "stdout": "[(5, 5), (4, 4)]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/20-candidate-qa-spartqa.py",
+      "ok": true,
+      "seconds": 1.23,
+      "stdout": "[0, 0] 0.8573758602142334",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/21-graph-multihop.py",
+      "ok": true,
+      "seconds": 1.19,
+      "stdout": "(3, 16) 0.1667100191116333",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/22-sentence-contrastive.py",
+      "ok": true,
+      "seconds": 1.22,
+      "stdout": "toy recall@1 1.0",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/23-retrieval-reranking.py",
+      "ok": true,
+      "seconds": 0.82,
+      "stdout": "retrieved [0, 3, 2, 1] RRF [0, 1, 2, 3]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/24-seq2seq-rnn.py",
+      "ok": true,
+      "seconds": 1.51,
+      "stdout": "(2, 40) 3.7202043533325195",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/25-t5-encoder-decoder.py",
+      "ok": true,
+      "seconds": 3.86,
+      "stdout": "4.226301193237305 [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]]",
+      "stderr": "Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`."
+    },
+    {
+      "path": "examples/nlp/26-decoder-only.py",
+      "ok": true,
+      "seconds": 3.75,
+      "stdout": "3.682623863220215 (1, 1, 40)",
+      "stderr": "`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`."
+    },
+    {
+      "path": "examples/nlp/27-decoding-ensemble.py",
+      "ok": true,
+      "seconds": 1.17,
+      "stdout": "mixture [[0.41517341136932373, 0.4900076687335968, 0.0, 0.09481893479824066]] next [1]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/28-cipher-correction.py",
+      "ok": true,
+      "seconds": 1.21,
+      "stdout": "3.45660138130188",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/29-hierarchical-food-hazard.py",
+      "ok": true,
+      "seconds": 1.15,
+      "stdout": "child [0, 1, 0, 2] parent [0, 0, 0, 1]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/30-long-documents.py",
+      "ok": true,
+      "seconds": 1.3,
+      "stdout": "(2, 32) 1.103402853012085",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/31-mlm-domain-pretraining.py",
+      "ok": true,
+      "seconds": 3.93,
+      "stdout": "3.6622090339660645",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/32-evaluation-calibration.py",
+      "ok": true,
+      "seconds": 1.89,
+      "stdout": "toy macro-F1 1.0 NLL 0.2797991931438446",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/01-classification-cnn.py",
+      "ok": true,
+      "seconds": 1.26,
+      "stdout": "logits (2, 4) loss 1.4364650249481201",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/02-resnet.py",
+      "ok": true,
+      "seconds": 2.38,
+      "stdout": "(2, 5) 1.8324626684188843",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/03-efficientnet-convnext.py",
+      "ok": true,
+      "seconds": 2.94,
+      "stdout": "efficientnet_b0 4011391 (1, 3)\nconvnext_tiny 27822435 (1, 3)",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/04-vit.py",
+      "ok": true,
+      "seconds": 2.04,
+      "stdout": "(2, 4) 1.3862943649291992",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/05-swin-fpn.py",
+      "ok": true,
+      "seconds": 2.14,
+      "stdout": "{'c2': (2, 64, 32, 32), 'c3': (2, 64, 16, 16), 'c4': (2, 64, 8, 8)}",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/06-multilabel-imbalance.py",
+      "ok": true,
+      "seconds": 1.22,
+      "stdout": "pos_weight [1.0, 3.0, 1.0] loss 0.8335615992546082",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/07-metric-learning.py",
+      "ok": true,
+      "seconds": 1.33,
+      "stdout": "[[2, 1, 0], [1, 0, 2], [2, 0, 1]] 0.35489144921302795",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/08-single-object-localization.py",
+      "ok": true,
+      "seconds": 2.24,
+      "stdout": "[[0.47786954045295715, 0.5004420280456543, 0.6276814937591553, 0.5221541523933411], [0.5065886378288269, 0.43080440163612366, 0.5746957659721375, 0.5075773596763611]] 2.1542787551879883",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/09-faster-rcnn.py",
+      "ok": true,
+      "seconds": 3.54,
+      "stdout": "{'loss_classifier': 1.3918853998184204, 'loss_box_reg': 0.3851809799671173, 'loss_objectness': 0.7316237092018127, 'loss_rpn_box_reg': 0.0044713797979056835}",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/10-retinanet.py",
+      "ok": true,
+      "seconds": 2.51,
+      "stdout": "RetinaNet 0.29028263688087463",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/11-fcos.py",
+      "ok": true,
+      "seconds": 2.46,
+      "stdout": "FCOS {'boxes': (11, 4), 'scores': (11,), 'labels': (11,)}",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/12-detr.py",
+      "ok": true,
+      "seconds": 2.32,
+      "stdout": "query→GT [(0, 0), (1, 1)]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/13-small-object.py",
+      "ok": true,
+      "seconds": 2.28,
+      "stdout": "global boxes [[40.0, 20.0, 70.0, 60.0], [40.0, 20.0, 70.0, 60.0]] kept [0]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/14-detection-evaluation.py",
+      "ok": true,
+      "seconds": 1.96,
+      "stdout": "IoU [[1.0, 0.680672287940979, 0.680672287940979], [0.680672287940979, 1.0, 1.0], [0.680672287940979, 1.0, 1.0]] class-aware keep [0, 2]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/15-semantic-fcn.py",
+      "ok": true,
+      "seconds": 1.14,
+      "stdout": "(2, 3, 64, 64) 1.109519362449646",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/16-unet.py",
+      "ok": true,
+      "seconds": 3.07,
+      "stdout": "(2, 1, 64, 64) 1.4154306650161743",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/17-fpn-deeplab.py",
+      "ok": true,
+      "seconds": 2.74,
+      "stdout": "(2, 1, 64, 64) 1.4461220502853394",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/18-segformer.py",
+      "ok": true,
+      "seconds": 3.5,
+      "stdout": "(2, 3, 64, 64) 1.1002073287963867",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/19-boundary-topology.py",
+      "ok": true,
+      "seconds": 1.13,
+      "stdout": "0.8604937195777893",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/20-watershed-instances.py",
+      "ok": true,
+      "seconds": 0.28,
+      "stdout": "components 1 watershed instances 2",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/21-mask-rcnn.py",
+      "ok": true,
+      "seconds": 2.69,
+      "stdout": "{'boxes': (5, 4), 'labels': (5,), 'scores': (5,), 'masks': (5, 1, 64, 64)}",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/22-mask-queries-panoptic.py",
+      "ok": true,
+      "seconds": 1.22,
+      "stdout": "(2, 5, 16, 16) 2.1531028747558594",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/23-keypoints.py",
+      "ok": true,
+      "seconds": 1.13,
+      "stdout": "[[[0, 15], [2, 12], [10, 11]], [[5, 8], [7, 0], [6, 0]]] 0.3572322428226471",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/24-ocr-text-detection.py",
+      "ok": true,
+      "seconds": 1.1,
+      "stdout": "2.414623975753784",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/25-ocr-crnn-ctc.py",
+      "ok": true,
+      "seconds": 1.16,
+      "stdout": "(12, 2, 8) 7.7013373374938965",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/26-ocr-attention.py",
+      "ok": true,
+      "seconds": 1.4,
+      "stdout": "(2, 4, 20) 3.20184326171875",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/27-tracking.py",
+      "ok": true,
+      "seconds": 2.34,
+      "stdout": "track→detection [(0, 1), (1, 0)]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/28-video-action.py",
+      "ok": true,
+      "seconds": 1.14,
+      "stdout": "(2, 5, 16) 1.3679965734481812",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/29-ssl-byol.py",
+      "ok": true,
+      "seconds": 1.88,
+      "stdout": "1.9712591171264648",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/30-pseudo-labeling.py",
+      "ok": true,
+      "seconds": 1.21,
+      "stdout": "coverage 0.3333333432674408 loss 1.3105511665344238",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/31-restoration-super-resolution.py",
+      "ok": true,
+      "seconds": 1.16,
+      "stdout": "(2, 3, 32, 32) 0.33917155861854553",
+      "stderr": ""
+    },
+    {
+      "path": "examples/vision/32-multimodal-robot.py",
+      "ok": true,
+      "seconds": 1.22,
+      "stdout": "(2, 6) 1.6273274421691895",
+      "stderr": ""
+    }
+  ],
+  "passed": 64,
+  "total": 64
+}

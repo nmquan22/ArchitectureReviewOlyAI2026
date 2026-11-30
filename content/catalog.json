@@ -1,0 +1,3735 @@
+[
+  {
+    "id": "nlp-01",
+    "track": "nlp",
+    "number": 1,
+    "slug": "01-tfidf-linear",
+    "title": "Text classification: TF-IDF → linear model → neural encoder",
+    "group": "Classification",
+    "priority": "A",
+    "path": "content/nlp/01-tfidf-linear.md",
+    "example": "examples/nlp/01-tfidf-linear.py",
+    "nodes": [
+      "Train documents",
+      "Fit train-only TF-IDF",
+      "Sparse word/char features",
+      "Linear classifier",
+      "Decision / probability",
+      "Val macro-F1 + error review"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Scikit-learn text features",
+        "url": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+        "role": "TF-IDF, n-grams và sparse feature pipeline."
+      }
+    ]
+  },
+  {
+    "id": "nlp-02",
+    "track": "nlp",
+    "number": 2,
+    "slug": "02-tokenization",
+    "title": "Tokenizer từ đầu: word → BPE/Unigram → byte/character",
+    "group": "Representation",
+    "priority": "A",
+    "path": "content/nlp/02-tokenization.md",
+    "example": "examples/nlp/02-tokenization.py",
+    "nodes": [
+      "Raw train text",
+      "Normalization + pretokenizer",
+      "BPE merge / Unigram vocab",
+      "IDs + offsets + special IDs",
+      "Embedding table | V×D",
+      "Task model + span roundtrip"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Tokenizers quicktour",
+        "url": "https://huggingface.co/docs/tokenizers/quicktour",
+        "role": "Train tokenizer từ iterator và offsets."
+      }
+    ]
+  },
+  {
+    "id": "nlp-03",
+    "track": "nlp",
+    "number": 3,
+    "slug": "03-embedding-pooling",
+    "title": "Embedding và pooling: baseline neural rẻ, padding đúng",
+    "group": "Representation",
+    "priority": "A",
+    "path": "content/nlp/03-embedding-pooling.md",
+    "example": "examples/nlp/03-embedding-pooling.py",
+    "nodes": [
+      "IDs | B×L",
+      "Embedding | B×L×D",
+      "Padding mask",
+      "Masked pooling | B×D",
+      "Task head",
+      "CE / BCE / regression"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Embedding API",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.Embedding.html",
+        "role": "padding_idx không thay thế masking khi pooling."
+      },
+      {
+        "title": "FastText",
+        "url": "https://arxiv.org/abs/1607.04606",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-04",
+    "track": "nlp",
+    "number": 4,
+    "slug": "04-textcnn",
+    "title": "TextCNN: học n-gram bằng convolution",
+    "group": "Encoder",
+    "priority": "A",
+    "path": "content/nlp/04-textcnn.md",
+    "example": "examples/nlp/04-textcnn.py",
+    "nodes": [
+      "Token IDs",
+      "Embedding | B×D×L",
+      "Conv kernel2",
+      "Conv kernel3/4",
+      "Max-over-time + concat",
+      "Classification head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "TextCNN",
+        "url": "https://arxiv.org/abs/1408.5882",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-05",
+    "track": "nlp",
+    "number": 5,
+    "slug": "05-bilstm-attention",
+    "title": "RNN → LSTM/GRU → BiLSTM + attention pooling",
+    "group": "Encoder",
+    "priority": "A",
+    "path": "content/nlp/05-bilstm-attention.md",
+    "example": "examples/nlp/05-bilstm-attention.py",
+    "nodes": [
+      "Token embeddings",
+      "Forward LSTM",
+      "Backward LSTM",
+      "Concat token states | 2H",
+      "Masked attention weights",
+      "Weighted pooling → head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "PyTorch sequence tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/seq2seq_translation_tutorial.html",
+        "role": "RNN/attention và chuỗi."
+      },
+      {
+        "title": "BiLSTM-CRF",
+        "url": "https://arxiv.org/abs/1508.01991",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-06",
+    "track": "nlp",
+    "number": 6,
+    "slug": "06-transformer-scratch",
+    "title": "Transformer encoder từ đầu: cấu hình nhỏ và mask đúng",
+    "group": "Encoder",
+    "priority": "A",
+    "path": "content/nlp/06-transformer-scratch.md",
+    "example": "examples/nlp/06-transformer-scratch.py",
+    "nodes": [
+      "IDs + position + segment",
+      "Q / K / V projections",
+      "Masked multi-head attention",
+      "Residual + LayerNorm",
+      "Token FFN + residual",
+      "Hidden | B×L×D",
+      "Task-specific head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Attention Is All You Need",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      }
+    ]
+  },
+  {
+    "id": "nlp-07",
+    "track": "nlp",
+    "number": 7,
+    "slug": "07-encoder-heads",
+    "title": "Encoder gắn head: sentence, multi-label, regression và token",
+    "group": "Task heads",
+    "priority": "A",
+    "path": "content/nlp/07-encoder-heads.md",
+    "example": "examples/nlp/07-encoder-heads.py",
+    "nodes": [
+      "Encoder hidden | B×L×D",
+      "Sentence / target pooling",
+      "Token states",
+      "CE / BCE / regression heads",
+      "Token logits | B×L×C",
+      "Task metric + decoding"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      },
+      {
+        "title": "BERT paper",
+        "url": "https://arxiv.org/abs/1810.04805",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-08",
+    "track": "nlp",
+    "number": 8,
+    "slug": "08-sentence-pair-nli",
+    "title": "Sentence pair: NLI, paraphrase và input boundaries",
+    "group": "Task heads",
+    "priority": "A",
+    "path": "content/nlp/08-sentence-pair-nli.md",
+    "example": "examples/nlp/08-sentence-pair-nli.py",
+    "nodes": [
+      "Sentence A",
+      "Sentence B / target",
+      "CLS A SEP B SEP + segments",
+      "Joint encoder attention",
+      "CLS / pair pooling",
+      "Relation head"
+    ],
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      },
+      {
+        "title": "BERT paper",
+        "url": "https://arxiv.org/abs/1810.04805",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-09",
+    "track": "nlp",
+    "number": 9,
+    "slug": "09-ner-bio",
+    "title": "NER: BIO/BIOES, subword alignment và entity F1",
+    "group": "Extraction",
+    "priority": "A",
+    "path": "content/nlp/09-ner-bio.md",
+    "example": "examples/nlp/09-ner-bio.py",
+    "nodes": [
+      "Words / char spans",
+      "Tokenizer + word_ids offsets",
+      "Encoder | B×L×D",
+      "Linear BIO emissions",
+      "Ignore special / continuation",
+      "Decode words → entity spans",
+      "Entity-level F1"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Token classification guide",
+        "url": "https://huggingface.co/docs/transformers/tasks/token_classification",
+        "role": "Align word/subword, mask special tokens bằng −100."
+      },
+      {
+        "title": "BiLSTM-CRF",
+        "url": "https://arxiv.org/abs/1508.01991",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-10",
+    "track": "nlp",
+    "number": 10,
+    "slug": "10-crf",
+    "title": "Linear-chain CRF: dự đoán cả chuỗi nhãn",
+    "group": "Extraction",
+    "priority": "A",
+    "path": "content/nlp/10-crf.md",
+    "example": "examples/nlp/10-crf.py",
+    "nodes": [
+      "Word states (compact)",
+      "Emission linear | B×L×T",
+      "Transition scores | T×T",
+      "Gold sequence",
+      "Log partition DP / NLL",
+      "Viterbi best sequence"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        2,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "BiLSTM-CRF",
+        "url": "https://arxiv.org/abs/1508.01991",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "pytorch-crf docs",
+        "url": "https://pytorch-crf.readthedocs.io/en/stable/",
+        "role": "batch_first, mask và decode."
+      }
+    ]
+  },
+  {
+    "id": "nlp-11",
+    "track": "nlp",
+    "number": 11,
+    "slug": "11-span-ner",
+    "title": "Span NER: nested entities và candidate pruning",
+    "group": "Extraction",
+    "priority": "A",
+    "path": "content/nlp/11-span-ner.md",
+    "example": "examples/nlp/11-span-ner.py",
+    "nodes": [
+      "Encoder token states",
+      "Start/end candidates",
+      "Width + interior pooling",
+      "Prune candidates",
+      "Span type / NONE head",
+      "Nested span decoding"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SpERT",
+        "url": "https://arxiv.org/abs/1909.07755",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Span-level ASTE",
+        "url": "https://aclanthology.org/2021.acl-long.367/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-12",
+    "track": "nlp",
+    "number": 12,
+    "slug": "12-relation-extraction",
+    "title": "Relation extraction: entity markers, span pairs và biaffine heads",
+    "group": "Extraction",
+    "priority": "A",
+    "path": "content/nlp/12-relation-extraction.md",
+    "example": "examples/nlp/12-relation-extraction.py",
+    "nodes": [
+      "Text + entity boundaries",
+      "Shared token encoder",
+      "Entity A pooling",
+      "Entity B pooling",
+      "Ordered pair / biaffine",
+      "Relation + NONE head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SpERT",
+        "url": "https://arxiv.org/abs/1909.07755",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "GTS",
+        "url": "https://aclanthology.org/2020.findings-emnlp.234/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-13",
+    "track": "nlp",
+    "number": 13,
+    "slug": "13-absa-target",
+    "title": "ABSA sentiment cho aspect đã biết: target-aware encoder",
+    "group": "ABSA",
+    "priority": "A",
+    "path": "content/nlp/13-absa-target.md",
+    "example": "examples/nlp/13-absa-target.py",
+    "nodes": [
+      "Sentence + known aspect",
+      "Tokenizer role boundaries",
+      "Context encoder",
+      "Aspect span / category query",
+      "Target→text attention",
+      "Aspect sentiment head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      },
+      {
+        "title": "DimABSA: đặc tả chính thức",
+        "url": "https://dimabsa.github.io/DimABSA2026/",
+        "role": "Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật."
+      },
+      {
+        "title": "SemEval2014 ABSA",
+        "url": "https://aclanthology.org/S14-2004/",
+        "role": "Phân biệt aspect term/category và sentiment subtasks."
+      }
+    ]
+  },
+  {
+    "id": "nlp-14",
+    "track": "nlp",
+    "number": 14,
+    "slug": "14-aspect-opinion-extraction",
+    "title": "Aspect và opinion extraction: hai BIO streams chưa đủ linking",
+    "group": "ABSA",
+    "priority": "A",
+    "path": "content/nlp/14-aspect-opinion-extraction.md",
+    "example": "examples/nlp/14-aspect-opinion-extraction.py",
+    "nodes": [
+      "Shared text encoder",
+      "Aspect BIO head",
+      "Opinion BIO head",
+      "Aspect spans",
+      "Opinion spans",
+      "Pair candidate linking",
+      "A–O pairs"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "GTS",
+        "url": "https://aclanthology.org/2020.findings-emnlp.234/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "DimABSA: đặc tả chính thức",
+        "url": "https://dimabsa.github.io/DimABSA2026/",
+        "role": "Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật."
+      }
+    ]
+  },
+  {
+    "id": "nlp-15",
+    "track": "nlp",
+    "number": 15,
+    "slug": "15-aste-table",
+    "title": "ASTE: span-pair và grid tagging cho triplet sentiment",
+    "group": "ABSA",
+    "priority": "A",
+    "path": "content/nlp/15-aste-table.md",
+    "example": "examples/nlp/15-aste-table.py",
+    "nodes": [
+      "Token encoder",
+      "Aspect projection hᴀ",
+      "Opinion projection hᴏ",
+      "Biaffine grid | L×L×R",
+      "Span grouping + relation decode",
+      "Deduplicated triplets"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "GTS",
+        "url": "https://aclanthology.org/2020.findings-emnlp.234/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Span-level ASTE",
+        "url": "https://aclanthology.org/2021.acl-long.367/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-16",
+    "track": "nlp",
+    "number": 16,
+    "slug": "16-dim-asr",
+    "title": "DimABSA I — DimASR: aspect-conditioned valence–arousal regression",
+    "group": "DimABSA",
+    "priority": "A",
+    "path": "content/nlp/16-dim-asr.md",
+    "example": "examples/nlp/16-dim-asr.py",
+    "nodes": [
+      "Text + given aspect",
+      "Target-aware encoder",
+      "Aspect pooling",
+      "Valence head",
+      "Arousal head",
+      "Bound / inverse scale",
+      "VA output + official RMSE"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DimABSA: đặc tả chính thức",
+        "url": "https://dimabsa.github.io/DimABSA2026/",
+        "role": "Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật."
+      },
+      {
+        "title": "DimABSA task paper",
+        "url": "https://aclanthology.org/2026.semeval-1.452/",
+        "role": "Task overview; đề xuất ở đây ưu tiên mô hình scratch nhỏ."
+      }
+    ]
+  },
+  {
+    "id": "nlp-17",
+    "track": "nlp",
+    "number": 17,
+    "slug": "17-dim-aste",
+    "title": "DimABSA II — DimASTE: trích cặp aspect–opinion rồi hồi quy VA",
+    "group": "DimABSA",
+    "priority": "A",
+    "path": "content/nlp/17-dim-aste.md",
+    "example": "examples/nlp/17-dim-aste.py",
+    "nodes": [
+      "Shared encoder",
+      "Aspect spans",
+      "Opinion spans",
+      "Ordered span-pair features",
+      "Pair existence head",
+      "Positive-only VA head",
+      "Triplet decode + cF1"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DimABSA: đặc tả chính thức",
+        "url": "https://dimabsa.github.io/DimABSA2026/",
+        "role": "Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật."
+      },
+      {
+        "title": "Span-level ASTE",
+        "url": "https://aclanthology.org/2021.acl-long.367/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-18",
+    "track": "nlp",
+    "number": 18,
+    "slug": "18-dim-asqp",
+    "title": "DimABSA III — DimASQP: thêm category và structured decoding",
+    "group": "DimABSA",
+    "priority": "A",
+    "path": "content/nlp/18-dim-asqp.md",
+    "example": "examples/nlp/18-dim-asqp.py",
+    "nodes": [
+      "Text encoder",
+      "Aspect/opinion candidates",
+      "Pair feature + NULL option",
+      "Existence score",
+      "Category valid-set score",
+      "Valence + arousal",
+      "Quadruplets → official cF1"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DimABSA: đặc tả chính thức",
+        "url": "https://dimabsa.github.io/DimABSA2026/",
+        "role": "Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật."
+      },
+      {
+        "title": "DimABSA task paper",
+        "url": "https://aclanthology.org/2026.semeval-1.452/",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-19",
+    "track": "nlp",
+    "number": 19,
+    "slug": "19-extractive-qa",
+    "title": "Extractive QA: start/end head và context windows",
+    "group": "QA",
+    "priority": "A",
+    "path": "content/nlp/19-extractive-qa.md",
+    "example": "examples/nlp/19-extractive-qa.py",
+    "nodes": [
+      "Question + context",
+      "Tokenizer offsets + windows",
+      "Bidirectional encoder",
+      "Start logits",
+      "End logits",
+      "Context + width constrained decode",
+      "Original text span"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        1,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SQuAD",
+        "url": "https://arxiv.org/abs/1606.05250",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "HF QA guide",
+        "url": "https://huggingface.co/docs/transformers/tasks/question_answering",
+        "role": "Offset mappings, windows và target construction."
+      }
+    ]
+  },
+  {
+    "id": "nlp-20",
+    "track": "nlp",
+    "number": 20,
+    "slug": "20-candidate-qa-spartqa",
+    "title": "Candidate QA và SpartQA: chọn vật thay vì sinh token vocab",
+    "group": "QA",
+    "priority": "A",
+    "path": "content/nlp/20-candidate-qa-spartqa.md",
+    "example": "examples/nlp/20-candidate-qa-spartqa.py",
+    "nodes": [
+      "Story + question",
+      "Entity mention candidates",
+      "Context encoder",
+      "Question vector",
+      "Question–candidate interaction",
+      "Masked candidate scores",
+      "Answer ID → original string"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SpartQA",
+        "url": "https://arxiv.org/abs/2104.05832",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      }
+    ]
+  },
+  {
+    "id": "nlp-21",
+    "track": "nlp",
+    "number": 21,
+    "slug": "21-graph-multihop",
+    "title": "Spatial reasoning: relation graph và message passing có điều kiện",
+    "group": "QA",
+    "priority": "B",
+    "path": "content/nlp/21-graph-multihop.md",
+    "example": "examples/nlp/21-graph-multihop.py",
+    "nodes": [
+      "Text entity extraction",
+      "Directed relation edges",
+      "Entity node states",
+      "Relation-specific messages",
+      "Question-gated aggregation",
+      "Residual node update",
+      "Candidate answer scores"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Graph Attention Networks",
+        "url": "https://arxiv.org/abs/1710.10903",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "SpartQA",
+        "url": "https://arxiv.org/abs/2104.05832",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-22",
+    "track": "nlp",
+    "number": 22,
+    "slug": "22-sentence-contrastive",
+    "title": "Semantic similarity: bi-encoder và contrastive sentence embeddings",
+    "group": "Retrieval",
+    "priority": "B",
+    "path": "content/nlp/22-sentence-contrastive.md",
+    "example": "examples/nlp/22-sentence-contrastive.py",
+    "nodes": [
+      "Query text",
+      "Positive / negative text",
+      "Shared encoder + pooling",
+      "L2 normalized embeddings",
+      "Similarity matrix / temperature",
+      "Contrastive CE",
+      "Cached gallery retrieval"
+    ],
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Sentence-BERT",
+        "url": "https://arxiv.org/abs/1908.10084",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "DPR",
+        "url": "https://arxiv.org/abs/2004.04906",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-23",
+    "track": "nlp",
+    "number": 23,
+    "slug": "23-retrieval-reranking",
+    "title": "Retrieval → reranking: BM25, dense search và upper-bound recall",
+    "group": "Retrieval",
+    "priority": "A",
+    "path": "content/nlp/23-retrieval-reranking.md",
+    "example": "examples/nlp/23-retrieval-reranking.py",
+    "nodes": [
+      "Query",
+      "Sparse retrieval",
+      "Dense retrieval",
+      "Union / rank fusion",
+      "Top-K candidates",
+      "Cross-encoder reranker",
+      "Final ranking + recall bound"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DPR",
+        "url": "https://arxiv.org/abs/2004.04906",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Text feature API",
+        "url": "https://scikit-learn.org/stable/modules/feature_extraction.html",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-24",
+    "track": "nlp",
+    "number": 24,
+    "slug": "24-seq2seq-rnn",
+    "title": "Sequence generation: encoder–decoder RNN và attention",
+    "group": "Generation",
+    "priority": "A",
+    "path": "content/nlp/24-seq2seq-rnn.md",
+    "example": "examples/nlp/24-seq2seq-rnn.py",
+    "nodes": [
+      "Source token embeddings",
+      "Bidirectional encoder memory",
+      "BOS / previous target",
+      "Decoder recurrent state",
+      "Attention context over source",
+      "Vocab logits + next step",
+      "EOS stopping"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Bahdanau attention",
+        "url": "https://arxiv.org/abs/1409.0473",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "PyTorch seq2seq tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/seq2seq_translation_tutorial.html",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-25",
+    "track": "nlp",
+    "number": 25,
+    "slug": "25-t5-encoder-decoder",
+    "title": "Transformer encoder–decoder / T5 nhỏ: sinh chuỗi có điều kiện",
+    "group": "Generation",
+    "priority": "A",
+    "path": "content/nlp/25-t5-encoder-decoder.md",
+    "example": "examples/nlp/25-t5-encoder-decoder.py",
+    "nodes": [
+      "Source tokens",
+      "Bidirectional encoder",
+      "Target prefix + causal mask",
+      "Decoder self-attention",
+      "Cross-attention to source",
+      "LM vocabulary head",
+      "Next token / EOS"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "T5",
+        "url": "https://arxiv.org/abs/1910.10683",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "T5 API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/t5",
+        "role": "Config, labels shift và generation."
+      }
+    ]
+  },
+  {
+    "id": "nlp-26",
+    "track": "nlp",
+    "number": 26,
+    "slug": "26-decoder-only",
+    "title": "Decoder-only từ đầu: causal loss, prompt masking và KV cache",
+    "group": "Generation",
+    "priority": "B",
+    "path": "content/nlp/26-decoder-only.md",
+    "example": "examples/nlp/26-decoder-only.py",
+    "nodes": [
+      "Prompt + answer tokens",
+      "Causal self-attention",
+      "Per-layer K/V cache",
+      "Last hidden state",
+      "Vocabulary logits",
+      "Greedy / beam next token",
+      "Append until EOS"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "HF causal LM guide",
+        "url": "https://huggingface.co/docs/transformers/tasks/language_modeling",
+        "role": "Causal loss và labels."
+      },
+      {
+        "title": "Transformer",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-27",
+    "track": "nlp",
+    "number": 27,
+    "slug": "27-decoding-ensemble",
+    "title": "Decoding: greedy → beam → constraints và ensemble xác suất",
+    "group": "Generation",
+    "priority": "A",
+    "path": "content/nlp/27-decoding-ensemble.md",
+    "example": "examples/nlp/27-decoding-ensemble.py",
+    "nodes": [
+      "Shared prefix",
+      "Model A probabilities",
+      "Model B probabilities",
+      "Arithmetic mixture",
+      "Allowed-token grammar mask",
+      "Renormalize + beam expand",
+      "EOS / schema validation"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "GNMT decoding",
+        "url": "https://arxiv.org/abs/1609.08144",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "HF generation strategies",
+        "url": "https://huggingface.co/docs/transformers/generation_strategies",
+        "role": "Greedy, beam và decoding configuration."
+      }
+    ]
+  },
+  {
+    "id": "nlp-28",
+    "track": "nlp",
+    "number": 28,
+    "slug": "28-cipher-correction",
+    "title": "Cipher và text correction: chọn character transduction theo invariants",
+    "group": "Generation",
+    "priority": "A",
+    "path": "content/nlp/28-cipher-correction.md",
+    "example": "examples/nlp/28-cipher-correction.py",
+    "nodes": [
+      "Cipher / noisy text",
+      "Check length + mapping invariants",
+      "Char / byte encoder",
+      "Agent conditioning if observed",
+      "Aligned head OR seq2seq",
+      "Constraints + original text",
+      "Seen / unseen agent evaluation"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Tokenizers",
+        "url": "https://huggingface.co/docs/tokenizers/quicktour",
+        "role": "Character/byte coverage và preprocessing."
+      },
+      {
+        "title": "Seq2seq attention",
+        "url": "https://arxiv.org/abs/1409.0473",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "nlp-29",
+    "track": "nlp",
+    "number": 29,
+    "slug": "29-hierarchical-food-hazard",
+    "title": "Hierarchical và multi-task classification: food–hazard như ví dụ",
+    "group": "Task heads",
+    "priority": "A",
+    "path": "content/nlp/29-hierarchical-food-hazard.md",
+    "example": "examples/nlp/29-hierarchical-food-hazard.py",
+    "nodes": [
+      "Text encoder pooled state",
+      "Hazard / product task heads",
+      "Parent logits",
+      "Child logits",
+      "Allowed hierarchy mapping",
+      "Joint decode",
+      "Per-task + official score"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Food hazard task",
+        "url": "https://food-hazard-detection-semeval-2025.github.io/",
+        "role": "Đọc subtasks, schema và scorer chính thức trước triển khai."
+      },
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      }
+    ]
+  },
+  {
+    "id": "nlp-30",
+    "track": "nlp",
+    "number": 30,
+    "slug": "30-long-documents",
+    "title": "Văn bản dài: truncation → sliding windows → hierarchical encoder",
+    "group": "Long context",
+    "priority": "A",
+    "path": "content/nlp/30-long-documents.md",
+    "example": "examples/nlp/30-long-documents.py",
+    "nodes": [
+      "Long document",
+      "Overlapping chunks + offsets",
+      "Shared chunk encoder",
+      "Chunk vectors + valid mask",
+      "Document pooling / encoder",
+      "Document head OR span merge"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Longformer",
+        "url": "https://arxiv.org/abs/2004.05150",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Transformers: BERT API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/bert",
+        "role": "BertConfig và model(config) khởi tạo ngẫu nhiên, không tải checkpoint."
+      }
+    ]
+  },
+  {
+    "id": "nlp-31",
+    "track": "nlp",
+    "number": 31,
+    "slug": "31-mlm-domain-pretraining",
+    "title": "MLM trong domain: dùng unlabeled text có đáng ngân sách?",
+    "group": "Learning strategy",
+    "priority": "B",
+    "path": "content/nlp/31-mlm-domain-pretraining.md",
+    "example": "examples/nlp/31-mlm-domain-pretraining.py",
+    "nodes": [
+      "Allowed unlabeled text",
+      "Train tokenizer once",
+      "Dynamic token/span masking",
+      "Bidirectional encoder",
+      "MLM vocabulary head",
+      "Masked-token CE",
+      "Transfer weights to downstream"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "BERT paper",
+        "url": "https://arxiv.org/abs/1810.04805",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "HF MLM guide",
+        "url": "https://huggingface.co/docs/transformers/tasks/masked_language_modeling",
+        "role": "Collator masking và labels."
+      }
+    ]
+  },
+  {
+    "id": "nlp-32",
+    "track": "nlp",
+    "number": 32,
+    "slug": "32-evaluation-calibration",
+    "title": "Validation, calibration và ensemble: tối ưu quyết định có bằng chứng",
+    "group": "Evaluation",
+    "priority": "A",
+    "path": "content/nlp/32-evaluation-calibration.md",
+    "example": "examples/nlp/32-evaluation-calibration.py",
+    "nodes": [
+      "Grouped train / val split",
+      "Frozen model predictions",
+      "ID + class-order alignment",
+      "Calibration / thresholds",
+      "Probability ensemble",
+      "Official scorer + error slices",
+      "Locked inference configuration"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Scikit-learn metrics",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "role": "Averaging, F1 và regression metrics."
+      },
+      {
+        "title": "Temperature scaling",
+        "url": "https://arxiv.org/abs/1706.04599",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-01",
+    "track": "vision",
+    "number": 1,
+    "slug": "01-classification-cnn",
+    "title": "Phân loại ảnh: CNN nhỏ, receptive field và pooling",
+    "group": "Backbone",
+    "priority": "A",
+    "path": "content/vision/01-classification-cnn.md",
+    "example": "examples/vision/01-classification-cnn.py",
+    "nodes": [
+      "Ảnh | B×3×64×64",
+      "Conv 3×3 | 32 channels",
+      "Pool + Conv | 64×32×32",
+      "Global average | B×64",
+      "Linear head | B×4"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-02",
+    "track": "vision",
+    "number": 2,
+    "slug": "02-resnet",
+    "title": "Residual learning: từ CNN sâu tới ResNet",
+    "group": "Backbone",
+    "priority": "A",
+    "path": "content/vision/02-resnet.md",
+    "example": "examples/vision/02-resnet.py",
+    "nodes": [
+      "x | B×64×H×W",
+      "Conv + BN + ReLU",
+      "Conv + BN",
+      "Cộng shortcut x + F(x)",
+      "ReLU output"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        4
+      ]
+    ],
+    "sources": [
+      {
+        "title": "ResNet",
+        "url": "https://arxiv.org/abs/1512.03385",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-03",
+    "track": "vision",
+    "number": 3,
+    "slug": "03-efficientnet-convnext",
+    "title": "EfficientNet và ConvNeXt: dùng compute vào đâu?",
+    "group": "Backbone",
+    "priority": "A",
+    "path": "content/vision/03-efficientnet-convnext.md",
+    "example": "examples/vision/03-efficientnet-convnext.py",
+    "nodes": [
+      "Feature x",
+      "Expand channels | 1×1",
+      "Depthwise spatial conv",
+      "Channel mixing / gating",
+      "Projection + shortcut"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "sources": [
+      {
+        "title": "EfficientNet",
+        "url": "https://arxiv.org/abs/1905.11946",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "ConvNeXt",
+        "url": "https://arxiv.org/abs/2201.03545",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-04",
+    "track": "vision",
+    "number": 4,
+    "slug": "04-vit",
+    "title": "Vision Transformer: patch token, attention và data efficiency",
+    "group": "Backbone",
+    "priority": "B",
+    "path": "content/vision/04-vit.md",
+    "example": "examples/vision/04-vit.py",
+    "nodes": [
+      "Ảnh | B×3×64×64",
+      "Patch projection | 64×128",
+      "CLS + position | 65×128",
+      "MHSA + residual",
+      "MLP + residual",
+      "CLS head | B×4"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "sources": [
+      {
+        "title": "ViT",
+        "url": "https://arxiv.org/abs/2010.11929",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-05",
+    "track": "vision",
+    "number": 5,
+    "slug": "05-swin-fpn",
+    "title": "Swin và feature pyramid: feature toàn cục cần nhiều scale",
+    "group": "Backbone",
+    "priority": "B",
+    "path": "content/vision/05-swin-fpn.md",
+    "example": "examples/vision/05-swin-fpn.py",
+    "nodes": [
+      "C2 | stride4",
+      "C3 | stride8",
+      "C4 | stride16",
+      "P4 | 1×1 projection",
+      "P3 | lateral + upsample",
+      "P2 | lateral + upsample",
+      "Dense heads"
+    ],
+    "edges": [
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Swin",
+        "url": "https://arxiv.org/abs/2103.14030",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "FPN",
+        "url": "https://arxiv.org/abs/1612.03144",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-06",
+    "track": "vision",
+    "number": 6,
+    "slug": "06-multilabel-imbalance",
+    "title": "Multi-label và mất cân bằng: sửa target trước khi sửa loss",
+    "group": "Classification",
+    "priority": "A",
+    "path": "content/vision/06-multilabel-imbalance.md",
+    "example": "examples/vision/06-multilabel-imbalance.py",
+    "nodes": [
+      "Image features | B×D",
+      "Linear | B×C logits",
+      "BCE logits + pos_weight",
+      "Sigmoid + thresholds",
+      "Multi-hot labels | B×C"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        4,
+        2
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "sources": [
+      {
+        "title": "PyTorch BCEWithLogitsLoss",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.BCEWithLogitsLoss.html",
+        "role": "Định nghĩa pos_weight và yêu cầu target."
+      },
+      {
+        "title": "Metrics",
+        "url": "https://scikit-learn.org/stable/modules/model_evaluation.html",
+        "role": "Phân biệt averaging và precision/recall."
+      }
+    ]
+  },
+  {
+    "id": "vision-07",
+    "track": "vision",
+    "number": 7,
+    "slug": "07-metric-learning",
+    "title": "Image retrieval: từ classifier tới embedding phân biệt",
+    "group": "Retrieval",
+    "priority": "B",
+    "path": "content/vision/07-metric-learning.md",
+    "example": "examples/vision/07-metric-learning.py",
+    "nodes": [
+      "Anchor image",
+      "Positive image",
+      "Negative image",
+      "Shared encoder + projection",
+      "Normalized embeddings",
+      "Triplet ranking loss"
+    ],
+    "edges": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SimCLR",
+        "url": "https://arxiv.org/abs/2002.05709",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "TripletMarginLoss",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.TripletMarginLoss.html",
+        "role": "API và ý nghĩa margin."
+      }
+    ]
+  },
+  {
+    "id": "vision-08",
+    "track": "vision",
+    "number": 8,
+    "slug": "08-single-object-localization",
+    "title": "Định vị một vật: classification head + bbox head",
+    "group": "Detection",
+    "priority": "A",
+    "path": "content/vision/08-single-object-localization.md",
+    "example": "examples/vision/08-single-object-localization.py",
+    "nodes": [
+      "Image encoder | B×D",
+      "Class head | B×C",
+      "Box head | B×4",
+      "CE target class",
+      "Geometry + IoU loss"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ]
+    ],
+    "sources": [
+      {
+        "title": "GIoU API",
+        "url": "https://docs.pytorch.org/vision/main/generated/torchvision.ops.generalized_box_iou_loss.html",
+        "role": "Yêu cầu xyxy hợp lệ và reduction."
+      }
+    ]
+  },
+  {
+    "id": "vision-09",
+    "track": "vision",
+    "number": 9,
+    "slug": "09-faster-rcnn",
+    "title": "Nhiều vật thể: R-CNN → Fast R-CNN → Faster R-CNN",
+    "group": "Detection",
+    "priority": "A",
+    "path": "content/vision/09-faster-rcnn.md",
+    "example": "examples/vision/09-faster-rcnn.py",
+    "nodes": [
+      "Image → backbone/FPN",
+      "RPN | anchors + offsets",
+      "Proposals | Ni×4",
+      "RoI Align / pool",
+      "Class head",
+      "BBox refine head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Faster R-CNN",
+        "url": "https://arxiv.org/abs/1506.01497",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision detection tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+        "role": "Hợp đồng Dataset, list images, boxes, labels và masks."
+      }
+    ]
+  },
+  {
+    "id": "vision-10",
+    "track": "vision",
+    "number": 10,
+    "slug": "10-retinanet",
+    "title": "One-stage anchor-based: RetinaNet và focal loss",
+    "group": "Detection",
+    "priority": "B",
+    "path": "content/vision/10-retinanet.md",
+    "example": "examples/vision/10-retinanet.py",
+    "nodes": [
+      "FPN features P3…P7",
+      "Dense anchors | A/location",
+      "Classification subnet | A×C",
+      "BBox subnet | A×4",
+      "Focal loss + match",
+      "Decode + NMS"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "RetinaNet / Focal loss",
+        "url": "https://arxiv.org/abs/1708.02002",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-11",
+    "track": "vision",
+    "number": 11,
+    "slug": "11-fcos",
+    "title": "Anchor-free: FCOS, l/t/r/b và centerness",
+    "group": "Detection",
+    "priority": "A",
+    "path": "content/vision/11-fcos.md",
+    "example": "examples/vision/11-fcos.py",
+    "nodes": [
+      "FPN location | x,y",
+      "Class logits",
+      "Distances | l,t,r,b",
+      "Centerness score",
+      "Decode box + score",
+      "NMS"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "FCOS",
+        "url": "https://arxiv.org/abs/1904.01355",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-12",
+    "track": "vision",
+    "number": 12,
+    "slug": "12-detr",
+    "title": "DETR và Deformable DETR: detection như dự đoán một tập",
+    "group": "Detection",
+    "priority": "B",
+    "path": "content/vision/12-detr.md",
+    "example": "examples/vision/12-detr.py",
+    "nodes": [
+      "Image backbone",
+      "Encoder memory",
+      "Learned object queries",
+      "Decoder cross-attention",
+      "Class + bbox set",
+      "Hungarian matching",
+      "Matched + no-object losses"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DETR",
+        "url": "https://arxiv.org/abs/2005.12872",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Transformers DETR API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/detr",
+        "role": "Kiểm tra config backbone và định dạng output."
+      }
+    ]
+  },
+  {
+    "id": "vision-13",
+    "track": "vision",
+    "number": 13,
+    "slug": "13-small-object",
+    "title": "Vật nhỏ: resolution, crop, tiling và stitching",
+    "group": "Detection",
+    "priority": "A",
+    "path": "content/vision/13-small-object.md",
+    "example": "examples/vision/13-small-object.py",
+    "nodes": [
+      "Large image + boxes",
+      "Overlapping tiles",
+      "Shared detector",
+      "Local→global coordinates",
+      "Global class-aware NMS",
+      "Full-image evaluation"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Torchvision detection tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+        "role": "Hợp đồng Dataset, list images, boxes, labels và masks."
+      },
+      {
+        "title": "Torchvision ops",
+        "url": "https://docs.pytorch.org/vision/main/ops.html",
+        "role": "Box geometry và class-aware NMS."
+      }
+    ]
+  },
+  {
+    "id": "vision-14",
+    "track": "vision",
+    "number": 14,
+    "slug": "14-detection-evaluation",
+    "title": "IoU, NMS, AP: lỗi evaluation có thể che lỗi kiến trúc",
+    "group": "Detection",
+    "priority": "A",
+    "path": "content/vision/14-detection-evaluation.md",
+    "example": "examples/vision/14-detection-evaluation.py",
+    "nodes": [
+      "Predictions + scores",
+      "Per-class NMS",
+      "Sort score descending",
+      "One-to-one GT matching",
+      "Precision–recall curve",
+      "AP across IoU thresholds"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Torchvision ops",
+        "url": "https://docs.pytorch.org/vision/main/ops.html",
+        "role": "box_iou, batched_nms."
+      },
+      {
+        "title": "COCO evaluator chính thức",
+        "url": "https://github.com/cocodataset/cocoapi",
+        "role": "Dùng evaluator thật thay vì AP tự viết thiếu quy tắc."
+      }
+    ]
+  },
+  {
+    "id": "vision-15",
+    "track": "vision",
+    "number": 15,
+    "slug": "15-semantic-fcn",
+    "title": "Semantic segmentation: từ classification tới FCN",
+    "group": "Segmentation",
+    "priority": "A",
+    "path": "content/vision/15-semantic-fcn.md",
+    "example": "examples/vision/15-semantic-fcn.py",
+    "nodes": [
+      "Image | B×3×H×W",
+      "Encoder | B×D×H/8×W/8",
+      "1×1 class conv | C logits",
+      "Upsample to H×W",
+      "Pixel CE + valid mask",
+      "Argmax semantic map"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "FCN",
+        "url": "https://arxiv.org/abs/1411.4038",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      }
+    ]
+  },
+  {
+    "id": "vision-16",
+    "track": "vision",
+    "number": 16,
+    "slug": "16-unet",
+    "title": "U-Net: giữ ngữ cảnh sâu và chi tiết nông",
+    "group": "Segmentation",
+    "priority": "A",
+    "path": "content/vision/16-unet.md",
+    "example": "examples/vision/16-unet.py",
+    "nodes": [
+      "Encoder low-level | H/2",
+      "Encoder mid-level | H/4",
+      "Bottleneck | H/8",
+      "Up + concat mid skip",
+      "Up + concat low skip",
+      "Pixel head | H×W"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "U-Net",
+        "url": "https://arxiv.org/abs/1505.04597",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "SMP chính thức",
+        "url": "https://github.com/qubvel-org/segmentation_models.pytorch",
+        "role": "API encoder_weights=None, logits và loss."
+      }
+    ]
+  },
+  {
+    "id": "vision-17",
+    "track": "vision",
+    "number": 17,
+    "slug": "17-fpn-deeplab",
+    "title": "FPN decoder và DeepLab: giải quyết thiếu ngữ cảnh đa scale",
+    "group": "Segmentation",
+    "priority": "A",
+    "path": "content/vision/17-fpn-deeplab.md",
+    "example": "examples/vision/17-fpn-deeplab.py",
+    "nodes": [
+      "Backbone multi-scale",
+      "Lateral P2",
+      "Lateral P3",
+      "Lateral P4",
+      "Resize + fuse",
+      "Pixel logits"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        3,
+        2
+      ],
+      [
+        2,
+        1
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SMP chính thức",
+        "url": "https://github.com/qubvel-org/segmentation_models.pytorch",
+        "role": "Khởi tạo encoder_weights=None và xuất raw logits."
+      },
+      {
+        "title": "DeepLabV3",
+        "url": "https://arxiv.org/abs/1706.05587",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "FPN",
+        "url": "https://arxiv.org/abs/1612.03144",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-18",
+    "track": "vision",
+    "number": 18,
+    "slug": "18-segformer",
+    "title": "SegFormer: hierarchical transformer + MLP decoder",
+    "group": "Segmentation",
+    "priority": "B",
+    "path": "content/vision/18-segformer.md",
+    "example": "examples/vision/18-segformer.py",
+    "nodes": [
+      "Overlapping patch stage1",
+      "Stage2 | reduced K/V",
+      "Stage3 + Stage4",
+      "MLP project all scales",
+      "Upsample + concatenate",
+      "Semantic logits"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SegFormer",
+        "url": "https://arxiv.org/abs/2105.15203",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "SegFormer API",
+        "url": "https://huggingface.co/docs/transformers/model_doc/segformer",
+        "role": "Config và semantic logits."
+      }
+    ]
+  },
+  {
+    "id": "vision-19",
+    "track": "vision",
+    "number": 19,
+    "slug": "19-boundary-topology",
+    "title": "Boundary và topology: Dice cao vẫn có thể đứt sợi",
+    "group": "Segmentation",
+    "priority": "A",
+    "path": "content/vision/19-boundary-topology.md",
+    "example": "examples/vision/19-boundary-topology.py",
+    "nodes": [
+      "Pixel logits",
+      "Sigmoid foreground",
+      "Soft morphology",
+      "GT mask + skeleton",
+      "Overlap / topology losses",
+      "Inspect breaks + bridges"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "clDice",
+        "url": "https://arxiv.org/abs/2003.07311",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "clDice implementation tác giả",
+        "url": "https://github.com/jocpae/clDice",
+        "role": "Đọc soft skeleton đầy đủ khi dùng loss thật."
+      }
+    ]
+  },
+  {
+    "id": "vision-20",
+    "track": "vision",
+    "number": 20,
+    "slug": "20-watershed-instances",
+    "title": "Semantic → instance: connected components, distance và watershed",
+    "group": "Instance",
+    "priority": "A",
+    "path": "content/vision/20-watershed-instances.md",
+    "example": "examples/vision/20-watershed-instances.py",
+    "nodes": [
+      "Semantic probabilities",
+      "Threshold foreground",
+      "Distance transform",
+      "Markers / seed head",
+      "Watershed partition",
+      "Instance ID map → PQ"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Watershed docs",
+        "url": "https://scikit-image.org/docs/stable/auto_examples/segmentation/plot_watershed.html",
+        "role": "Distance, markers và watershed."
+      },
+      {
+        "title": "Panoptic / PQ",
+        "url": "https://arxiv.org/abs/1801.00868",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-21",
+    "track": "vision",
+    "number": 21,
+    "slug": "21-mask-rcnn",
+    "title": "Mask R-CNN: instance segmentation từ proposal tới mask từng vật",
+    "group": "Instance",
+    "priority": "A",
+    "path": "content/vision/21-mask-rcnn.md",
+    "example": "examples/vision/21-mask-rcnn.py",
+    "nodes": [
+      "Backbone/FPN",
+      "RPN proposals",
+      "RoIAlign features",
+      "Class + bbox branch",
+      "FCN mask branch",
+      "Paste masks to image"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Mask R-CNN",
+        "url": "https://arxiv.org/abs/1703.06870",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Torchvision tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html",
+        "role": "Dataset masks và predictors."
+      }
+    ]
+  },
+  {
+    "id": "vision-22",
+    "track": "vision",
+    "number": 22,
+    "slug": "22-mask-queries-panoptic",
+    "title": "Mask queries và panoptic: MaskFormer / Mask2Former",
+    "group": "Instance",
+    "priority": "B",
+    "path": "content/vision/22-mask-queries-panoptic.md",
+    "example": "examples/vision/22-mask-queries-panoptic.py",
+    "nodes": [
+      "Backbone multi-scale",
+      "Pixel decoder | D×H×W",
+      "Learned queries",
+      "Masked cross-attention",
+      "Query mask embeddings",
+      "Dot product → Q masks",
+      "Class + mask matching"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        3
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ],
+      [
+        3,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Mask2Former",
+        "url": "https://arxiv.org/abs/2112.01527",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "Panoptic Segmentation",
+        "url": "https://arxiv.org/abs/1801.00868",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-23",
+    "track": "vision",
+    "number": 23,
+    "slug": "23-keypoints",
+    "title": "Keypoint và pose: từ tọa độ regression tới heatmap",
+    "group": "Localization",
+    "priority": "B",
+    "path": "content/vision/23-keypoints.md",
+    "example": "examples/vision/23-keypoints.py",
+    "nodes": [
+      "Object crop + affine",
+      "Spatial features",
+      "K heatmaps",
+      "Visibility mask",
+      "Heatmap loss",
+      "Peak + inverse transform"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        0,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      },
+      {
+        "title": "Torchvision keypoint API",
+        "url": "https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.keypointrcnn_resnet50_fpn.html",
+        "role": "Keypoints và visibility trong target."
+      }
+    ]
+  },
+  {
+    "id": "vision-24",
+    "track": "vision",
+    "number": 24,
+    "slug": "24-ocr-text-detection",
+    "title": "OCR detection: tìm vùng chữ trước khi đọc chữ",
+    "group": "OCR",
+    "priority": "A",
+    "path": "content/vision/24-ocr-text-detection.md",
+    "example": "examples/vision/24-ocr-text-detection.py",
+    "nodes": [
+      "Page image",
+      "Backbone + neck",
+      "Probability P",
+      "Threshold T",
+      "Soft binary σ(k(P−T))",
+      "Contours → polygon crops"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        2,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DBNet",
+        "url": "https://arxiv.org/abs/1911.08947",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "DB implementation tác giả",
+        "url": "https://github.com/MhLiao/DB",
+        "role": "Full polygon target và postprocess."
+      }
+    ]
+  },
+  {
+    "id": "vision-25",
+    "track": "vision",
+    "number": 25,
+    "slug": "25-ocr-crnn-ctc",
+    "title": "OCR recognition: CNN → BiLSTM → CTC",
+    "group": "OCR",
+    "priority": "A",
+    "path": "content/vision/25-ocr-crnn-ctc.md",
+    "example": "examples/vision/25-ocr-crnn-ctc.py",
+    "nodes": [
+      "Word/line crop",
+      "CNN | B×D×h×T",
+      "Pool height | B×T×D",
+      "BiLSTM context",
+      "Linear + log-softmax",
+      "CTC alignment sum",
+      "Collapse → text"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        4,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "CRNN",
+        "url": "https://arxiv.org/abs/1507.05717",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "CTCLoss docs",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.CTCLoss.html",
+        "role": "Shapes, blank và lengths."
+      }
+    ]
+  },
+  {
+    "id": "vision-26",
+    "track": "vision",
+    "number": 26,
+    "slug": "26-ocr-attention",
+    "title": "OCR attention decoder: nhìn lại ảnh khi sinh từng ký tự",
+    "group": "OCR",
+    "priority": "B",
+    "path": "content/vision/26-ocr-attention.md",
+    "example": "examples/vision/26-ocr-attention.py",
+    "nodes": [
+      "CNN image encoder",
+      "Visual memory | B×T×D",
+      "BOS + prefix tokens",
+      "Causal self-attention",
+      "Cross-attention to image",
+      "Vocab head → next char",
+      "EOS stopping"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Transformer",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "PyTorch seq2seq tutorial",
+        "url": "https://docs.pytorch.org/tutorials/intermediate/seq2seq_translation_tutorial.html",
+        "role": "Teacher forcing và autoregressive inference."
+      }
+    ]
+  },
+  {
+    "id": "vision-27",
+    "track": "vision",
+    "number": 27,
+    "slug": "27-tracking",
+    "title": "Tracking: detection + motion + appearance association",
+    "group": "Video",
+    "priority": "B",
+    "path": "content/vision/27-tracking.md",
+    "example": "examples/vision/27-tracking.py",
+    "nodes": [
+      "Previous tracks + motion",
+      "Current detections",
+      "IoU / appearance costs",
+      "Gating + Hungarian",
+      "Matched updates",
+      "Unmatched birth / age"
+    ],
+    "edges": [
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        1,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "DeepSORT",
+        "url": "https://arxiv.org/abs/1703.07402",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-28",
+    "track": "vision",
+    "number": 28,
+    "slug": "28-video-action",
+    "title": "Video classification: frame CNN → temporal pooling → sequence model",
+    "group": "Video",
+    "priority": "B",
+    "path": "content/vision/28-video-action.md",
+    "example": "examples/vision/28-video-action.py",
+    "nodes": [
+      "T sampled frames",
+      "Shared frame CNN",
+      "Features | B×T×D",
+      "Temporal position / GRU",
+      "Masked video pooling",
+      "Action head"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "Torchvision: model API",
+        "url": "https://docs.pytorch.org/vision/main/models.html",
+        "role": "API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone."
+      },
+      {
+        "title": "Torchvision video models",
+        "url": "https://docs.pytorch.org/vision/main/models/video_resnet.html",
+        "role": "3D CNN và video model API."
+      }
+    ]
+  },
+  {
+    "id": "vision-29",
+    "track": "vision",
+    "number": 29,
+    "slug": "29-ssl-byol",
+    "title": "Self-supervised learning: SimCLR → BYOL và EMA teacher",
+    "group": "Learning strategy",
+    "priority": "A",
+    "path": "content/vision/29-ssl-byol.md",
+    "example": "examples/vision/29-ssl-byol.py",
+    "nodes": [
+      "View1 online encoder",
+      "Online projection + predictor",
+      "View2 target encoder",
+      "Target projection | stop-grad",
+      "Cosine prediction loss",
+      "EMA online→target"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        0,
+        5
+      ],
+      [
+        5,
+        2
+      ]
+    ],
+    "sources": [
+      {
+        "title": "BYOL",
+        "url": "https://arxiv.org/abs/2006.07733",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "SimCLR",
+        "url": "https://arxiv.org/abs/2002.05709",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-30",
+    "track": "vision",
+    "number": 30,
+    "slug": "30-pseudo-labeling",
+    "title": "Semi-supervised: pseudo-label, OOF teacher và consistency",
+    "group": "Learning strategy",
+    "priority": "A",
+    "path": "content/vision/30-pseudo-labeling.md",
+    "example": "examples/vision/30-pseudo-labeling.py",
+    "nodes": [
+      "Labeled data",
+      "Unlabeled weak view",
+      "Teacher eval + confidence",
+      "Strong view student",
+      "Supervised loss",
+      "Masked consistency loss",
+      "Weighted optimizer update"
+    ],
+    "edges": [
+      [
+        1,
+        2
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        6
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "FixMatch",
+        "url": "https://arxiv.org/abs/2001.07685",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "BYOL",
+        "url": "https://arxiv.org/abs/2006.07733",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  },
+  {
+    "id": "vision-31",
+    "track": "vision",
+    "number": 31,
+    "slug": "31-restoration-super-resolution",
+    "title": "Restoration: denoising và super-resolution bằng residual CNN",
+    "group": "Restoration",
+    "priority": "B",
+    "path": "content/vision/31-restoration-super-resolution.md",
+    "example": "examples/vision/31-restoration-super-resolution.py",
+    "nodes": [
+      "Low-res image",
+      "Residual CNN at low-res",
+      "C×r² channels",
+      "PixelShuffle ×r",
+      "Bicubic skip",
+      "High-res residual sum"
+    ],
+    "edges": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        2
+      ],
+      [
+        2,
+        3
+      ],
+      [
+        0,
+        4
+      ],
+      [
+        3,
+        5
+      ],
+      [
+        4,
+        5
+      ]
+    ],
+    "sources": [
+      {
+        "title": "SRCNN / SR",
+        "url": "https://arxiv.org/abs/1501.00092",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      },
+      {
+        "title": "PixelShuffle API",
+        "url": "https://docs.pytorch.org/docs/stable/generated/torch.nn.PixelShuffle.html",
+        "role": "Channel-space rearrangement."
+      }
+    ]
+  },
+  {
+    "id": "vision-32",
+    "track": "vision",
+    "number": 32,
+    "slug": "32-multimodal-robot",
+    "title": "Vision + instruction: robot policy, object tokens và task stage",
+    "group": "Multimodal",
+    "priority": "A",
+    "path": "content/vision/32-multimodal-robot.md",
+    "example": "examples/vision/32-multimodal-robot.py",
+    "nodes": [
+      "Grid + cell positions",
+      "Instruction tokens",
+      "Robot ID / direction",
+      "Task query cross-attention",
+      "State / stage representation",
+      "Action head | 6 classes",
+      "Action CE"
+    ],
+    "edges": [
+      [
+        0,
+        3
+      ],
+      [
+        1,
+        3
+      ],
+      [
+        3,
+        4
+      ],
+      [
+        2,
+        5
+      ],
+      [
+        4,
+        5
+      ],
+      [
+        5,
+        6
+      ]
+    ],
+    "sources": [
+      {
+        "title": "IOAI official tasks",
+        "url": "https://github.com/IOAI-official",
+        "role": "Nguồn task gốc; kiểm tra mirror cụ thể trước suy ra schema."
+      },
+      {
+        "title": "Transformer",
+        "url": "https://arxiv.org/abs/1706.03762",
+        "role": "Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi."
+      }
+    ]
+  }
+]
