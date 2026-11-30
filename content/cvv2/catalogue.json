@@ -1,0 +1,1002 @@
+[
+  {
+    "id": "cvv2-001",
+    "track": "cvv2",
+    "number": 1,
+    "slug": "001-mae",
+    "title": "Masked modeling: visible-only encoder và mục tiêu tái dựng",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2111.06377",
+    "pdf": "https://arxiv.org/pdf/2111.06377"
+  },
+  {
+    "id": "cvv2-002",
+    "track": "cvv2",
+    "number": 2,
+    "slug": "002-dino",
+    "title": "Self-distillation không nhãn: centering, sharpening và teacher dynamics",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2104.14294",
+    "pdf": "https://arxiv.org/pdf/2104.14294"
+  },
+  {
+    "id": "cvv2-003",
+    "track": "cvv2",
+    "number": 3,
+    "slug": "003-vicreg",
+    "title": "Chống collapse bằng variance–invariance–covariance",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2105.04906",
+    "pdf": "https://arxiv.org/pdf/2105.04906"
+  },
+  {
+    "id": "cvv2-004",
+    "track": "cvv2",
+    "number": 4,
+    "slug": "004-swav",
+    "title": "Online clustering và optimal transport cho representation",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2006.09882",
+    "pdf": "https://arxiv.org/pdf/2006.09882"
+  },
+  {
+    "id": "cvv2-005",
+    "track": "cvv2",
+    "number": 5,
+    "slug": "005-ibot",
+    "title": "Distillation ở mức patch và semantic tokenizer",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2111.07832",
+    "pdf": "https://arxiv.org/pdf/2111.07832"
+  },
+  {
+    "id": "cvv2-006",
+    "track": "cvv2",
+    "number": 6,
+    "slug": "006-dinov2",
+    "title": "Curated data và dense features trong visual foundation encoders",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2304.07193",
+    "pdf": "https://arxiv.org/pdf/2304.07193"
+  },
+  {
+    "id": "cvv2-007",
+    "track": "cvv2",
+    "number": 7,
+    "slug": "007-ijepa",
+    "title": "Predictive representation trong latent space thay pixel reconstruction",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2301.08243",
+    "pdf": "https://arxiv.org/pdf/2301.08243"
+  },
+  {
+    "id": "cvv2-008",
+    "track": "cvv2",
+    "number": 8,
+    "slug": "008-group-equivariance",
+    "title": "Group-equivariant convolution và symmetry có cấu trúc",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/1602.07576",
+    "pdf": "https://arxiv.org/pdf/1602.07576"
+  },
+  {
+    "id": "cvv2-009",
+    "track": "cvv2",
+    "number": 9,
+    "slug": "009-token-merging",
+    "title": "Token merging: correspondence, mass và attention efficiency",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2210.09461",
+    "pdf": "https://arxiv.org/pdf/2210.09461"
+  },
+  {
+    "id": "cvv2-010",
+    "track": "cvv2",
+    "number": 10,
+    "slug": "010-swin-v2",
+    "title": "Scaling vision backbones: continuous position bias và normalization",
+    "group": "Representation learning",
+    "paper": "https://arxiv.org/abs/2111.09883",
+    "pdf": "https://arxiv.org/pdf/2111.09883"
+  },
+  {
+    "id": "cvv2-011",
+    "track": "cvv2",
+    "number": 11,
+    "slug": "011-protonet",
+    "title": "Episodic few-shot recognition và geometry của prototypes",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/1703.05175",
+    "pdf": "https://arxiv.org/pdf/1703.05175"
+  },
+  {
+    "id": "cvv2-012",
+    "track": "cvv2",
+    "number": 12,
+    "slug": "012-meta-baseline",
+    "title": "Meta-learning hay supervised representation: tách nguồn cải thiện",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/2003.04390",
+    "pdf": "https://arxiv.org/pdf/2003.04390"
+  },
+  {
+    "id": "cvv2-013",
+    "track": "cvv2",
+    "number": 13,
+    "slug": "013-icarl",
+    "title": "Class-incremental recognition với exemplars và distillation",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/1611.07725",
+    "pdf": "https://arxiv.org/pdf/1611.07725"
+  },
+  {
+    "id": "cvv2-014",
+    "track": "cvv2",
+    "number": 14,
+    "slug": "014-ewc",
+    "title": "Continual learning: Fisher information và stability–plasticity",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/1612.00796",
+    "pdf": "https://arxiv.org/pdf/1612.00796"
+  },
+  {
+    "id": "cvv2-015",
+    "track": "cvv2",
+    "number": 15,
+    "slug": "015-dann",
+    "title": "Domain-adversarial representation và gradient reversal",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/1505.07818",
+    "pdf": "https://arxiv.org/pdf/1505.07818"
+  },
+  {
+    "id": "cvv2-016",
+    "track": "cvv2",
+    "number": 16,
+    "slug": "016-tent",
+    "title": "Test-time adaptation: entropy minimization và failure modes",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/2006.10726",
+    "pdf": "https://arxiv.org/pdf/2006.10726"
+  },
+  {
+    "id": "cvv2-017",
+    "track": "cvv2",
+    "number": 17,
+    "slug": "017-energy-ood",
+    "title": "Open-world recognition bằng energy và OOD calibration",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/2010.03759",
+    "pdf": "https://arxiv.org/pdf/2010.03759"
+  },
+  {
+    "id": "cvv2-018",
+    "track": "cvv2",
+    "number": 18,
+    "slug": "018-openmax",
+    "title": "Open-set recognition và extreme-value tail modeling",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/1511.06233",
+    "pdf": "https://arxiv.org/pdf/1511.06233"
+  },
+  {
+    "id": "cvv2-019",
+    "track": "cvv2",
+    "number": 19,
+    "slug": "019-balanced-softmax",
+    "title": "Long-tailed recognition: prior correction và balanced softmax",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/2007.10740",
+    "pdf": "https://arxiv.org/pdf/2007.10740"
+  },
+  {
+    "id": "cvv2-020",
+    "track": "cvv2",
+    "number": 20,
+    "slug": "020-dividemix",
+    "title": "Learning with noisy labels bằng loss mixture và co-training",
+    "group": "Learning under distribution shift",
+    "paper": "https://arxiv.org/abs/2002.07394",
+    "pdf": "https://arxiv.org/pdf/2002.07394"
+  },
+  {
+    "id": "cvv2-021",
+    "track": "cvv2",
+    "number": 21,
+    "slug": "021-loftr",
+    "title": "Detector-free local correspondence với coarse-to-fine matching",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/2104.00680",
+    "pdf": "https://arxiv.org/pdf/2104.00680"
+  },
+  {
+    "id": "cvv2-022",
+    "track": "cvv2",
+    "number": 22,
+    "slug": "022-superglue",
+    "title": "Feature assignment bằng graph attention và Sinkhorn transport",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1911.11763",
+    "pdf": "https://arxiv.org/pdf/1911.11763"
+  },
+  {
+    "id": "cvv2-023",
+    "track": "cvv2",
+    "number": 23,
+    "slug": "023-raft",
+    "title": "Optical flow qua all-pairs correlation và recurrent refinement",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/2003.12039",
+    "pdf": "https://arxiv.org/pdf/2003.12039"
+  },
+  {
+    "id": "cvv2-024",
+    "track": "cvv2",
+    "number": 24,
+    "slug": "024-pwc-net",
+    "title": "Optical flow: pyramid, warping và cost volume",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1709.02371",
+    "pdf": "https://arxiv.org/pdf/1709.02371"
+  },
+  {
+    "id": "cvv2-025",
+    "track": "cvv2",
+    "number": 25,
+    "slug": "025-psmnet",
+    "title": "Stereo depth: disparity cost volume và 3D aggregation",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1803.08669",
+    "pdf": "https://arxiv.org/pdf/1803.08669"
+  },
+  {
+    "id": "cvv2-026",
+    "track": "cvv2",
+    "number": 26,
+    "slug": "026-monodepth2",
+    "title": "Monocular depth tự giám sát: reprojection, occlusion và scale ambiguity",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1907.01341",
+    "pdf": "https://arxiv.org/pdf/1907.01341"
+  },
+  {
+    "id": "cvv2-027",
+    "track": "cvv2",
+    "number": 27,
+    "slug": "027-dpt",
+    "title": "Dense depth với transformer: multi-scale fusion và scale-invariant targets",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/2103.13413",
+    "pdf": "https://arxiv.org/pdf/2103.13413"
+  },
+  {
+    "id": "cvv2-028",
+    "track": "cvv2",
+    "number": 28,
+    "slug": "028-mvsnet",
+    "title": "Multi-view stereo: differentiable homography và variance cost volume",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1804.02505",
+    "pdf": "https://arxiv.org/pdf/1804.02505"
+  },
+  {
+    "id": "cvv2-029",
+    "track": "cvv2",
+    "number": 29,
+    "slug": "029-dsac",
+    "title": "Robust pose estimation qua differentiable RANSAC",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1609.05158",
+    "pdf": "https://arxiv.org/pdf/1609.05158"
+  },
+  {
+    "id": "cvv2-030",
+    "track": "cvv2",
+    "number": 30,
+    "slug": "030-superpoint",
+    "title": "Interest points và descriptors qua homographic adaptation",
+    "group": "Correspondence and depth",
+    "paper": "https://arxiv.org/abs/1712.07629",
+    "pdf": "https://arxiv.org/pdf/1712.07629"
+  },
+  {
+    "id": "cvv2-031",
+    "track": "cvv2",
+    "number": 31,
+    "slug": "031-bytetrack",
+    "title": "Tracking qua association của cả detections confidence thấp",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2110.06864",
+    "pdf": "https://arxiv.org/pdf/2110.06864"
+  },
+  {
+    "id": "cvv2-032",
+    "track": "cvv2",
+    "number": 32,
+    "slug": "032-trackformer",
+    "title": "Tracking như duy trì object queries theo thời gian",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2101.02702",
+    "pdf": "https://arxiv.org/pdf/2101.02702"
+  },
+  {
+    "id": "cvv2-033",
+    "track": "cvv2",
+    "number": 33,
+    "slug": "033-tapir",
+    "title": "Tracking any point: matching và occlusion-aware refinement",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2306.08637",
+    "pdf": "https://arxiv.org/pdf/2306.08637"
+  },
+  {
+    "id": "cvv2-034",
+    "track": "cvv2",
+    "number": 34,
+    "slug": "034-cotracker",
+    "title": "Joint point tracking và tương tác giữa trajectories",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2307.07635",
+    "pdf": "https://arxiv.org/pdf/2307.07635"
+  },
+  {
+    "id": "cvv2-035",
+    "track": "cvv2",
+    "number": 35,
+    "slug": "035-xmem",
+    "title": "Video object segmentation với multi-store memory",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2207.07115",
+    "pdf": "https://arxiv.org/pdf/2207.07115"
+  },
+  {
+    "id": "cvv2-036",
+    "track": "cvv2",
+    "number": 36,
+    "slug": "036-timesformer",
+    "title": "Video attention: tách tương tác không gian và thời gian",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2102.05095",
+    "pdf": "https://arxiv.org/pdf/2102.05095"
+  },
+  {
+    "id": "cvv2-037",
+    "track": "cvv2",
+    "number": 37,
+    "slug": "037-videomae",
+    "title": "Masked video modeling và temporal redundancy",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2203.12602",
+    "pdf": "https://arxiv.org/pdf/2203.12602"
+  },
+  {
+    "id": "cvv2-038",
+    "track": "cvv2",
+    "number": 38,
+    "slug": "038-actionformer",
+    "title": "Temporal action localization bằng multiscale segment prediction",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2202.07925",
+    "pdf": "https://arxiv.org/pdf/2202.07925"
+  },
+  {
+    "id": "cvv2-039",
+    "track": "cvv2",
+    "number": 39,
+    "slug": "039-e2vid",
+    "title": "Event-based vision: tích lũy events và tái dựng recurrent",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/1811.12899",
+    "pdf": "https://arxiv.org/pdf/1811.12899"
+  },
+  {
+    "id": "cvv2-040",
+    "track": "cvv2",
+    "number": 40,
+    "slug": "040-rife",
+    "title": "Video interpolation: intermediate flow và occlusion-aware synthesis",
+    "group": "Motion and temporal reasoning",
+    "paper": "https://arxiv.org/abs/2011.06294",
+    "pdf": "https://arxiv.org/pdf/2011.06294"
+  },
+  {
+    "id": "cvv2-041",
+    "track": "cvv2",
+    "number": 41,
+    "slug": "041-nafnet",
+    "title": "Restoration không nonlinear activation: multiplicative gating",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2204.04676",
+    "pdf": "https://arxiv.org/pdf/2204.04676"
+  },
+  {
+    "id": "cvv2-042",
+    "track": "cvv2",
+    "number": 42,
+    "slug": "042-restormer",
+    "title": "High-resolution restoration qua transposed channel attention",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2111.09881",
+    "pdf": "https://arxiv.org/pdf/2111.09881"
+  },
+  {
+    "id": "cvv2-043",
+    "track": "cvv2",
+    "number": 43,
+    "slug": "043-swinir",
+    "title": "Local-window transformer cho image restoration",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2108.10257",
+    "pdf": "https://arxiv.org/pdf/2108.10257"
+  },
+  {
+    "id": "cvv2-044",
+    "track": "cvv2",
+    "number": 44,
+    "slug": "044-real-esrgan",
+    "title": "Blind super-resolution và mô hình hóa degradation thực tế",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2107.10833",
+    "pdf": "https://arxiv.org/pdf/2107.10833"
+  },
+  {
+    "id": "cvv2-045",
+    "track": "cvv2",
+    "number": 45,
+    "slug": "045-mprnet",
+    "title": "Multi-stage restoration và supervised feature refinement",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2102.02808",
+    "pdf": "https://arxiv.org/pdf/2102.02808"
+  },
+  {
+    "id": "cvv2-046",
+    "track": "cvv2",
+    "number": 46,
+    "slug": "046-zero-dce",
+    "title": "Zero-reference enhancement với differentiable curve estimation",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2001.06826",
+    "pdf": "https://arxiv.org/pdf/2001.06826"
+  },
+  {
+    "id": "cvv2-047",
+    "track": "cvv2",
+    "number": 47,
+    "slug": "047-retinexformer",
+    "title": "Illumination-guided restoration và Retinex decomposition",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2303.06705",
+    "pdf": "https://arxiv.org/pdf/2303.06705"
+  },
+  {
+    "id": "cvv2-048",
+    "track": "cvv2",
+    "number": 48,
+    "slug": "048-lama",
+    "title": "Large-mask inpainting với Fourier receptive field",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/2109.07161",
+    "pdf": "https://arxiv.org/pdf/2109.07161"
+  },
+  {
+    "id": "cvv2-049",
+    "track": "cvv2",
+    "number": 49,
+    "slug": "049-noise2noise",
+    "title": "Denoising khi cả input lẫn target đều nhiễu",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/1803.04189",
+    "pdf": "https://arxiv.org/pdf/1803.04189"
+  },
+  {
+    "id": "cvv2-050",
+    "track": "cvv2",
+    "number": 50,
+    "slug": "050-noise2self",
+    "title": "Blind-spot denoising và conditional independence",
+    "group": "Restoration and inverse imaging",
+    "paper": "https://arxiv.org/abs/1901.11365",
+    "pdf": "https://arxiv.org/pdf/1901.11365"
+  },
+  {
+    "id": "cvv2-051",
+    "track": "cvv2",
+    "number": 51,
+    "slug": "051-raw-isp",
+    "title": "Learning RAW-to-RGB: packing Bayer và camera pipeline",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1805.01934",
+    "pdf": "https://arxiv.org/pdf/1805.01934"
+  },
+  {
+    "id": "cvv2-052",
+    "track": "cvv2",
+    "number": 52,
+    "slug": "052-deep-burst",
+    "title": "Burst super-resolution: alignment, fusion và subpixel information",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/2101.10997",
+    "pdf": "https://arxiv.org/pdf/2101.10997"
+  },
+  {
+    "id": "cvv2-053",
+    "track": "cvv2",
+    "number": 53,
+    "slug": "053-hdr-transformer",
+    "title": "Ghost-free HDR từ nhiều exposure và context alignment",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/2208.05114",
+    "pdf": "https://arxiv.org/pdf/2208.05114"
+  },
+  {
+    "id": "cvv2-054",
+    "track": "cvv2",
+    "number": 54,
+    "slug": "054-epinet",
+    "title": "Light-field depth: epipolar-plane geometry và angular views",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1802.02379",
+    "pdf": "https://arxiv.org/pdf/1802.02379"
+  },
+  {
+    "id": "cvv2-055",
+    "track": "cvv2",
+    "number": 55,
+    "slug": "055-musiq",
+    "title": "No-reference image quality với multi-scale representation",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/2108.05997",
+    "pdf": "https://arxiv.org/pdf/2108.05997"
+  },
+  {
+    "id": "cvv2-056",
+    "track": "cvv2",
+    "number": 56,
+    "slug": "056-clip-iqa",
+    "title": "Perceptual quality qua image–language comparisons",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/2207.12396",
+    "pdf": "https://arxiv.org/pdf/2207.12396"
+  },
+  {
+    "id": "cvv2-057",
+    "track": "cvv2",
+    "number": 57,
+    "slug": "057-deepgaze",
+    "title": "Saliency prediction: fixation density, center prior và likelihood",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1610.01563",
+    "pdf": "https://arxiv.org/pdf/1610.01563"
+  },
+  {
+    "id": "cvv2-058",
+    "track": "cvv2",
+    "number": 58,
+    "slug": "058-itracker",
+    "title": "Gaze estimation: eyes, face và screen-coordinate geometry",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1606.05814",
+    "pdf": "https://arxiv.org/pdf/1606.05814"
+  },
+  {
+    "id": "cvv2-059",
+    "track": "cvv2",
+    "number": 59,
+    "slug": "059-synthetic-detection",
+    "title": "Synthetic-image forensics và generalization sang generator mới",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1912.11035",
+    "pdf": "https://arxiv.org/pdf/1912.11035"
+  },
+  {
+    "id": "cvv2-060",
+    "track": "cvv2",
+    "number": 60,
+    "slug": "060-learned-compression",
+    "title": "Neural compression: rate–distortion và hyperprior entropy model",
+    "group": "Computational photography and perception",
+    "paper": "https://arxiv.org/abs/1802.01436",
+    "pdf": "https://arxiv.org/pdf/1802.01436"
+  },
+  {
+    "id": "cvv2-061",
+    "track": "cvv2",
+    "number": 61,
+    "slug": "061-pointnet",
+    "title": "Point-set learning và permutation invariance",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/1612.00593",
+    "pdf": "https://arxiv.org/pdf/1612.00593"
+  },
+  {
+    "id": "cvv2-062",
+    "track": "cvv2",
+    "number": 62,
+    "slug": "062-pointnet-plus",
+    "title": "Hierarchical point sets: local grouping và sampling density",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/1706.02413",
+    "pdf": "https://arxiv.org/pdf/1706.02413"
+  },
+  {
+    "id": "cvv2-063",
+    "track": "cvv2",
+    "number": 63,
+    "slug": "063-point-transformer",
+    "title": "Point-cloud attention với relative spatial encoding",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2012.09164",
+    "pdf": "https://arxiv.org/pdf/2012.09164"
+  },
+  {
+    "id": "cvv2-064",
+    "track": "cvv2",
+    "number": 64,
+    "slug": "064-dgcnn",
+    "title": "Dynamic graph convolution và feature-space neighborhoods",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/1801.07829",
+    "pdf": "https://arxiv.org/pdf/1801.07829"
+  },
+  {
+    "id": "cvv2-065",
+    "track": "cvv2",
+    "number": 65,
+    "slug": "065-nerf",
+    "title": "Neural radiance fields và differentiable volume rendering",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2003.08934",
+    "pdf": "https://arxiv.org/pdf/2003.08934"
+  },
+  {
+    "id": "cvv2-066",
+    "track": "cvv2",
+    "number": 66,
+    "slug": "066-instant-ngp",
+    "title": "Multiresolution hash encoding và spatial interpolation",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2201.05989",
+    "pdf": "https://arxiv.org/pdf/2201.05989"
+  },
+  {
+    "id": "cvv2-067",
+    "track": "cvv2",
+    "number": 67,
+    "slug": "067-gaussian-splatting",
+    "title": "3D Gaussian splatting: projection, visibility và densification",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2308.04079",
+    "pdf": "https://arxiv.org/pdf/2308.04079"
+  },
+  {
+    "id": "cvv2-068",
+    "track": "cvv2",
+    "number": 68,
+    "slug": "068-neus",
+    "title": "Surface reconstruction với SDF và unbiased opacity conversion",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2106.10689",
+    "pdf": "https://arxiv.org/pdf/2106.10689"
+  },
+  {
+    "id": "cvv2-069",
+    "track": "cvv2",
+    "number": 69,
+    "slug": "069-deepsdf",
+    "title": "Implicit signed-distance geometry và latent shape completion",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/1901.05103",
+    "pdf": "https://arxiv.org/pdf/1901.05103"
+  },
+  {
+    "id": "cvv2-070",
+    "track": "cvv2",
+    "number": 70,
+    "slug": "070-dust3r",
+    "title": "Geometry không calibration: point maps và global alignment",
+    "group": "3D geometry and reconstruction",
+    "paper": "https://arxiv.org/abs/2312.14132",
+    "pdf": "https://arxiv.org/pdf/2312.14132"
+  },
+  {
+    "id": "cvv2-071",
+    "track": "cvv2",
+    "number": 71,
+    "slug": "071-ddpm",
+    "title": "Diffusion: forward noise và denoising score objective",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2006.11239",
+    "pdf": "https://arxiv.org/pdf/2006.11239"
+  },
+  {
+    "id": "cvv2-072",
+    "track": "cvv2",
+    "number": 72,
+    "slug": "072-ddim",
+    "title": "Diffusion sampling như deterministic trajectory",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2010.02502",
+    "pdf": "https://arxiv.org/pdf/2010.02502"
+  },
+  {
+    "id": "cvv2-073",
+    "track": "cvv2",
+    "number": 73,
+    "slug": "073-score-sde",
+    "title": "Score-based generation qua stochastic differential equations",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2011.13456",
+    "pdf": "https://arxiv.org/pdf/2011.13456"
+  },
+  {
+    "id": "cvv2-074",
+    "track": "cvv2",
+    "number": 74,
+    "slug": "074-latent-diffusion",
+    "title": "Latent generative modeling và autoencoder bottleneck",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2112.10752",
+    "pdf": "https://arxiv.org/pdf/2112.10752"
+  },
+  {
+    "id": "cvv2-075",
+    "track": "cvv2",
+    "number": 75,
+    "slug": "075-flow-matching",
+    "title": "Flow matching: học vector field thay denoising chain",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2210.02747",
+    "pdf": "https://arxiv.org/pdf/2210.02747"
+  },
+  {
+    "id": "cvv2-076",
+    "track": "cvv2",
+    "number": 76,
+    "slug": "076-rectified-flow",
+    "title": "Straightening transport paths và reflow",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2209.03003",
+    "pdf": "https://arxiv.org/pdf/2209.03003"
+  },
+  {
+    "id": "cvv2-077",
+    "track": "cvv2",
+    "number": 77,
+    "slug": "077-consistency",
+    "title": "Consistency models: cùng quỹ đạo, nhiều noise levels",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2303.01469",
+    "pdf": "https://arxiv.org/pdf/2303.01469"
+  },
+  {
+    "id": "cvv2-078",
+    "track": "cvv2",
+    "number": 78,
+    "slug": "078-controlnet",
+    "title": "Spatially controlled generation với trainable residual branch",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2302.05543",
+    "pdf": "https://arxiv.org/pdf/2302.05543"
+  },
+  {
+    "id": "cvv2-079",
+    "track": "cvv2",
+    "number": 79,
+    "slug": "079-cfg",
+    "title": "Classifier-free guidance và trade-off fidelity–diversity",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2207.12598",
+    "pdf": "https://arxiv.org/pdf/2207.12598"
+  },
+  {
+    "id": "cvv2-080",
+    "track": "cvv2",
+    "number": 80,
+    "slug": "080-ddrm",
+    "title": "Diffusion priors cho linear inverse problems",
+    "group": "Generative modeling",
+    "paper": "https://arxiv.org/abs/2201.11793",
+    "pdf": "https://arxiv.org/pdf/2201.11793"
+  },
+  {
+    "id": "cvv2-081",
+    "track": "cvv2",
+    "number": 81,
+    "slug": "081-psenet",
+    "title": "Arbitrarily shaped text: progressive scale expansion",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/1903.12473",
+    "pdf": "https://arxiv.org/pdf/1903.12473"
+  },
+  {
+    "id": "cvv2-082",
+    "track": "cvv2",
+    "number": 82,
+    "slug": "082-aster",
+    "title": "Scene text rectification: thin-plate splines và recognition gradients",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/1808.06097",
+    "pdf": "https://arxiv.org/pdf/1808.06097"
+  },
+  {
+    "id": "cvv2-083",
+    "track": "cvv2",
+    "number": 83,
+    "slug": "083-parseq",
+    "title": "Permuted autoregressive scene-text recognition",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2207.06966",
+    "pdf": "https://arxiv.org/pdf/2207.06966"
+  },
+  {
+    "id": "cvv2-084",
+    "track": "cvv2",
+    "number": 84,
+    "slug": "084-abinet",
+    "title": "Iterative vision–language correction cho text recognition",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2103.06495",
+    "pdf": "https://arxiv.org/pdf/2103.06495"
+  },
+  {
+    "id": "cvv2-085",
+    "track": "cvv2",
+    "number": 85,
+    "slug": "085-svtr",
+    "title": "Scene text recognition qua visual mixing không recurrent encoder",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2205.00159",
+    "pdf": "https://arxiv.org/pdf/2205.00159"
+  },
+  {
+    "id": "cvv2-086",
+    "track": "cvv2",
+    "number": 86,
+    "slug": "086-trocr",
+    "title": "Image-to-text pretraining: vision encoder và causal text decoder",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2109.10282",
+    "pdf": "https://arxiv.org/pdf/2109.10282"
+  },
+  {
+    "id": "cvv2-087",
+    "track": "cvv2",
+    "number": 87,
+    "slug": "087-donut",
+    "title": "OCR-free document parsing và serialized structure",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2111.15664",
+    "pdf": "https://arxiv.org/pdf/2111.15664"
+  },
+  {
+    "id": "cvv2-088",
+    "track": "cvv2",
+    "number": 88,
+    "slug": "088-layoutlmv3",
+    "title": "Document understanding: text, layout và patch alignment",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2204.08387",
+    "pdf": "https://arxiv.org/pdf/2204.08387"
+  },
+  {
+    "id": "cvv2-089",
+    "track": "cvv2",
+    "number": 89,
+    "slug": "089-table-transformer",
+    "title": "Table structure recognition và canonical cell topology",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2110.00061",
+    "pdf": "https://arxiv.org/pdf/2110.00061"
+  },
+  {
+    "id": "cvv2-090",
+    "track": "cvv2",
+    "number": 90,
+    "slug": "090-bttr",
+    "title": "Handwritten mathematical expressions: bidirectional sequence decoding",
+    "group": "OCR and document structure",
+    "paper": "https://arxiv.org/abs/2105.02412",
+    "pdf": "https://arxiv.org/pdf/2105.02412"
+  },
+  {
+    "id": "cvv2-091",
+    "track": "cvv2",
+    "number": 91,
+    "slug": "091-patchcore",
+    "title": "Industrial anomaly detection với patch memory và coreset",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2106.08265",
+    "pdf": "https://arxiv.org/pdf/2106.08265"
+  },
+  {
+    "id": "cvv2-092",
+    "track": "cvv2",
+    "number": 92,
+    "slug": "092-padim",
+    "title": "Anomaly localization bằng Gaussian patch distributions",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2011.08785",
+    "pdf": "https://arxiv.org/pdf/2011.08785"
+  },
+  {
+    "id": "cvv2-093",
+    "track": "cvv2",
+    "number": 93,
+    "slug": "093-loco",
+    "title": "Logical anomaly detection và global structural constraints",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2206.12410",
+    "pdf": "https://arxiv.org/pdf/2206.12410"
+  },
+  {
+    "id": "cvv2-094",
+    "track": "cvv2",
+    "number": 94,
+    "slug": "094-nnunet",
+    "title": "3D medical segmentation như data-driven system configuration",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/1809.10486",
+    "pdf": "https://arxiv.org/pdf/1809.10486"
+  },
+  {
+    "id": "cvv2-095",
+    "track": "cvv2",
+    "number": 95,
+    "slug": "095-stardist",
+    "title": "Cell instance segmentation qua star-convex polygons",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/1806.03535",
+    "pdf": "https://arxiv.org/pdf/1806.03535"
+  },
+  {
+    "id": "cvv2-096",
+    "track": "cvv2",
+    "number": 96,
+    "slug": "096-bit-change",
+    "title": "Remote-sensing change detection và semantic token interaction",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2103.00208",
+    "pdf": "https://arxiv.org/pdf/2103.00208"
+  },
+  {
+    "id": "cvv2-097",
+    "track": "cvv2",
+    "number": 97,
+    "slug": "097-spectralformer",
+    "title": "Hyperspectral representation: spectral neighborhoods và cross-layer fusion",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2107.02988",
+    "pdf": "https://arxiv.org/pdf/2107.02988"
+  },
+  {
+    "id": "cvv2-098",
+    "track": "cvv2",
+    "number": 98,
+    "slug": "098-p2pnet",
+    "title": "Crowd counting như point-set prediction và one-to-one assignment",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2107.12746",
+    "pdf": "https://arxiv.org/pdf/2107.12746"
+  },
+  {
+    "id": "cvv2-099",
+    "track": "cvv2",
+    "number": 99,
+    "slug": "099-smpl",
+    "title": "Articulated body geometry: shape, pose và differentiable skinning",
+    "group": "Scientific and structured vision",
+    "paper": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf",
+    "pdf": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf"
+  },
+  {
+    "id": "cvv2-100",
+    "track": "cvv2",
+    "number": 100,
+    "slug": "100-fourier-operator",
+    "title": "Scientific imaging: Fourier neural operators và function-space learning",
+    "group": "Scientific and structured vision",
+    "paper": "https://arxiv.org/abs/2010.08895",
+    "pdf": "https://arxiv.org/pdf/2010.08895"
+  }
+]
