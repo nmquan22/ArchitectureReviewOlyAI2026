@@ -8,7 +8,7 @@ for track in ['cvv2','nlpv2']:
  for i in items:
   p=ROOT/f'content/{track}/{i["slug"]}.md'
   if not p.exists():continue
-  f=figs[i['id']]; kind='Hình gốc' if f['kind']=='paper-figure' else 'Đoạn phương pháp gốc (paper không có hình kiến trúc)'
+  f=figs[i['id']]; kind={'paper-figure':'Hình gốc','paper-table':'Bảng gốc','method-excerpt':'Đoạn trích phương pháp gốc'}.get(f['kind'],'Trích từ paper')
   block=f'''<!-- FIGURE_START -->
 ![{kind}: {i['title']}](../../{f['file']})
 
