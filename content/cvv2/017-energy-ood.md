@@ -15,7 +15,7 @@ Max softmax probability → nhận ra logits cùng dịch vẫn cho confidence y
 Energy E(x)=−T logsumexp(logits/T). Theo convention này, in-distribution thường được kỳ vọng energy thấp hơn OOD sau training phù hợp. Score direction và threshold phải nhất quán khi tính AUROC/FPR. Dịch tất cả logits một hằng số làm energy đổi dù softmax không đổi.
 
 ```math
-E_T(x)=-T log sum_c exp(z_c/T); p(c|x)=softmax(z/T)
+E_T(x)=-T\log\sum_c\exp(z_c/T),\quad p(c|x)=\operatorname{softmax}(z/T)
 ```
 
 Energy không là density của input và không được calibration probability tự động. Benchmark dễ có low-level artifacts làm OOD detection giả cao. Tune threshold trên known validation distribution không đảm bảo reject unknown shifts.

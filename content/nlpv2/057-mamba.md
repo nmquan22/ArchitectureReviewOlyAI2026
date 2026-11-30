@@ -20,6 +20,14 @@ Input projections/gating/local convolution tạo features. B_t,C_t,Δ_t từ cur
 
 Linear sequence complexity không có nghĩa always faster mọi short length/hardware. Fixed state limits exact retrieval; selective control cải thiện nhưng không tạo unlimited memory. Δ positivity/stability và precision ảnh hưởng scan. Lab scalar selective recurrence ZOH safe expm1.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Selective state spaces và input-dependent recurrence](../../docs/assets/flows-v2/nlpv2-057.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

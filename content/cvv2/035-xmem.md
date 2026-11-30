@@ -20,6 +20,14 @@ R_t=V_M\operatorname{softmax}(\operatorname{sim}(K_M,Q_t)),\qquad M_{long}\lefta
 
 Semi-supervised VOS ở đây nghĩa có first-frame annotation, khác unlabeled-data SSL. J&F, long-video robustness và peak memory cần báo cùng nhau. Một mask sai được ghi vào memory có thể tạo feedback drift; occlusion và object disappearance cần xử lý explicit. Lab chỉ kiểm tra key-value retrieval.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Video object segmentation với multi-store memory](../../docs/assets/flows-v2/cvv2-035.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

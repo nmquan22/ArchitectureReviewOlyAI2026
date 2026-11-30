@@ -15,7 +15,7 @@ Pipeline mention detector bỏ candidate sớm → enumerate spans dùng shared 
 Span representation nối start, end, width và attention-weighted interior. Mention score giúp pruning; pair score gồm mention terms và antecedent compatibility. Dummy antecedent chứa trường hợp không mention hoặc chưa có antecedent. Gold cluster sinh nhiều valid antecedents, nên loss là log tổng probability trên tập gold, không CE một antecedent tùy ý.
 
 ```math
-L_i=-log sum_{j in GOLD(i)} p(antecedent_i=j); s(i,j)=s_m(i)+s_m(j)+s_pair(i,j)
+L_i=-\log\sum_{j\in GOLD(i)}p(a_i=j),\quad s(i,j)=s_m(i)+s_m(j)+s_{pair}(i,j)
 ```
 
 Pruning tạo ceiling mention recall. Coreference clusters được tạo qua transitive closure của links; pair accuracy không trực tiếp bằng cluster metrics như MUC/B³/CEAF. Gold mentions là diagnostic khác end-to-end setting.

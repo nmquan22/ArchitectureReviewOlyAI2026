@@ -15,7 +15,7 @@ Tăng model/window theo recipe cũ → activation magnitudes và position tables
 Cosine attention normalize Q,K rồi chia learned temperature có chặn để kiểm soát logit scale. Continuous position-bias MLP nhận tọa độ tương đối đã transform log thay vì lookup một bảng chỉ khớp window cũ. Đây là điều kiện để transfer resolution tốt hơn, không làm attention tự bất biến mọi resize.
 
 ```math
-A_ij = cos(q_i,k_j)/tau + MLP(sign(delta_ij) log(1+|delta_ij|))
+A_{ij}=\cos(q_i,k_j)/\tau+\operatorname{MLP}(\operatorname{sign}(\Delta_{ij})\log(1+|\Delta_{ij}|))
 ```
 
 Khi scale compute, memory techniques và data/pretraining có vai trò lớn; không quy mọi gain cho bias MLP. Cosine attention làm scale input không đổi nội dung similarity nhưng temperature vẫn điều khiển entropy và gradient.

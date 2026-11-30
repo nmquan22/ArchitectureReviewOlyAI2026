@@ -15,7 +15,7 @@ Instance contrastive yêu cầu negative design → tự distill giữa views �
 Student và teacher dùng các crop khác nhau; head trả K logits. Teacher subtract running center rồi softmax temperature thấp; student dùng temperature khác. Cross-entropy khớp distribution giữa views, stop-gradient ở teacher. Center theo batch thống kê output; EMA cập nhật weights là một state khác, không được nhầm hai moving averages.
 
 ```math
-p_t=softmax((z_t-c)/tau_t); L=-sum_k p_t[k] log softmax(z_s/tau_s)[k]
+p_t=\operatorname{softmax}((z_t-c)/\tau_t),\quad L=-\sum_kp_t(k)\log\operatorname{softmax}(z_s/\tau_s)_k
 ```
 
 Centering chống một vài dimensions thống trị; sharpening tránh target đồng đều. Hai cơ chế phải cân bằng, nên hạ temperature tùy ý có thể làm training mất ổn định. Attention maps có thể gợi object structure nhưng không phải segmentation labels hay bằng chứng grounding nhân quả.

@@ -12,7 +12,7 @@ OUT=ROOT/'docs/assets/papers-v2';OUT.mkdir(parents=True,exist_ok=True)
 manifest=ROOT/'research/v2/figures.json';allfig=json.loads(manifest.read_text()) if manifest.exists() else {}
 # Figure numbers reviewed for these papers. Others are selected by method-caption priority.
 choices={'cvv2-001':1,'cvv2-002':2,'cvv2-003':1,'cvv2-004':1,'cvv2-005':3,'cvv2-006':3,'cvv2-007':3,'cvv2-008':1,'cvv2-009':1,'cvv2-010':1}
-choices.update({'cvv2-039':4,'cvv2-012':1,'cvv2-024':3,'cvv2-028':1,'cvv2-031':2,'cvv2-048':2,'cvv2-061':2,'cvv2-063':2,'cvv2-064':3,'cvv2-067':2,'cvv2-069':4,'cvv2-071':2,'cvv2-074':3,'cvv2-075':2,'cvv2-076':2,'cvv2-088':3,'cvv2-092':2,'cvv2-096':2,'cvv2-099':3,'cvv2-100':2,'nlpv2-001':2,'nlpv2-002':1,'nlpv2-003':2,'nlpv2-008':2,'nlpv2-010':3,'nlpv2-019':4,'nlpv2-021':3,'nlpv2-030':1,'nlpv2-031':3,'nlpv2-041':3,'nlpv2-047':2,'nlpv2-055':3,'nlpv2-070':2,'nlpv2-074':2,'nlpv2-091':2})
+choices.update({'cvv2-093':5,'nlpv2-024':2,'cvv2-039':4,'cvv2-012':1,'cvv2-024':3,'cvv2-028':1,'cvv2-031':2,'cvv2-048':2,'cvv2-061':2,'cvv2-063':2,'cvv2-064':3,'cvv2-067':2,'cvv2-069':4,'cvv2-071':2,'cvv2-074':3,'cvv2-075':2,'cvv2-076':2,'cvv2-088':3,'cvv2-092':2,'cvv2-096':2,'cvv2-099':3,'cvv2-100':2,'nlpv2-001':2,'nlpv2-002':1,'nlpv2-003':2,'nlpv2-008':2,'nlpv2-010':3,'nlpv2-019':4,'nlpv2-021':3,'nlpv2-030':1,'nlpv2-031':3,'nlpv2-041':3,'nlpv2-047':2,'nlpv2-055':3,'nlpv2-070':2,'nlpv2-074':2,'nlpv2-091':2})
 
 for item in items:
  path=CACHE/(item['id']+'.pdf')
@@ -22,8 +22,9 @@ for item in items:
   if pn>=min(len(doc),14):break
   for b in page.get_text('blocks'):
    text=b[4].strip();m=re.match(r'^(?:Figure|Fig\.)\s*(\d+)[.:]',text,re.I)
+   if not m and item['id'] in ['cvv2-093','nlpv2-024']:m=re.match(r'^(?:Figure|Fig\.?)\s*(\d+)\s',text,re.I)
    if m:
-    num=int(m[1]);score=10*(num==choices.get(item['id'])) if item['id'] in choices else 0
+    num=int(m[1]);score=1000*(num==choices.get(item['id'])) if item['id'] in choices else 0
     if item['id'] not in choices:
      score+=sum(3 for w in ['architecture','overview','framework','pipeline','schematic','illustration'] if w in text.lower())
      score+=max(0,4-num)
@@ -60,6 +61,9 @@ for item in items:
   pn=min(2,len(doc)-1);page=doc[pn];text='Trích đoạn phương pháp/toán học; paper không có caption Figure trong phần chính.'
   clip=fitz.Rect(30,65,page.rect.width-30,min(page.rect.height-45,435));kind='method-excerpt';label='Method excerpt'
  manual={
+ 'cvv2-093':(7,(45,50,550,300),'Fig. 5','paper-figure'),
+ 'nlpv2-092':(1,(70,60,530,216),'Table 1','paper-table'),
+ 'nlpv2-037':(2,(305,60,532,121),'Table 3','paper-table'),
  'cvv2-092':(1,(40,78,560,235),'Fig. 2','paper-figure'),
  'cvv2-063':(2,(306,574,548,681),'Figure 2','paper-figure'),
  'nlpv2-001':(2,(106,78,510,242),'Figure 2','paper-figure'),

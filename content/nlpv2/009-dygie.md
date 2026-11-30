@@ -15,7 +15,7 @@ Independent task heads → shared span candidates → propagate coreference/rela
 Span enumeration và pruning tạo nodes. Predicted soft links cho phép message passing; coreference có thể truyền entity identity từ mention rõ ở câu khác tới mention mơ hồ. Event arguments liên hệ trigger–entity, relations liên hệ entity pairs. Joint training không tự bảo đảm mọi outputs nhất quán, vì decoder và supervision vẫn task-specific.
 
 ```math
-g_i_new=Gate(g_i, sum_j A_ij W g_j); L=lambda_e L_entity+lambda_r L_relation+lambda_v L_event
+g_i^\prime=\operatorname{Gate}(g_i,\sum_j A_{ij}Wg_j),\quad L=\lambda_eL_{entity}+\lambda_rL_{relation}+\lambda_vL_{event}
 ```
 
 Span candidates tạo bottleneck recall và graph edges có thể sai. Cross-sentence gain phải được đo theo distance; overallF1 có thể do encoder/context window. Không đưa gold coreference edges vào test khi pipeline yêu cầu predicted links.

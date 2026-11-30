@@ -15,7 +15,7 @@ Pretrain trên một bộ ảnh chuẩn → thu thập dữ liệu lớn hơn nh
 Pipeline dữ liệu dùng một encoder ánh xạ ảnh, nearest-neighbor retrieval tới nguồn curated và dedup để xây tập pretraining. Encoder học global class-token và local patch objectives. Head phục vụ loss có thể bị bỏ khi lấy feature. Vì cấu hình teacher lớn có thể rất tốn compute, học inference interface của frozen features khác việc tái tạo toàn pretraining.
 
 ```math
-f(x)=[h_CLS,h_patch_1,...,h_patch_N]; retrieval_score(q,d)=normalize(f(q))^T normalize(f(d))
+H(x)=[h_{CLS},h_1,\ldots,h_N],\quad s(q,d)=\operatorname{norm}(h_{CLS}^q)^T\operatorname{norm}(h_{CLS}^d)
 ```
 
 PCA patch colors là phép trực quan hóa feature, không phải nhãn semantic được đảm bảo. Pretraining contamination và distribution coverage phải được xem khi đánh giá transfer. So models cùng objective nhưng khác data chưa cô lập architecture.

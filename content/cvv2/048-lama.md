@@ -20,6 +20,14 @@ Y_g=\mathcal F^{-1}(g_\theta(\mathcal F(X_g))),\quad \hat I=(1-M)\odot I+M\odot 
 
 Global spectral interaction không có nghĩa hiểu semantics hoàn hảo; hallucinated content chưa chắc đúng. FFT boundary periodicity và mismatch mask types gây artifacts. Đánh giá theo hole area/shape và out-of-training resolution, không chỉ mean FID. Lab chỉ FFT roundtrip/filter minh họa receptive field.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Large-mask inpainting với Fourier receptive field](../../docs/assets/flows-v2/cvv2-048.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

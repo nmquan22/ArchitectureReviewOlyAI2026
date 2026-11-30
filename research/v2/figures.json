@@ -1474,17 +1474,17 @@
   "cvv2-093": {
     "file": "docs/assets/papers-v2/cvv2-093.webp",
     "source_pdf": "https://link.springer.com/content/pdf/10.1007/s11263-022-01578-9.pdf",
-    "page": 3,
-    "figure": "Method excerpt",
-    "kind": "method-excerpt",
+    "page": 8,
+    "figure": "Fig. 5",
+    "kind": "paper-figure",
     "crop_pdf_points": [
-      30.0,
-      65.0,
-      565.28,
-      435.0
+      45.0,
+      50.0,
+      550.0,
+      300.0
     ],
-    "width": 1057,
-    "height": 778,
+    "width": 1038,
+    "height": 522,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "cvv2-094": {
@@ -1971,16 +1971,16 @@
     "file": "docs/assets/papers-v2/nlpv2-024.webp",
     "source_pdf": "https://arxiv.org/pdf/2112.04426",
     "page": 3,
-    "figure": "Method excerpt",
-    "kind": "method-excerpt",
+    "figure": "Figure 2",
+    "kind": "paper-figure",
     "crop_pdf_points": [
-      30.0,
-      65.0,
-      565.28,
-      435.0
+      45.0,
+      77.04,
+      560.28,
+      280.73
     ],
-    "width": 1009,
-    "height": 778,
+    "width": 1001,
+    "height": 395,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-025": {
@@ -2179,16 +2179,16 @@
     "file": "docs/assets/papers-v2/nlpv2-037.webp",
     "source_pdf": "https://arxiv.org/pdf/2005.12592",
     "page": 3,
-    "figure": "Method excerpt",
-    "kind": "method-excerpt",
+    "figure": "Table 3",
+    "kind": "paper-table",
     "crop_pdf_points": [
-      30.0,
-      65.0,
-      565.0,
-      435.0
+      305.0,
+      60.0,
+      532.0,
+      121.0
     ],
-    "width": 988,
-    "height": 778,
+    "width": 478,
+    "height": 124,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-038": {
@@ -3058,17 +3058,17 @@
   "nlpv2-092": {
     "file": "docs/assets/papers-v2/nlpv2-092.webp",
     "source_pdf": "https://arxiv.org/pdf/1908.07245",
-    "page": 3,
-    "figure": "Method excerpt",
-    "kind": "method-excerpt",
+    "page": 2,
+    "figure": "Table 1",
+    "kind": "paper-table",
     "crop_pdf_points": [
-      30.0,
-      65.0,
-      565.0,
-      435.0
+      70.0,
+      60.0,
+      530.0,
+      216.0
     ],
-    "width": 973,
-    "height": 778,
+    "width": 907,
+    "height": 326,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-093": {

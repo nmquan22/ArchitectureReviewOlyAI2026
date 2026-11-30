@@ -20,6 +20,14 @@ x_t=(1-t)x_0+tx_1,\quad u_t=x_1-x_0,\quad L_{CFM}=\mathbb E\|v_\theta(x_t,t)-u_t
 
 OT path wording không tự có nghĩa minibatch endpoints đã được optimal-transport matched. Direction time convention có thể ngược diffusion libraries; document base/data rõ. Few-step quality phụ thuộc curvature/solver và model error. Lab straight path target velocities, không numerical generation.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Flow matching: học vector field thay denoising chain](../../docs/assets/flows-v2/cvv2-075.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

@@ -20,6 +20,14 @@ Mỗi Gaussian có center μ, covariance Σ=R S Sᵀ Rᵀ, opacity và spherical
 
 Real-time tùy resolution, primitive count và hardware. Geometry có thể không physical vì optimizes photometric fit; floaters/transparency artifacts và view extrapolation còn khó. Size memory/primitives và quality nên báo cùng FPS. Lab chỉ positive-definite covariance parameterization, không tile rasterizer.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: 3D Gaussian splatting: projection, visibility và densification](../../docs/assets/flows-v2/cvv2-067.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

@@ -15,7 +15,7 @@ Distill CLS token → thêm patch targets để có dense representation → tha
 Teacher nhìn unmasked view và tạo patch logits; student nhìn view bị mask, dự đoán distribution ở các vị trí mask tương ứng. CLS loss khớp global views; patch loss yêu cầu spatial correspondence trong cùng crop/mapping. Crop geometry khác nhau không cho phép khớp patch index ngây thơ. Head sharing giữa global và local objectives là một lựa chọn cần đọc ablation.
 
 ```math
-L=L_CLS + lambda * sum_i mask_i CE(p_teacher_patch_i,p_student_patch_i)/sum_i mask_i
+L=L_{CLS}+\lambda\frac{\sum_i m_i CE(p^t_i,p^s_i)}{\sum_i m_i}
 ```
 
 Không thể thay patch target bằng ground-truth class label của ảnh rồi gọi tương đương: loss sẽ bỏ tính local. Teacher patch uncertainty, mask ratio và crop có thể thay semantic granularity học được. Đo dense transfer riêng vì linear classification không kiểm tra đầy đủ patch features.

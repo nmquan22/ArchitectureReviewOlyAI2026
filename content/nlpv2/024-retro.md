@@ -23,9 +23,9 @@ Scale database và pretraining cost lớn: không phải baseline train nhỏ d�
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->
-![Đoạn trích phương pháp gốc: Retrieval-enhanced language modeling ở mức chunk](../../docs/assets/papers-v2/nlpv2-024.webp)
+![Hình gốc: Retrieval-enhanced language modeling ở mức chunk](../../docs/assets/papers-v2/nlpv2-024.webp)
 
-*Đoạn trích phương pháp gốc · Method excerpt · trang PDF 3. [Mở PDF nguồn](https://arxiv.org/pdf/2112.04426#page=3). Bản quyền thuộc tác giả/nhà xuất bản; cắt từ paper để đọc và bình luận. Tọa độ vùng cắt được lưu trong `research/v2/figures.json`.*
+*Hình gốc · Figure 2 · trang PDF 3. [Mở PDF nguồn](https://arxiv.org/pdf/2112.04426#page=3). Bản quyền thuộc tác giả/nhà xuất bản; cắt từ paper để đọc và bình luận. Tọa độ vùng cắt được lưu trong `research/v2/figures.json`.*
 <!-- FIGURE_END -->
 
 Hình RETRO architecture: tách frozen retrieval/index, neighbor encoder và decoder chunked cross-attention. Nhìn chunk boundary offset để tránh leakage tương lai.

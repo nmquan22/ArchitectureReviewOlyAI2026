@@ -20,6 +20,14 @@ L=R_y+R_z+\lambda D(x,\hat x),\quad R_y=\mathbb E[-\log_2p_{\hat y|\hat z}(\hat 
 
 Estimated entropy và actual bitstream size phải phân biệt. Hyperprior chỉ thắng nếu giảm Ry nhiều hơn cost Rz; không được bỏ side-information. PSNR vs MS-SSIM đổi quality trade-off; bpp tính theo original image pixels. Floating-point entropy parameters phải consistent encoder/decoder.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Neural compression: rate–distortion và hyperprior entropy model](../../docs/assets/flows-v2/cvv2-060.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

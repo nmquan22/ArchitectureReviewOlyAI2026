@@ -15,7 +15,7 @@ Fine-tune chỉ data mới → catastrophic forgetting → rehearsal exemplars g
 iCaRL chọn exemplars bằng herding để mean subset xấp xỉ class mean. Khi bộ nhớ tổng cố định, số exemplars/class giảm theo số classes. Distillation targets từ model cũ phải đóng băng trước update. Representation đổi khiến exemplars cũ cũng cần re-encode để tính class means mới.
 
 ```math
-L=L_new_labels + lambda*BCE(old_logits,new_model_old_outputs); y=argmin_k ||f(x)-mean_{e in E_k}f(e)||
+L=L_{new}+\lambda\,BCE(\sigma(z_{student,old}),\sigma(z_{teacher,old})),\quad \hat y=\arg\min_k\|f(x)-|E_k|^{-1}\sum_{e\in E_k}f(e)\|
 ```
 
 Rehearsal memory budget phải bao gồm images/features và metadata. Accuracy cuối không cho biết quên ở bước nào; báo average incremental accuracy và forgetting. Test-task identity có được cho không làm thay đổi độ khó rất lớn.

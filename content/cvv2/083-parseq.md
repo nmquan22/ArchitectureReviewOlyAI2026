@@ -20,6 +20,14 @@ p(y|I)=\prod_{k=1}^{L}p(y_{\pi_k}|y_{\pi_{<k}},I),\quad M_{ij}=\mathbf1[\operato
 
 Nếu diagonal/current target token lộ vào query thì loss thấp do leakage, không phải OCR giỏi. More permutations tăng training compute; fair comparison cần same data/compute. Language prior có thể “sửa” ID/code hiếm sai dù ảnh đúng, nên báo alphanumeric/OOV cases và word accuracy/edit distance. AR/NAR/refinement latency phải bao gồm iterations và beam nếu dùng.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Permuted autoregressive scene-text recognition](../../docs/assets/flows-v2/cvv2-083.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

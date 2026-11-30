@@ -15,7 +15,7 @@ Pixel autoencoding nhấn texture → latent prediction nhấn representation te
 Context encoder chỉ nhìn context block; target encoder tạo embedding ở target blocks từ ảnh đầy đủ theo thiết kế. Predictor nhận context embeddings cùng positional target queries, trả vectors ở vị trí cần đoán. Nếu target encoder cũng nhận gradient trực tiếp theo loss này, nghiệm trivial cần được xét lại; stop-gradient/EMA là thành phần của thuật toán.
 
 ```math
-L = mean_{target blocks k} mean_{i in block k} ||predictor(h_context,pos_i)-stopgrad(h_target_i)||_1
+L=\frac1K\sum_k\frac1{|B_k|}\sum_{i\in B_k}\|P(h_{context},pos_i)-\operatorname{SG}(h_i^{target})\|_1
 ```
 
 Masking theo block tạo khác biệt với independent token masks: context phải chứa thông tin semantic đủ rộng, target cần đủ lớn để không chỉ nội suy texture. Latent distance thấp chưa chứng minh reasoning; kiểm tra transfer và robustness tới thay đổi low-level pixels.

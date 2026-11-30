@@ -15,7 +15,7 @@ CNN dùng translation weight sharing → augmentation rotation yêu cầu học 
 Với group G, feature có thêm trục orientation. Input transformation T_g phải dẫn tới feature transformation tương ứng, không phải mọi feature giữ nguyên. Group pooling có thể loại thông tin hướng, phù hợp classification nhưng nguy hiểm cho pose hoặc directional decisions. Rotations arbitrary trên grid còn có interpolation errors; bảo đảm chính xác dễ hơn với các đối xứng90 độ.
 
 ```math
-Phi(T_g x)=rho(g)Phi(x); invariant_output=Pool_{g in G} Phi(x,g)
+\Phi(T_gx)=\rho(g)\Phi(x),\quad y_{inv}=\operatorname{Pool}_{g\in G}\Phi(x,g)
 ```
 
 “Rotation invariant” không tự là thuộc tính tốt: task phân biệt6 và9 hoặc cần orientation sẽ mất signal. G-equivariance cũng khác SE(3)-equivariance trong3D vì representation và group actions khác nhau.

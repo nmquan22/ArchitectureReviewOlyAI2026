@@ -15,7 +15,7 @@ Hand-engineered grammar features → neural span representations → self-attent
 Boundary/fencepost representations tạo span vector từ hiệu hidden ở hai endpoints. MLP cho score từng label của span(i,j). Một binary tree score cộng các span scores, CKY chọn split k tối ưu. Độ phức tạp cubic theo length ở bản naive; labels/unary chains và binarization cần quy tắc riêng khi map về treebank.
 
 ```math
-V[i,j]=span_score(i,j)+max_{i<k<j}(V[i,k]+V[k,j]); score(T)=sum_{(i,j,l) in T} s(i,j,l)
+V_{ij}=s_{span}(i,j)+\max_{i<k<j}(V_{ik}+V_{kj}),\quad S(T)=\sum_{(i,j,l)\in T}s(i,j,l)
 ```
 
 Local span accuracy không bằng parse F1; invalid crossing spans có thể làm metric khó đọc. Nếu train structured hinge, loss-augmented inference khác decode thông thường. Tokenization khác treebank boundaries cần được giải trước, đặc biệt punctuation.

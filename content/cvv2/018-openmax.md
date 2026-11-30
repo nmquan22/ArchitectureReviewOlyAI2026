@@ -15,7 +15,7 @@ Threshold maximum confidence → confidence quá cao với unknown → mô hình
 Tính mean activation vector theo class từ samples được phân loại đúng; fit Weibull tail cho các distances lớn. Test sample có activation xa class center sẽ bị giảm phần score của top classes. Cần đọc đúng metric distance và tail fitting; nearest center distance riêng chưa là OpenMax đầy đủ.
 
 ```math
-outlier_weight_k(x)=WeibullCDF(distance(v(x),mu_k)); recalibrated_known_k=(1-w_k)*v_k
+\omega_k(x)=\alpha_kF_k^{Weibull}(d(v(x),\mu_k)),\quad \hat v_k=(1-\omega_k)v_k
 ```
 
 Feature space và tail sample count ảnh hưởng ước lượng. Unknown không là một class thống nhất; threshold/class calibration cần kiểm tra under shift. Tỷ lệ unknown trong evaluation cũng làm accuracy tổng thay đổi dù detector không đổi.

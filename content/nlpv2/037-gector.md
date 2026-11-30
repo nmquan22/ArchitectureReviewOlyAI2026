@@ -23,9 +23,9 @@ Một pass không encode mọi many-to-many edit; label vocabulary coverage tạ
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->
-![Đoạn trích phương pháp gốc: Grammatical error correction như token edit classification](../../docs/assets/papers-v2/nlpv2-037.webp)
+![Bảng gốc: Grammatical error correction như token edit classification](../../docs/assets/papers-v2/nlpv2-037.webp)
 
-*Đoạn trích phương pháp gốc · Method excerpt · trang PDF 3. [Mở PDF nguồn](https://arxiv.org/pdf/2005.12592#page=3). Bản quyền thuộc tác giả/nhà xuất bản; cắt từ paper để đọc và bình luận. Tọa độ vùng cắt được lưu trong `research/v2/figures.json`.*
+*Bảng gốc · Table 3 · trang PDF 3. [Mở PDF nguồn](https://arxiv.org/pdf/2005.12592#page=3). Bản quyền thuộc tác giả/nhà xuất bản; cắt từ paper để đọc và bình luận. Tọa độ vùng cắt được lưu trong `research/v2/figures.json`.*
 <!-- FIGURE_END -->
 
 Bảng iterative correction trong paper phù hợp để đọc tags→draft→pass kế; paper không có architecture figure, dùng table/đoạn phương pháp và code tự kiểm chứng.

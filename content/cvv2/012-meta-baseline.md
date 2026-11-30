@@ -15,7 +15,7 @@ Train classifier supervised → bỏ head và dùng nearest-centroid → fine-tu
 Backbone được học classification trước, rồi tiếp tục theo episodic objective. Cosine metric cùng learned scale có thể thay squared distance để kiểm soát logit magnitude. Representation discrimination giữa base classes và adaptation tới novel classes có thể xung đột: nhiều episodic epochs chưa chắc tốt hơn.
 
 ```math
-logit(q,k)=alpha * cos(f(q),c_k); train_episode=CE(logits,local_query_labels)
+z_{qk}=\alpha\cos(f(q),c_k),\quad L_{episode}=CE(z,y_{query})
 ```
 
 Pretraining data, augment và epoch budget là confounders. So một meta-learner yếu với một encoder pretrained mạnh không đo tác dụng meta-learning. Domain shift cần được giữ riêng với novel-label shift.

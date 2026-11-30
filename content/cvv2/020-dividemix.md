@@ -15,10 +15,18 @@ Train mọi noisy label bằng CE → model nhớ noise → dùng small-loss đ�
 Loss normalized theo sample được fit two-component mixture; posterior clean probability dùng để blend observed label với prediction. Hai model không nên dùng chính partition của mình như bằng chứng độc lập. Small loss chỉ là heuristic: minority/hard clean examples có thể bị gán noisy.
 
 ```math
-y_refined = w_clean*y_observed + (1-w_clean)*p_model; y_sharp=Normalize(y_refined^(1/T))
+\tilde y=w_{clean}y_{observed}+(1-w_{clean})p_{model},\quad y_{sharp}=\operatorname{Normalize}(\tilde y^{1/T})
 ```
 
 Noise process dependent on instance/class có thể phá small-loss separation. Warmup quá lâu cho phép nhớ noise, quá ngắn chưa có separation. Accuracy trên noisy train không đo khả năng khử nhãn sai.
+
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Learning with noisy labels bằng loss mixture và co-training](../../docs/assets/flows-v2/cvv2-020.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
 
 ## Đọc hình gốc trong paper
 

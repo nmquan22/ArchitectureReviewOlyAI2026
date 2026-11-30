@@ -15,7 +15,7 @@ Pairwise MLP arc scores → tách dependent/head projections → biaffine scorin
 Encoder tạo H[L,D], hai MLP sinh dependent/head vectors. Biaffine score có bilinear interaction và affine bias; label head có thể dùng projections khác. Training có thể CE theo head của từng dependent, nhưng inference cần nonprojective MST hoặc projective Eisner theo protocol. UAS bỏ relation label, LAS yêu cầu cả arc và label đúng.
 
 ```math
-s(i<-j)=h_dep(i)^T U h_head(j)+w^T[h_dep(i);h_head(j)]+b; tree*=argmax_{tree T} sum_(j->i in T) s(i<-j)
+s(i\leftarrow j)=h_i^{dep\,T}Uh_j^{head}+w^T[h_i^{dep};h_j^{head}]+b,\quad T^*=\arg\max_T\sum_{(j\to i)\in T}s(i\leftarrow j)
 ```
 
 Chiều score matrix phải cố định: row là dependent hay head. Self-arcs phải bị mask. Independent head choices có thể tạo cycle dù từng row có softmax hợp lệ; root convention còn quyết định single-root vs multi-root decoding.

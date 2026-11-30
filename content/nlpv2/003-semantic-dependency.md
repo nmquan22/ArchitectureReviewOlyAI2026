@@ -15,7 +15,7 @@ Syntactic tree parser → giữ biaffine scorer nhưng thay output space thành 
 Arc matrix[L,L] mô hình hóa edge Bernoulli; relation label distribution có điều kiện edge tồn tại. Multi-head structures khác với multi-label types trên một edge. Mask PAD/self-arcs và xử lý top nodes theo scheme cụ thể. Một graph có thể yêu cầu acyclicity ở annotation, nhưng unconstrained edge decoding không tự enforce điều đó.
 
 ```math
-p(edge_ij)=sigmoid(s_arc_ij); L=BCE(edge_scores,A)+lambda sum_{A_ij=1} CE(label_ij,r_ij)
+p(A_{ij}=1)=\sigma(s_{ij}^{arc}),\quad L=BCE(s^{arc},A)+\lambda\sum_{A_{ij}=1}CE(z_{ij}^{label},r_{ij})
 ```
 
 Gán mọi non-edge một relation NONE rồi dùng CE là một formulation khác, với imbalance khác. Labeled graph F1 đo edges+labels, không phải LAS của tree. Threshold tuning cần valid graph protocol.

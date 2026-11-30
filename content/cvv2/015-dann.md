@@ -15,7 +15,7 @@ Source-only predictor suy giảm ở target → domain classifier đo feature sh
 Encoder nối task head và domain head. Domain head minimize domain CE; encoder nhận dấu âm cho domain gradient trong khi vẫn minimize task loss. GRL forward là identity, backward nhân−lambda. Cần phân biệt optimizer min–max với nhân loss âm rồi vô tình train domain head sai dấu.
 
 ```math
-min_{encoder,task} L_task - lambda L_domain; min_{domain_head} L_domain
+\min_{encoder,task}L_{task}-\lambda L_{domain},\qquad \min_{domain\ head}L_{domain}
 ```
 
 Không có target labels không bảo đảm adaptation hữu ích: label shift hoặc target classes không có ở source có thể gây negative transfer. Domain accuracy gần chance có thể do encoder collapse, nên vẫn phải đo task retention.

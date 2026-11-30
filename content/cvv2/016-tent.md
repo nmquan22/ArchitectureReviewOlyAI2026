@@ -15,7 +15,7 @@ Freeze model toàn bộ → điều chỉnh normalization statistics theo target
 Chỉ affine scale/bias của normalization layers được chọn để tối ưu; weights còn lại giữ cố định theo setting gốc. Dùng batch statistics giúp thích nghi nhưng batch size/composition trở thành một phần thuật toán. Episodic reset và continual adaptation cho kết quả khác nhau, phải chỉ rõ checkpoint được reset khi nào.
 
 ```math
-L_TENT=-mean_x sum_c p_theta(c|x) log p_theta(c|x)
+L_{TENT}=-\mathbb E_x\sum_c p_\theta(c|x)\log p_\theta(c|x)
 ```
 
 Model confidently wrong có entropy thấp, nên objective không bảo đảm correctness. Class imbalance, outliers và adversarial inputs có thể làm drift; inference order ảnh hưởng score nếu parameters được giữ giữa batches.

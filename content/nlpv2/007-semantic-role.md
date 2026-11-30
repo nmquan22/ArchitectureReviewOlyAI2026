@@ -15,7 +15,7 @@ Independent sequence tagging → predicate-conditioned labels → syntax-aware m
 Syntax GCN truyền messages trên dependency arcs có hướng/label, kết hợp self loops và gates. Predicate indicator/context giúp cùng span nhận role khác theo predicate đang hỏi. Syntax có thể cung cấp đường tắt giữa predicate và argument xa trên sequence, nhưng parser sai sẽ tạo cạnh truyền thông tin nhiễu.
 
 ```math
-h_i_new=ReLU(sum_{j in N(i)} gate_ij*(W_direction(j,i) h_j+b_label(j,i)))
+h_i^\prime=\operatorname{ReLU}(\sum_{j\in N(i)}\eta_{ij}[W_{dir(j,i)}h_j+b_{label(j,i)}])
 ```
 
 Topic này dựa paper syntax GCN cho SRL; không coi mọi SRL model đều cần graph. Đánh giá span-based và dependency-based SRL dùng units khác nhau; role F1 trên gold predicates khác joint predicate detection.

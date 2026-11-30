@@ -15,7 +15,7 @@ Khớp hai views bằng MSE đơn thuần có nghiệm constant → buộc varia
 Projector tạo Z,Z′ có shape [B,D]. Invariance đưa positive pair gần nhau. Variance hinge áp lên standard deviation từng dimension qua batch. Covariance được tính sau centering; off-diagonal penalty không bắt diagonal bằng một, khác một số whitening objectives. Với B nhỏ hoặc feature dimension cao, covariance ước lượng nhiễu và rank bị giới hạn.
 
 ```math
-L=lambda*mean||z-z_prime||² + mu*sum_j max(0,gamma-std(z_j)) + nu*sum_{i!=j} Cov(z)_{ij}²
+L=\lambda\mathbb E\|z-z^\prime\|^2+\mu\sum_j\max(0,\gamma-\operatorname{std}(z_j))+\nu\sum_{i\ne j}\operatorname{Cov}(z)_{ij}^2
 ```
 
 Không nên kết luận covariance bằng0 đồng nghĩa representation semantic: các chiều có thể độc lập nhưng không liên quan downstream. Tăng variance term quá mạnh có thể làm scale feature phình ra; objective phối hợp mới xác định nghiệm hữu ích.

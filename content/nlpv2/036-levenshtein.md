@@ -20,6 +20,14 @@ y^{k+1}=\operatorname{Fill}(\operatorname{Insert}(\operatorname{Delete}(y^k)))
 
 Head accuracy riêng không bảo đảm stable editing loop; insert/delete có thể oscillate. Max inserts, length cap và stop rule ảnh hưởng latency/quality. Edit distance oracle có nhiều optimal alignments, tạo training choices. Lab apply edit operations deterministic, không full imitation policy.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Edit-based generation: deletion và insertion thay next-token loop](../../docs/assets/flows-v2/nlpv2-036.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

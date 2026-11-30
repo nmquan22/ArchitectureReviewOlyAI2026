@@ -15,7 +15,7 @@ Instance discrimination phân biệt từng ảnh → dùng prototypes để chi
 Normalize embeddings và prototype vectors, tính similarity [B,K]. Sinkhorn luân phiên chuẩn hóa rows/columns để tạo soft assignments thỏa marginal constraints. Swapped prediction dùng assignment từ view A làm target cho view B. Uniform cluster prior là inductive bias, có thể không khớp natural class imbalance; prototypes không được xem như class labels thật.
 
 ```math
-Q*=argmax_Q <Q,ZC^T> + epsilon H(Q), with Q1=r, Q^T1=c; L_swap=CE(Q_A,p_B)+CE(Q_B,p_A)
+Q^*=\arg\max_{Q\mathbf1=r,\ Q^T\mathbf1=c}\langle Q,ZC^T\rangle+\epsilon H(Q),\quad L_{swap}=CE(Q_A,p_B)+CE(Q_B,p_A)
 ```
 
 Sinkhorn cần positive kernel và numerical stabilization khi logits lớn. Queue hỗ trợ assignment statistics nhưng stale embeddings có thể làm target lệch. Online clustering tránh lưu một index corpus lớn, không loại bỏ chi phí multi-view encoder.

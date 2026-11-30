@@ -15,7 +15,7 @@ Lexical cues và shift–reduce features → học projection để units gần 
 DPLP học latent representation từ sparse surface features và dùng classifier cho shift/reduce decisions. Stack và buffer quyết định actions hợp lệ; reduce tạo larger discourse span và relation. EDU segmentation upstream có thể chi phối toàn pipeline. Bản thân parser encoder không giải quyết việc boundaries input bị sai.
 
 ```math
-s(action,state)=w_action^T Phi(state); legal_actions depend on stack/buffer and tree-building invariants
+s(a,state)=w_a^T\Phi(state),\quad \hat a=\arg\max_{a\in\mathcal A_{legal}(stack,buffer)}s(a,state)
 ```
 
 RST tree parsing khác shallow PDTB relation identification: labels, units và inference không hoán đổi. Domain shift lexical markers có thể làm parser nhầm topical change với rhetorical relation.

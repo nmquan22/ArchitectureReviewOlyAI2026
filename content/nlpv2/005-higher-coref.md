@@ -15,10 +15,18 @@ Pair scoring một lần → message passing từ antecedent candidates → gate
 Coarse score rẻ chọn top antecedents theo similarity; fine score dùng richer pair features. Expected antecedent embedding là weighted sum theo probability links, không hard argmax sớm. Gate giúp không ghi đè span bằng noisy message. Lặp nhiều lần có thể truyền document context nhưng cũng khuếch đại coreference sai.
 
 ```math
-a_i=sum_j p(j|i) g_j; g_i_new=f_i*g_i+(1-f_i)*a_i, f_i=sigmoid(W[g_i;a_i])
+a_i=\sum_jp(j|i)g_j,\quad f_i=\sigma(W[g_i;a_i]),\quad g_i^\prime=f_i\odot g_i+(1-f_i)\odot a_i
 ```
 
 Candidates bị prune trước refinement không thể được “suy luận” trở lại. O(M²) pair cost vẫn là bottleneck nếu coarse stage không hiệu quả. Thêm iterations cần đo gain theo mention distance, không chỉ overall score.
+
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Higher-order coreference qua iterative span refinement](../../docs/assets/flows-v2/nlpv2-005.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
 
 ## Đọc hình gốc trong paper
 

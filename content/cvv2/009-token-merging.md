@@ -15,7 +15,7 @@ Giữ mọi patch ở mọi layer → prune token ít quan trọng nhưng mất 
 ToMe dùng matching giữa hai tập tokens với similarity từ attention keys rồi merge các cặp tốt. Feature trung bình có trọng số theo số patches đã gộp. Token size có thể tham gia attention qua log-size bias. Matching thường detach; feature aggregation vẫn differentiable. Không cần materialize một clustering lặp tốn kém ở mọi layer.
 
 ```math
-h_merge=(s_a h_a+s_b h_b)/(s_a+s_b); attention_logits=qk^T/sqrt(d)+log(s_key)
+h_{merge}=\frac{s_ah_a+s_bh_b}{s_a+s_b},\quad A=\operatorname{softmax}(QK^T/\sqrt d+\log s_{key})
 ```
 
 Đối với classification, merge object/background có thể ít ảnh hưởng hơn dense prediction nơi spatial mapping quan trọng. Speedup phụ thuộc schedule merging, batch và implementation gather/scatter, không chỉ token count lý thuyết.

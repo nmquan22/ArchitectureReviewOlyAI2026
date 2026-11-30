@@ -20,6 +20,14 @@ P_{ij}=\operatorname{softmax}_{j}(S_{ij})\operatorname{softmax}_{i}(S_{ij}),\qua
 
 Loss coarse phân biệt cặp đúng/sai; loss fine học sai số tọa độ trong các coarse windows có ground truth. Khâu chọn cặp rời rạc vẫn tồn tại, vì vậy đừng hiểu “detector-free” là end-to-end khả vi ở mọi quyết định. Đánh giá precision/recall của correspondences và pose AUC sau RANSAC; số matches lớn có thể làm pose kém nếu tập trung cùng một mặt phẳng. Khó khăn còn lại: ảnh cực lớn tạo ma trận coarse lớn, repeated pattern và non-overlap.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Detector-free local correspondence với coarse-to-fine matching](../../docs/assets/flows-v2/cvv2-021.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

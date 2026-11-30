@@ -20,6 +20,14 @@ e_{ij}=q_i^T(k_j+r^K_{ij})/\sqrt d,\quad z_i=\sum_j\alpha_{ij}(v_j+r^V_{ij})
 
 Schema linking sai gây join errors ngay từ input. Question content/value leakage và database split cần giữ official Spider-style protocol. Exact SQL match khác execution accuracy vì equivalent queries và spurious programs. Lab relation-aware attention one head, không full AST decoder.
 
+<!-- OWN_FLOW_START -->
+## Sơ đồ cơ chế để đối chiếu
+
+![Sơ đồ giải thích tự vẽ: Text-to-SQL qua relation-aware schema encoding](../../docs/assets/flows-v2/nlpv2-041.svg)
+
+*Sơ đồ giải thích tự vẽ từ cơ chế trong bài. Các nhánh train/inference cần đọc cùng phần mô tả và hình paper phía dưới.*
+<!-- OWN_FLOW_END -->
+
 ## Đọc hình gốc trong paper
 
 <!-- FIGURE_START -->

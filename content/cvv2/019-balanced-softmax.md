@@ -15,7 +15,7 @@ Empirical CE theo train prior → reweight samples làm gradient variance cao �
 Training logits được cộng log(n_c) trước CE trong một implementation của Balanced Softmax. Count correction ảnh hưởng cạnh tranh giữa mọi classes qua denominator. Logit adjustment khi inference có dấu/phạm vi khác tùy derivation; đừng tráo hai recipe chỉ vì cùng xuất hiện log prior.
 
 ```math
-p_bal(y=c|x)=n_c exp(z_c)/sum_j n_j exp(z_j); L=-log p_bal(y|x)
+p_{bal}(y=c|x)=\frac{n_ce^{z_c}}{\sum_jn_je^{z_j}},\quad L=-\log p_{bal}(y|x)
 ```
 
 Không thể sửa thiếu data bằng một correction đại số: rare classes vẫn có representation uncertainty. Nếu test prior không uniform, mục tiêu cân bằng có thể giảm accuracy thực. Decoupling classifier và representation là một hướng khác cần cô lập.

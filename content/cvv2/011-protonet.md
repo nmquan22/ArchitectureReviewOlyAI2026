@@ -15,7 +15,7 @@ Supervised classifier đóng → nearest-neighbor features cho classes mới →
 Mỗi episode có C classes, K support/class và queries riêng. Encoder dùng chung; prototype là mean support embedding. Query logits là âm khoảng cách tới prototypes. Squared Euclidean distance có liên hệ với classifier tuyến tính nhưng trọng số/head được suy từ support thay vì learned độc lập cho từng new class.
 
 ```math
-c_k=mean_{(x,y) in S_k} f(x); p(y=k|q)=softmax_k(-||f(q)-c_k||²/tau)
+c_k=\frac1{|S_k|}\sum_{(x,y)\in S_k}f(x),\quad p(y=k|q)=\operatorname{softmax}_k(-\|f(q)-c_k\|^2/\tau)
 ```
 
 Support/query phải tách sample và classes meta-test phải tách meta-train khi protocol yêu cầu novel classes. Episodic accuracy phụ thuộc ways/shots và query distribution. Một prototype không biểu diễn tốt class đa mode; nhiều prototypes hoặc adaptation là các hướng cần đánh giá.
