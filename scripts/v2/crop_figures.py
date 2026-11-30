@@ -3,15 +3,16 @@ from pathlib import Path
 import fitz,json,re,argparse
 from PIL import Image,ImageDraw
 ROOT=Path(__file__).resolve().parents[2]; CACHE=ROOT.parent/'v2-paper-cache'
-p=argparse.ArgumentParser();p.add_argument('--track');p.add_argument('--limit',type=int,default=0);a=p.parse_args()
+p=argparse.ArgumentParser();p.add_argument('--track');p.add_argument('--ids');p.add_argument('--limit',type=int,default=0);a=p.parse_args()
 items=sum([json.loads((ROOT/f'content/{t}/catalogue.json').read_text()) for t in ['cvv2','nlpv2']],[])
+if a.ids:items=[i for i in items if i['id'] in a.ids.split(',')]
 if a.track:items=[i for i in items if i['track']==a.track]
 if a.limit:items=items[:a.limit]
 OUT=ROOT/'docs/assets/papers-v2';OUT.mkdir(parents=True,exist_ok=True)
 manifest=ROOT/'research/v2/figures.json';allfig=json.loads(manifest.read_text()) if manifest.exists() else {}
 # Figure numbers reviewed for these papers. Others are selected by method-caption priority.
 choices={'cvv2-001':1,'cvv2-002':2,'cvv2-003':1,'cvv2-004':1,'cvv2-005':3,'cvv2-006':3,'cvv2-007':3,'cvv2-008':1,'cvv2-009':1,'cvv2-010':1}
-choices.update({'cvv2-012':1,'cvv2-024':3,'cvv2-028':1,'cvv2-031':2,'cvv2-048':2,'cvv2-061':2,'cvv2-063':2,'cvv2-064':3,'cvv2-067':2,'cvv2-069':4,'cvv2-071':2,'cvv2-074':3,'cvv2-075':2,'cvv2-076':2,'cvv2-088':3,'cvv2-092':2,'cvv2-096':2,'cvv2-099':3,'cvv2-100':2,'nlpv2-001':2,'nlpv2-002':1,'nlpv2-003':2,'nlpv2-008':2,'nlpv2-010':3,'nlpv2-019':4,'nlpv2-021':3,'nlpv2-030':1,'nlpv2-031':3,'nlpv2-041':3,'nlpv2-047':2,'nlpv2-055':3,'nlpv2-070':2,'nlpv2-074':2,'nlpv2-091':2})
+choices.update({'cvv2-039':4,'cvv2-012':1,'cvv2-024':3,'cvv2-028':1,'cvv2-031':2,'cvv2-048':2,'cvv2-061':2,'cvv2-063':2,'cvv2-064':3,'cvv2-067':2,'cvv2-069':4,'cvv2-071':2,'cvv2-074':3,'cvv2-075':2,'cvv2-076':2,'cvv2-088':3,'cvv2-092':2,'cvv2-096':2,'cvv2-099':3,'cvv2-100':2,'nlpv2-001':2,'nlpv2-002':1,'nlpv2-003':2,'nlpv2-008':2,'nlpv2-010':3,'nlpv2-019':4,'nlpv2-021':3,'nlpv2-030':1,'nlpv2-031':3,'nlpv2-041':3,'nlpv2-047':2,'nlpv2-055':3,'nlpv2-070':2,'nlpv2-074':2,'nlpv2-091':2})
 
 for item in items:
  path=CACHE/(item['id']+'.pdf')
@@ -58,6 +59,15 @@ for item in items:
   # Not every paper contains a drawing; explicitly use a method/equation excerpt.
   pn=min(2,len(doc)-1);page=doc[pn];text='Trích đoạn phương pháp/toán học; paper không có caption Figure trong phần chính.'
   clip=fitz.Rect(30,65,page.rect.width-30,min(page.rect.height-45,435));kind='method-excerpt';label='Method excerpt'
+ manual={
+ 'cvv2-092':(1,(40,78,560,235),'Fig. 2','paper-figure'),
+ 'cvv2-063':(2,(306,574,548,681),'Figure 2','paper-figure'),
+ 'nlpv2-001':(2,(106,78,510,242),'Figure 2','paper-figure'),
+ 'nlpv2-022':(3,(316,79,565,249),'Table 2','paper-table'),
+ 'nlpv2-065':(1,(306,153,528,333),'Figure 1','paper-figure'),
+ }
+ if item['id'] in manual:
+  pn,rect,label,kind=manual[item['id']];page=doc[pn];clip=fitz.Rect(rect)
  zoom=min(2.1,1500/max(clip.width,1))
  pix=page.get_pixmap(matrix=fitz.Matrix(zoom,zoom),clip=clip,alpha=False)
  im=Image.frombytes('RGB',[pix.width,pix.height],pix.samples)

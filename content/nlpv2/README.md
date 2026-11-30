@@ -16,16 +16,16 @@ Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hìn
 - 010. [Unified information extraction và schema-conditioned structure](010-uie.md) — [nguồn](https://arxiv.org/abs/2203.12277)
 ## Structured information extraction
 
-- 011. Cascade relation extraction và overlapping triples — [nguồn](https://arxiv.org/abs/1909.03227)
-- 012. Token-pair linking và handshaking representation — [nguồn](https://arxiv.org/abs/2010.13415)
-- 013. Global features cho joint entity, relation và event extraction — [nguồn](https://aclanthology.org/2020.acl-main.713.pdf)
-- 014. Document-level relations như semantic segmentation — [nguồn](https://arxiv.org/abs/2106.03618)
-- 015. Distant supervision: bag-level selective attention và label noise — [nguồn](https://aclanthology.org/P16-1200.pdf)
-- 016. Entity linking: bi-encoder retrieval và cross-encoder disambiguation — [nguồn](https://arxiv.org/abs/1911.03814)
-- 017. Collective entity disambiguation và global coherence — [nguồn](https://arxiv.org/abs/1704.04920)
-- 018. Discontinuous và nested NER qua word–word relations — [nguồn](https://arxiv.org/abs/2112.10070)
-- 019. Document event extraction với entity-based directed acyclic graphs — [nguồn](https://arxiv.org/abs/1904.07535)
-- 020. Temporal relation extraction và multi-axis event ordering — [nguồn](https://arxiv.org/abs/1804.07828)
+- 011. [Cascade relation extraction và overlapping triples](011-casrel.md) — [nguồn](https://arxiv.org/abs/1909.03227)
+- 012. [Token-pair linking và handshaking representation](012-tplinker.md) — [nguồn](https://arxiv.org/abs/2010.13415)
+- 013. [Global features cho joint entity, relation và event extraction](013-oneie.md) — [nguồn](https://aclanthology.org/2020.acl-main.713.pdf)
+- 014. [Document-level relations như semantic segmentation](014-docunet.md) — [nguồn](https://arxiv.org/abs/2106.03618)
+- 015. [Distant supervision: bag-level selective attention và label noise](015-distant-re.md) — [nguồn](https://aclanthology.org/P16-1200.pdf)
+- 016. [Entity linking: bi-encoder retrieval và cross-encoder disambiguation](016-blink.md) — [nguồn](https://arxiv.org/abs/1911.03814)
+- 017. [Collective entity disambiguation và global coherence](017-global-entity.md) — [nguồn](https://arxiv.org/abs/1704.04920)
+- 018. [Discontinuous và nested NER qua word–word relations](018-w2ner.md) — [nguồn](https://arxiv.org/abs/2112.10070)
+- 019. [Document event extraction với entity-based directed acyclic graphs](019-doc2edag.md) — [nguồn](https://arxiv.org/abs/1904.07535)
+- 020. [Temporal relation extraction và multi-axis event ordering](020-temporal.md) — [nguồn](https://arxiv.org/abs/1804.07828)
 ## Retrieval and knowledge access
 
 - 021. Late-interaction retrieval và token-level MaxSim — [nguồn](https://arxiv.org/abs/2004.12832)
