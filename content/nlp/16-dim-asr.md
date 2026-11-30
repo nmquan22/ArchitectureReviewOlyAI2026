@@ -61,3 +61,9 @@ Một nhận xét tiêu cực có thể arousal cao không? Bounded sigmoid và 
 - [DimABSA task paper](https://aclanthology.org/2026.semeval-1.452/) — Task overview; đề xuất ở đây ưu tiên mô hình scratch nhỏ.
 
 Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong `requirements.txt`; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.
+
+<!-- PROJECT_START -->
+## Project thực hành trên dữ liệu thật
+
+Đọc [project nlp-regression](../../projects/nlp-regression/README.md) và chạy [notebook từng bước](../../projects/nlp-regression/practice.ipynb). Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.
+<!-- PROJECT_END -->

@@ -1,4 +1,4 @@
-# CVV2 — 100 chủ đề nghiên cứu
+# CVV2 — 82 chương theo phạm vi Olympic AI
 
 Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hình trích từ paper, phương trình, mini-lab và ablation. Các nhóm là bản đồ học, không phải xếp hạng độ mới hay độ khó.
 
@@ -48,7 +48,6 @@ Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hìn
 - 036. [Video attention: tách tương tác không gian và thời gian](036-timesformer.md) — [nguồn](https://arxiv.org/abs/2102.05095)
 - 037. [Masked video modeling và temporal redundancy](037-videomae.md) — [nguồn](https://arxiv.org/abs/2203.12602)
 - 038. [Temporal action localization bằng multiscale segment prediction](038-actionformer.md) — [nguồn](https://arxiv.org/abs/2202.07925)
-- 039. [Event-based vision: tích lũy events và tái dựng recurrent](039-e2vid.md) — [nguồn](https://arxiv.org/abs/1906.07165)
 - 040. [Video interpolation: intermediate flow và occlusion-aware synthesis](040-rife.md) — [nguồn](https://arxiv.org/abs/2011.06294)
 ## Restoration and inverse imaging
 
@@ -66,38 +65,23 @@ Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hìn
 
 - 051. [Learning RAW-to-RGB: packing Bayer và camera pipeline](051-raw-isp.md) — [nguồn](https://arxiv.org/abs/1805.01934)
 - 052. [Burst super-resolution: alignment, fusion và subpixel information](052-deep-burst.md) — [nguồn](https://arxiv.org/abs/2101.10997)
-- 053. [Ghost-free HDR từ nhiều exposure và context alignment](053-hdr-transformer.md) — [nguồn](https://arxiv.org/abs/2208.05114)
-- 054. [Light-field depth: epipolar-plane geometry và angular views](054-epinet.md) — [nguồn](https://arxiv.org/abs/1804.02379)
 - 055. [No-reference image quality với multi-scale representation](055-musiq.md) — [nguồn](https://arxiv.org/abs/2108.05997)
 - 056. [Perceptual quality qua image–language comparisons](056-clip-iqa.md) — [nguồn](https://arxiv.org/abs/2207.12396)
 - 057. [Saliency prediction: fixation density, center prior và likelihood](057-deepgaze.md) — [nguồn](https://arxiv.org/abs/1610.01563)
 - 058. [Gaze estimation: eyes, face và screen-coordinate geometry](058-itracker.md) — [nguồn](https://arxiv.org/abs/1606.05814)
 - 059. [Synthetic-image forensics và generalization sang generator mới](059-synthetic-detection.md) — [nguồn](https://arxiv.org/abs/1912.11035)
-- 060. [Neural compression: rate–distortion và hyperprior entropy model](060-learned-compression.md) — [nguồn](https://arxiv.org/abs/1802.01436)
 ## 3D geometry and reconstruction
 
 - 061. [Point-set learning và permutation invariance](061-pointnet.md) — [nguồn](https://arxiv.org/abs/1612.00593)
 - 062. [Hierarchical point sets: local grouping và sampling density](062-pointnet-plus.md) — [nguồn](https://arxiv.org/abs/1706.02413)
 - 063. [Point-cloud attention với relative spatial encoding](063-point-transformer.md) — [nguồn](https://arxiv.org/abs/2012.09164)
 - 064. [Dynamic graph convolution và feature-space neighborhoods](064-dgcnn.md) — [nguồn](https://arxiv.org/abs/1801.07829)
-- 065. [Neural radiance fields và differentiable volume rendering](065-nerf.md) — [nguồn](https://arxiv.org/abs/2003.08934)
-- 066. [Multiresolution hash encoding và spatial interpolation](066-instant-ngp.md) — [nguồn](https://arxiv.org/abs/2201.05989)
-- 067. [3D Gaussian splatting: projection, visibility và densification](067-gaussian-splatting.md) — [nguồn](https://arxiv.org/abs/2308.04079)
-- 068. [Surface reconstruction với SDF và unbiased opacity conversion](068-neus.md) — [nguồn](https://arxiv.org/abs/2106.10689)
-- 069. [Implicit signed-distance geometry và latent shape completion](069-deepsdf.md) — [nguồn](https://arxiv.org/abs/1901.05103)
-- 070. [Geometry không calibration: point maps và global alignment](070-dust3r.md) — [nguồn](https://arxiv.org/abs/2312.14132)
 ## Generative modeling
 
 - 071. [Diffusion: forward noise và denoising score objective](071-ddpm.md) — [nguồn](https://arxiv.org/abs/2006.11239)
 - 072. [Diffusion sampling như deterministic trajectory](072-ddim.md) — [nguồn](https://arxiv.org/abs/2010.02502)
-- 073. [Score-based generation qua stochastic differential equations](073-score-sde.md) — [nguồn](https://arxiv.org/abs/2011.13456)
-- 074. [Latent generative modeling và autoencoder bottleneck](074-latent-diffusion.md) — [nguồn](https://arxiv.org/abs/2112.10752)
 - 075. [Flow matching: học vector field thay denoising chain](075-flow-matching.md) — [nguồn](https://arxiv.org/abs/2210.02747)
-- 076. [Straightening transport paths và reflow](076-rectified-flow.md) — [nguồn](https://arxiv.org/abs/2209.03003)
-- 077. [Consistency models: cùng quỹ đạo, nhiều noise levels](077-consistency.md) — [nguồn](https://arxiv.org/abs/2303.01469)
-- 078. [Spatially controlled generation với trainable residual branch](078-controlnet.md) — [nguồn](https://arxiv.org/abs/2302.05543)
 - 079. [Classifier-free guidance và trade-off fidelity–diversity](079-cfg.md) — [nguồn](https://arxiv.org/abs/2207.12598)
-- 080. [Diffusion priors cho linear inverse problems](080-ddrm.md) — [nguồn](https://arxiv.org/abs/2201.11793)
 ## OCR and document structure
 
 - 081. [Arbitrarily shaped text: progressive scale expansion](081-psenet.md) — [nguồn](https://arxiv.org/abs/1903.12473)
@@ -120,5 +104,3 @@ Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hìn
 - 096. [Remote-sensing change detection và semantic token interaction](096-bit-change.md) — [nguồn](https://arxiv.org/abs/2103.00208)
 - 097. [Hyperspectral representation: spectral neighborhoods và cross-layer fusion](097-spectralformer.md) — [nguồn](https://arxiv.org/abs/2107.02988)
 - 098. [Crowd counting như point-set prediction và one-to-one assignment](098-p2pnet.md) — [nguồn](https://arxiv.org/abs/2107.12746)
-- 099. [Articulated body geometry: shape, pose và differentiable skinning](099-smpl.md) — [nguồn](https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf)
-- 100. [Scientific imaging: Fourier neural operators và function-space learning](100-fourier-operator.md) — [nguồn](https://arxiv.org/abs/2010.08895)

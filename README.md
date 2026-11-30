@@ -1,6 +1,6 @@
 # Architecture Review — Olympic AI 2026
 
-Bộ ôn Vision và NLP bằng tiếng Việt cho Nguyễn Minh Quân: **32 chủ đề Vision +32 chủ đề NLP**,64 sơ đồ SVG,64 ví dụ thư viện độc lập,4 hướng dẫn thực hành.
+Bộ ôn Vision và NLP bằng tiếng Việt cho Nguyễn Minh Quân: **64 chương nền tảng + 161 chương nghiên cứu đã lọc**, nối tới **46 project thực hành** có notebook, data contract, train/checkpoint, metric và inference.
 
 [Đọc website](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [Nguồn nghiên cứu](SOURCES.md) · [Kết quả kiểm tra](VALIDATION.md)
 
@@ -111,13 +111,34 @@ Mặc định khởi tạo từ đầu. Ví dụ dùng tensor tổng hợp để
 Sau khi sửa nội dung, chạy builder và commit cảdocs. Workflow kiểm tra deterministic build và examples. Tiến độ đọc lưu local trên browser; có Export/ImportJSON.
 
 
-## CVv2 và NLPv2 — 200 bài nghiên cứu
+## Projects thực hành Olympic AI
 
-- [CVv2: 100 chủ đề](content/cvv2/README.md)
-- [NLPv2: 100 chủ đề](content/nlpv2/README.md)
-- Bản đọc website: `docs/v2/index.html`; các phần ban đầu vẫn giữ nguyên.
-- 200 mini-lab trong `examples/cvv2` và `examples/nlpv2`; đây là kiểm tra cơ chế/API trên dữ liệu tổng hợp, không phải reproduction benchmark.
-- Hình gốc, trang PDF và tọa độ vùng cắt: [provenance](research/v2/figures.json).
-- [Cách build, kiểm tra và deploy thủ công](V2_REVIEW.md).
+- [46 project và notebooks](projects/README.md) · [Website projects](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/projects/)
+- [Dữ liệu/schema/adapters](projects/DATA.md) · [Coverage implementation](projects/COVERAGE.md)
+- [Rà soát 39 chương bị bỏ](research/olympic/selection.md): lý do theo từng mục; giữ 225 chương, không đổi ID cũ.
+- [CVv2: 82 chương](content/cvv2/README.md) · [NLPv2: 79 chương](content/nlpv2/README.md)
 
-Build cả hai bản: `python scripts/build_site.py` rồi `python scripts/build_v2.py`.
+Một project phục vụ một task contract và có thể nối nhiều chương. Mỗi README ghi rõ baseline đã implement và phần paper còn là extension; không coi 225 chương là 225 paper reproductions. Các mini-lab cơ chế vẫn giữ để học từng phép tính.
+
+```bash
+python -m pip install -r requirements-projects.txt
+python scripts/prepare_project_data.py digits --output data/digits
+python -m olympic.run train --config projects/cv-classification/digits.json --train data/digits/train.jsonl --valid data/digits/valid.jsonl --output runs/digits
+```
+
+Dữ liệu thật: đổi manifest/config theo từng project, chuẩn bị dữ liệu và thư viện trước khi vào môi trường offline. Không có pretrained weights hay downloads ngầm. Notebook chạy từ cloned repo; DATA và RUN chỉnh được. Inference hoạt động khi bỏ test targets, xuất theo IDs gốc; formatter theo sample submission/evaluator của BTC cần viết đúng từng đề.
+
+Build toàn bộ:
+
+```bash
+python scripts/build_projects.py
+python scripts/build_site.py
+python scripts/build_v2.py
+python scripts/validate_projects.py
+python scripts/validate_repo.py
+python scripts/v2/run_labs.py
+python scripts/v2/validate.py
+python -m pytest tests/test_projects.py -q
+```
+
+Kiểm thử contract/gradient/decoder dùng fixtures sinh; một sanity run trên ảnh Digits thật được ghi trong [validation](VALIDATION.md). Chưa đo benchmark tất cả datasets hay runtime GPU 5 giờ. Figures gốc giữ source PDF/page/crop trong research/v2/figures.json.

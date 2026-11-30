@@ -607,22 +607,6 @@
     "height": 241,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-039": {
-    "file": "docs/assets/papers-v2/cvv2-039.webp",
-    "source_pdf": "https://arxiv.org/pdf/1906.07165",
-    "page": 5,
-    "figure": "Fig. 4",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      35.7,
-      577.0,
-      131.4
-    ],
-    "width": 984,
-    "height": 179,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-040": {
     "file": "docs/assets/papers-v2/cvv2-040.webp",
     "source_pdf": "https://arxiv.org/pdf/2011.06294",
@@ -831,38 +815,6 @@
     "height": 430,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-053": {
-    "file": "docs/assets/papers-v2/cvv2-053.webp",
-    "source_pdf": "https://arxiv.org/pdf/2208.05114",
-    "page": 5,
-    "figure": "Fig. 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      112.96,
-      577.0,
-      247.4
-    ],
-    "width": 724,
-    "height": 254,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-054": {
-    "file": "docs/assets/papers-v2/cvv2-054.webp",
-    "source_pdf": "https://arxiv.org/pdf/1804.02379",
-    "page": 3,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      80.29,
-      577.0,
-      290.29
-    ],
-    "width": 926,
-    "height": 442,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-055": {
     "file": "docs/assets/papers-v2/cvv2-055.webp",
     "source_pdf": "https://arxiv.org/pdf/2108.05997",
@@ -943,22 +895,6 @@
     "height": 219,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-060": {
-    "file": "docs/assets/papers-v2/cvv2-060.webp",
-    "source_pdf": "https://arxiv.org/pdf/1802.01436",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      76.31,
-      577.0,
-      193.94
-    ],
-    "width": 837,
-    "height": 230,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-061": {
     "file": "docs/assets/papers-v2/cvv2-061.webp",
     "source_pdf": "https://arxiv.org/pdf/1612.00593",
@@ -1023,102 +959,6 @@
     "height": 481,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-065": {
-    "file": "docs/assets/papers-v2/cvv2-065.webp",
-    "source_pdf": "https://arxiv.org/pdf/2003.08934",
-    "page": 5,
-    "figure": "Fig. 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      33.17,
-      378.86,
-      144.67
-    ],
-    "width": 702,
-    "height": 225,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-066": {
-    "file": "docs/assets/papers-v2/cvv2-066.webp",
-    "source_pdf": "https://arxiv.org/pdf/2201.05989",
-    "page": 4,
-    "figure": "Fig. 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      61.62,
-      577.0,
-      258.11
-    ],
-    "width": 1078,
-    "height": 400,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-067": {
-    "file": "docs/assets/papers-v2/cvv2-067.webp",
-    "source_pdf": "https://arxiv.org/pdf/2308.04079",
-    "page": 5,
-    "figure": "Fig. 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      73.54,
-      577.0,
-      180.54
-    ],
-    "width": 1079,
-    "height": 211,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-068": {
-    "file": "docs/assets/papers-v2/cvv2-068.webp",
-    "source_pdf": "https://arxiv.org/pdf/2106.10689",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      265.48,
-      577.0,
-      403.03
-    ],
-    "width": 847,
-    "height": 289,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-069": {
-    "file": "docs/assets/papers-v2/cvv2-069.webp",
-    "source_pdf": "https://arxiv.org/pdf/1901.05103",
-    "page": 4,
-    "figure": "Figure 4",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      298.86,
-      200.15,
-      555.11,
-      304.99
-    ],
-    "width": 462,
-    "height": 201,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-070": {
-    "file": "docs/assets/papers-v2/cvv2-070.webp",
-    "source_pdf": "https://arxiv.org/pdf/2312.14132",
-    "page": 1,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      187.03,
-      577.0,
-      444.44
-    ],
-    "width": 1034,
-    "height": 533,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-071": {
     "file": "docs/assets/papers-v2/cvv2-071.webp",
     "source_pdf": "https://arxiv.org/pdf/2006.11239",
@@ -1151,38 +991,6 @@
     "height": 98,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-073": {
-    "file": "docs/assets/papers-v2/cvv2-073.webp",
-    "source_pdf": "https://arxiv.org/pdf/2011.13456",
-    "page": 4,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      65.41,
-      577.0,
-      222.24
-    ],
-    "width": 848,
-    "height": 293,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-074": {
-    "file": "docs/assets/papers-v2/cvv2-074.webp",
-    "source_pdf": "https://arxiv.org/pdf/2112.10752",
-    "page": 4,
-    "figure": "Figure 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      298.86,
-      65.33,
-      555.11,
-      195.43
-    ],
-    "width": 511,
-    "height": 257,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-075": {
     "file": "docs/assets/papers-v2/cvv2-075.webp",
     "source_pdf": "https://arxiv.org/pdf/2210.02747",
@@ -1199,54 +1007,6 @@
     "height": 146,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "cvv2-076": {
-    "file": "docs/assets/papers-v2/cvv2-076.webp",
-    "source_pdf": "https://arxiv.org/pdf/2209.03003",
-    "page": 4,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      64.0,
-      577.0,
-      176.89
-    ],
-    "width": 994,
-    "height": 210,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-077": {
-    "file": "docs/assets/papers-v2/cvv2-077.webp",
-    "source_pdf": "https://arxiv.org/pdf/2303.01469",
-    "page": 1,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      297.14,
-      167.27,
-      552.69,
-      266.11
-    ],
-    "width": 510,
-    "height": 190,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-078": {
-    "file": "docs/assets/papers-v2/cvv2-078.webp",
-    "source_pdf": "https://arxiv.org/pdf/2302.05543",
-    "page": 4,
-    "figure": "Figure 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      298.5,
-      64.29,
-      556.86,
-      406.91
-    ],
-    "width": 515,
-    "height": 709,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "cvv2-079": {
     "file": "docs/assets/papers-v2/cvv2-079.webp",
     "source_pdf": "https://arxiv.org/pdf/2207.12598",
@@ -1261,22 +1021,6 @@
     ],
     "width": 852,
     "height": 261,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-080": {
-    "file": "docs/assets/papers-v2/cvv2-080.webp",
-    "source_pdf": "https://arxiv.org/pdf/2201.11793",
-    "page": 3,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      64.0,
-      577.0,
-      199.38
-    ],
-    "width": 797,
-    "height": 277,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "cvv2-081": {
@@ -1565,38 +1309,6 @@
     ],
     "width": 509,
     "height": 440,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-099": {
-    "file": "docs/assets/papers-v2/cvv2-099.webp",
-    "source_pdf": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf",
-    "page": 5,
-    "figure": "Figure 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      55.96,
-      577.0,
-      208.75
-    ],
-    "width": 1029,
-    "height": 311,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "cvv2-100": {
-    "file": "docs/assets/papers-v2/cvv2-100.webp",
-    "source_pdf": "https://arxiv.org/pdf/2010.08895",
-    "page": 4,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      73.86,
-      577.0,
-      288.63
-    ],
-    "width": 854,
-    "height": 438,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-001": {
@@ -1967,22 +1679,6 @@
     "height": 245,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "nlpv2-024": {
-    "file": "docs/assets/papers-v2/nlpv2-024.webp",
-    "source_pdf": "https://arxiv.org/pdf/2112.04426",
-    "page": 3,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      77.04,
-      560.28,
-      280.73
-    ],
-    "width": 1001,
-    "height": 395,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "nlpv2-025": {
     "file": "docs/assets/papers-v2/nlpv2-025.webp",
     "source_pdf": "https://arxiv.org/pdf/2007.01282",
@@ -2013,54 +1709,6 @@
     ],
     "width": 844,
     "height": 256,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-027": {
-    "file": "docs/assets/papers-v2/nlpv2-027.webp",
-    "source_pdf": "https://arxiv.org/pdf/2310.11511",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      75.47,
-      577.0,
-      298.48
-    ],
-    "width": 852,
-    "height": 455,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-028": {
-    "file": "docs/assets/papers-v2/nlpv2-028.webp",
-    "source_pdf": "https://arxiv.org/pdf/2401.18059",
-    "page": 5,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      73.86,
-      577.0,
-      248.0
-    ],
-    "width": 755,
-    "height": 278,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-029": {
-    "file": "docs/assets/papers-v2/nlpv2-029.webp",
-    "source_pdf": "https://arxiv.org/pdf/2404.16130",
-    "page": 4,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      64.4,
-      577.0,
-      281.47
-    ],
-    "width": 707,
-    "height": 445,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-030": {
@@ -2335,54 +1983,6 @@
     "height": 375,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "nlpv2-047": {
-    "file": "docs/assets/papers-v2/nlpv2-047.webp",
-    "source_pdf": "https://arxiv.org/pdf/1611.01989",
-    "page": 5,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      482.77,
-      577.0,
-      542.85
-    ],
-    "width": 835,
-    "height": 96,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-048": {
-    "file": "docs/assets/papers-v2/nlpv2-048.webp",
-    "source_pdf": "https://arxiv.org/pdf/2109.00859",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      66.71,
-      560.28,
-      191.81
-    ],
-    "width": 817,
-    "height": 254,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-049": {
-    "file": "docs/assets/papers-v2/nlpv2-049.webp",
-    "source_pdf": "https://arxiv.org/pdf/2009.08366",
-    "page": 4,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      33.05,
-      577.0,
-      245.24
-    ],
-    "width": 853,
-    "height": 433,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "nlpv2-050": {
     "file": "docs/assets/papers-v2/nlpv2-050.webp",
     "source_pdf": "https://arxiv.org/pdf/1807.03100",
@@ -2415,38 +2015,6 @@
     "height": 238,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "nlpv2-052": {
-    "file": "docs/assets/papers-v2/nlpv2-052.webp",
-    "source_pdf": "https://arxiv.org/pdf/1911.05507",
-    "page": 3,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      69.43,
-      577.0,
-      197.28
-    ],
-    "width": 680,
-    "height": 238,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-053": {
-    "file": "docs/assets/papers-v2/nlpv2-053.webp",
-    "source_pdf": "https://arxiv.org/pdf/2001.04451",
-    "page": 3,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      73.86,
-      577.0,
-      226.02
-    ],
-    "width": 678,
-    "height": 300,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "nlpv2-054": {
     "file": "docs/assets/papers-v2/nlpv2-054.webp",
     "source_pdf": "https://arxiv.org/pdf/2009.14794",
@@ -2461,22 +2029,6 @@
     ],
     "width": 854,
     "height": 360,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-055": {
-    "file": "docs/assets/papers-v2/nlpv2-055.webp",
-    "source_pdf": "https://arxiv.org/pdf/2307.08621",
-    "page": 4,
-    "figure": "Figure 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      64.63,
-      577.0,
-      218.71
-    ],
-    "width": 751,
-    "height": 311,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-056": {
@@ -2509,54 +2061,6 @@
     ],
     "width": 1044,
     "height": 340,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-058": {
-    "file": "docs/assets/papers-v2/nlpv2-058.webp",
-    "source_pdf": "https://arxiv.org/pdf/2305.13048",
-    "page": 4,
-    "figure": "Figure 3",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      63.04,
-      63.66,
-      296.96,
-      299.22
-    ],
-    "width": 470,
-    "height": 480,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-059": {
-    "file": "docs/assets/papers-v2/nlpv2-059.webp",
-    "source_pdf": "https://arxiv.org/pdf/2302.10866",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      62.87,
-      577.0,
-      204.94
-    ],
-    "width": 1009,
-    "height": 267,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-060": {
-    "file": "docs/assets/papers-v2/nlpv2-060.webp",
-    "source_pdf": "https://arxiv.org/pdf/2101.03961",
-    "page": 5,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      82.86,
-      577.0,
-      301.07
-    ],
-    "width": 832,
-    "height": 421,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-061": {
@@ -2671,22 +2175,6 @@
     "height": 170,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "nlpv2-068": {
-    "file": "docs/assets/papers-v2/nlpv2-068.webp",
-    "source_pdf": "https://arxiv.org/pdf/2207.04672",
-    "page": 5,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      82.86,
-      577.0,
-      191.47
-    ],
-    "width": 914,
-    "height": 216,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "nlpv2-069": {
     "file": "docs/assets/papers-v2/nlpv2-069.webp",
     "source_pdf": "https://arxiv.org/pdf/1810.08398",
@@ -2701,22 +2189,6 @@
     ],
     "width": 478,
     "height": 369,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-070": {
-    "file": "docs/assets/papers-v2/nlpv2-070.webp",
-    "source_pdf": "https://arxiv.org/pdf/2210.03730",
-    "page": 3,
-    "figure": "Figure 2",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      60.12,
-      560.28,
-      265.24
-    ],
-    "width": 875,
-    "height": 409,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-071": {
@@ -2847,22 +2319,6 @@
     "height": 236,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
-  "nlpv2-079": {
-    "file": "docs/assets/papers-v2/nlpv2-079.webp",
-    "source_pdf": "https://arxiv.org/pdf/2305.18290",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      64.0,
-      577.0,
-      155.53
-    ],
-    "width": 827,
-    "height": 164,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
   "nlpv2-080": {
     "file": "docs/assets/papers-v2/nlpv2-080.webp",
     "source_pdf": "https://arxiv.org/pdf/2006.09462",
@@ -2941,38 +2397,6 @@
     ],
     "width": 974,
     "height": 440,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-085": {
-    "file": "docs/assets/papers-v2/nlpv2-085.webp",
-    "source_pdf": "https://arxiv.org/pdf/2310.16789",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      51.19,
-      577.0,
-      215.62
-    ],
-    "width": 781,
-    "height": 332,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-086": {
-    "file": "docs/assets/papers-v2/nlpv2-086.webp",
-    "source_pdf": "https://arxiv.org/pdf/1607.00133",
-    "page": 5,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      306.81,
-      90.32,
-      565.92,
-      365.84
-    ],
-    "width": 489,
-    "height": 544,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   },
   "nlpv2-087": {
@@ -3149,54 +2573,6 @@
     ],
     "width": 479,
     "height": 462,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-098": {
-    "file": "docs/assets/papers-v2/nlpv2-098.webp",
-    "source_pdf": "https://arxiv.org/pdf/2305.14251",
-    "page": 1,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      296.14,
-      310.52,
-      534.41,
-      410.87
-    ],
-    "width": 467,
-    "height": 206,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-099": {
-    "file": "docs/assets/papers-v2/nlpv2-099.webp",
-    "source_pdf": "https://arxiv.org/pdf/2407.01449",
-    "page": 2,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      73.86,
-      577.0,
-      317.5
-    ],
-    "width": 788,
-    "height": 483,
-    "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
-  },
-  "nlpv2-100": {
-    "file": "docs/assets/papers-v2/nlpv2-100.webp",
-    "source_pdf": "https://arxiv.org/pdf/2210.07229",
-    "page": 1,
-    "figure": "Figure 1",
-    "kind": "paper-figure",
-    "crop_pdf_points": [
-      45.0,
-      522.85,
-      577.0,
-      637.92
-    ],
-    "width": 844,
-    "height": 213,
     "attribution": "Hình/đoạn trích của tác giả paper; nguồn và trang được ghi kèm. Vùng cắt để đọc và bình luận cơ chế; không vẽ lại thành kết quả mới."
   }
 }

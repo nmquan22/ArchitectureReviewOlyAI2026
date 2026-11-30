@@ -60,3 +60,9 @@ Tại sao Hungarian vẫn cần gating? Detector AP tăng có chắc IDF1 tăng 
 - [DeepSORT](https://arxiv.org/abs/1703.07402) — Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi.
 
 Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong `requirements.txt`; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.
+
+<!-- PROJECT_START -->
+## Project thực hành trên dữ liệu thật
+
+Đọc [project cv-tracking](../../projects/cv-tracking/README.md) và chạy [notebook từng bước](../../projects/cv-tracking/practice.ipynb). Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.
+<!-- PROJECT_END -->

@@ -57,3 +57,9 @@ Random vs spatially disjoint split; remove group embeddings/fusion separately. S
 - [PDF gốc](https://arxiv.org/pdf/2107.02988)
 
 Các bước nâng cấp và mini-lab là phân tích phục vụ học; kết quả trong paper phụ thuộc dữ liệu, pretraining, compute và protocol của tác giả. Ngày tra nguồn: 30/11/2026.
+
+<!-- PROJECT_START -->
+## Project thực hành trên dữ liệu thật
+
+Đọc [project cv-classification](../../projects/cv-classification/README.md) và chạy [notebook từng bước](../../projects/cv-classification/practice.ipynb). Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.
+<!-- PROJECT_END -->

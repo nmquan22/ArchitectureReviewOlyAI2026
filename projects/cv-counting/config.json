@@ -1,0 +1,16 @@
+{
+  "task": "counting",
+  "classes": 2,
+  "channels": 3,
+  "width": 32,
+  "batch_size": 8,
+  "epochs": 30,
+  "patience": 6,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "max_length": 256,
+  "cpu_threads": 2,
+  "select_metric": "mae",
+  "maximize": false
+}

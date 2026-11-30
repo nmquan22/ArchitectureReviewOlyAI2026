@@ -18,7 +18,7 @@ for track in ['cvv2','nlpv2']:
   s=re.sub(r'<!-- PAPER_FIGURE:[^>]+ -->',lambda _:block,s)
   s=re.sub(r'<!-- FIGURE_START -->.*?<!-- FIGURE_END -->',lambda _:block,s,flags=re.S)
   p.write_text(s)
- rows=['# '+track.upper()+' — 100 chủ đề nghiên cứu','', 'Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hình trích từ paper, phương trình, mini-lab và ablation. Các nhóm là bản đồ học, không phải xếp hạng độ mới hay độ khó.','']
+ rows=['# '+track.upper()+f' — {len(items)} chương theo phạm vi Olympic AI','', 'Mỗi bài đi từ giới hạn của cách cũ tới cơ chế mới; có hình trích từ paper, phương trình, mini-lab và ablation. Các nhóm là bản đồ học, không phải xếp hạng độ mới hay độ khó.','']
  last=None
  for i in items:
   if last!=i['group']:rows+=['## '+i['group'],''];last=i['group']

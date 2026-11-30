@@ -1,0 +1,22 @@
+name: Verify Olympic practice projects
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contracts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-projects.txt
+      - run: python -m pytest tests/test_projects.py -q
+      - run: python scripts/build_projects.py
+      - run: python scripts/validate_projects.py
+      - run: git diff --exit-code -- projects content docs/projects

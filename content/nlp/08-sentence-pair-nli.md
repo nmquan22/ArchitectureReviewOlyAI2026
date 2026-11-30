@@ -63,3 +63,9 @@ Separator và segment embedding có giống nhau không? Vì sao NLI không đư
 - [BERT paper](https://arxiv.org/abs/1810.04805) — Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi.
 
 Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong `requirements.txt`; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.
+
+<!-- PROJECT_START -->
+## Project thực hành trên dữ liệu thật
+
+Đọc [project nlp-classification](../../projects/nlp-classification/README.md) và chạy [notebook từng bước](../../projects/nlp-classification/practice.ipynb). Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.
+<!-- PROJECT_END -->

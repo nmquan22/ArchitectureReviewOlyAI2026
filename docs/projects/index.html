@@ -1,0 +1,291 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="../assets/style.css"></head><body><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="../index.html">Sổ tay</a> · <a href="../projects/index.html">Projects</a></p><h1 id="olympic-ai-projects-thuc-hanh">Olympic AI — projects thực hành</h1>
+<p>46 project theo task contract, nối 225 chương giữ lại. Một project có thể phục vụ nhiều chương; scope implementation được ghi riêng để phân biệt baseline và paper reproduction.</p>
+<table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Task</th>
+<th>Metric</th>
+<th style="text-align: right;">Số chương</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="cv-saliency.html">Fixation density và saliency prediction</a></td>
+<td>saliency</td>
+<td>nss</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="nlp-topics.html">Topic modeling</a></td>
+<td>topics</td>
+<td>perplexity</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-classification.html">Phân loại ảnh và backbone</a></td>
+<td>classification</td>
+<td>macro_f1</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><a href="cv-multilabel.html">Multi-label và mất cân bằng</a></td>
+<td>multilabel</td>
+<td>f1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-fewshot.html">Few-shot recognition</a></td>
+<td>fewshot</td>
+<td>accuracy</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="cv-ssl.html">Học representation với dữ liệu chưa nhãn</a></td>
+<td>ssl</td>
+<td>loss</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td><a href="cv-detection.html">Object detection</a></td>
+<td>detection</td>
+<td>map</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><a href="cv-segmentation.html">Semantic segmentation</a></td>
+<td>segmentation</td>
+<td>miou</td>
+<td style="text-align: right;">6</td>
+</tr>
+<tr>
+<td><a href="cv-instance.html">Instance segmentation</a></td>
+<td>instance</td>
+<td>map</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><a href="cv-keypoint.html">Keypoint estimation</a></td>
+<td>keypoint</td>
+<td>accuracy</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-ocr.html">OCR recognition</a></td>
+<td>ocr</td>
+<td>cer</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><a href="cv-tracking.html">Multi-object tracking</a></td>
+<td>tracking</td>
+<td>idf1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="cv-video.html">Video classification và temporal localization</a></td>
+<td>video</td>
+<td>macro_f1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><a href="cv-video-mask.html">Video mask propagation</a></td>
+<td>video_mask</td>
+<td>miou</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-restoration.html">Denoising và super-resolution</a></td>
+<td>restoration</td>
+<td>psnr</td>
+<td style="text-align: right;">13</td>
+</tr>
+<tr>
+<td><a href="cv-flow.html">Optical flow estimation</a></td>
+<td>flow</td>
+<td>epe</td>
+<td style="text-align: right;">5</td>
+</tr>
+<tr>
+<td><a href="cv-stereo.html">Stereo disparity</a></td>
+<td>stereo</td>
+<td>mae</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-depth.html">Dense depth regression</a></td>
+<td>depth</td>
+<td>mae</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="cv-matching.html">Feature correspondence và assignment</a></td>
+<td>matching</td>
+<td>accuracy</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><a href="cv-anomaly.html">Normal-only anomaly detection</a></td>
+<td>anomaly</td>
+<td>image_auroc</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="cv-counting.html">Density-based counting</a></td>
+<td>counting</td>
+<td>mae</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-change.html">Change detection</a></td>
+<td>change</td>
+<td>miou</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-pointcloud.html">Point-cloud learning</a></td>
+<td>points</td>
+<td>macro_f1</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><a href="cv-generation.html">Small-image generative modeling</a></td>
+<td>diffusion</td>
+<td>loss</td>
+<td style="text-align: right;">4</td>
+</tr>
+<tr>
+<td><a href="cv-decoder-repair.html">Corrupted decoder repair</a></td>
+<td>decoder_repair</td>
+<td>psnr</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="cv-robot.html">Vision + instruction robot policy</a></td>
+<td>robot</td>
+<td>accuracy</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-adversarial.html">Adversarial optimization</a></td>
+<td>classification</td>
+<td>macro_f1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="cv-xai.html">Image explanations và interventions</a></td>
+<td>classification</td>
+<td>macro_f1</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><a href="cv-quality.html">Image quality/gaze-style regression</a></td>
+<td>regression</td>
+<td>mae</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="nlp-classification.html">Scratch text classification và sentence pairs</a></td>
+<td>text</td>
+<td>macro_f1</td>
+<td style="text-align: right;">31</td>
+</tr>
+<tr>
+<td><a href="nlp-regression.html">Target-conditioned text regression</a></td>
+<td>text_regression</td>
+<td>mae</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="nlp-tagging.html">Token tagging và CRF</a></td>
+<td>tagging</td>
+<td>f1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="nlp-span.html">Span extraction</a></td>
+<td>span</td>
+<td>f1</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="nlp-relation.html">Relation và structured extraction</a></td>
+<td>relation</td>
+<td>f1</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr>
+<td><a href="nlp-coreference.html">Coreference resolution</a></td>
+<td>coref</td>
+<td>f1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="nlp-qa.html">Extractive QA</a></td>
+<td>qa</td>
+<td>accuracy</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="nlp-candidates.html">Candidate QA và grounded reasoning</a></td>
+<td>candidate</td>
+<td>accuracy</td>
+<td style="text-align: right;">9</td>
+</tr>
+<tr>
+<td><a href="nlp-retrieval.html">Retrieval và reranking</a></td>
+<td>retrieval</td>
+<td>recall@1</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td><a href="nlp-seq2seq.html">Conditional sequence generation</a></td>
+<td>seq2seq</td>
+<td>cer</td>
+<td style="text-align: right;">28</td>
+</tr>
+<tr>
+<td><a href="nlp-editing.html">Text correction bằng edit tags</a></td>
+<td>editing</td>
+<td>accuracy</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="nlp-parsing.html">Dependency parsing</a></td>
+<td>parsing</td>
+<td>las</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><a href="nlp-boundaries.html">Document boundary/style-change detection</a></td>
+<td>boundary</td>
+<td>f1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="nlp-tfidf.html">TF-IDF baseline</a></td>
+<td>text</td>
+<td>macro_f1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-domain.html">Domain adaptation</a></td>
+<td>classification</td>
+<td>macro_f1</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><a href="cv-noisy-labels.html">Noisy-label learning</a></td>
+<td>classification</td>
+<td>macro_f1</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><a href="cv-ood.html">Open-set/OOD detection</a></td>
+<td>ood</td>
+<td>accuracy</td>
+<td style="text-align: right;">2</td>
+</tr>
+</tbody>
+</table>
+<p><a href="DATA.html">Manifest guide</a> · <a href="COVERAGE.html">Implementation coverage</a> · <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/research/olympic/selection.md">Selection audit</a></p></main></body></html>

@@ -26,15 +26,67 @@
 <tr>
 <td>2</td>
 <td>Start/end độc lập argmax</td>
-<td>Có thể end</td>
-<td></td>
+<td>Có thể end&lt;start hoặc đáp án quá dài.</td>
+<td>Joint constrained decode với max answer length.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Context truncate</td>
+<td>Đáp án ngoài window biến thành nhãn sai.</td>
+<td>Sliding windows+stride và map về original offsets.</td>
 </tr>
 </tbody>
-</table></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/18-dim-asqp.html">← DimABSA III — DimASQP: thêm category và structured decoding</a><a href="../nlp/20-candidate-qa-spartqa.html">Candidate QA và SpartQA: chọn vật thay vì sinh token vocab →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
+</table>
+<p>Các bước là lộ trình thử nghiệm đề xuất, không phải khẳng định mô hình sau luôn thắng mô hình trước. Đo cùng split, cùng ngân sách thời gian; phần giải thích thực hành dưới đây là phân tích thiết kế cho ôn thi.</p>
+<h2 id="3-kien-truc-theo-dau-tensor">3. Kiến trúc: theo dấu tensor</h2>
+<p><img alt="Sơ đồ kiến trúc Extractive QA: start/end head và context windows" src="../assets/diagrams/nlp-19.svg" /></p>
+<p>Encoder[CLS]question[SEP]context[SEP]→Linear(D,2) cho mỗi token. Start/end logits[B,L]; mask question/PAD không làm candidate answer. Decode score(start,end)=s_start+e_end với end≥start và width≤W; so no-answer score nếu có. Sliding windows có overlap để đáp án ở biên được nhìn đủ; mọi window cùng example phải gom khi infer. Word/string.find không đủ khi câu trả lời xuất hiện lặp; dùng offset annotation đúng occurrence.</p>
+<h2 id="4-loss-decoding-va-metric">4. Loss, decoding và metric</h2>
+<p>CE start+CE end, thường trung bình; no-answer theo schema. Metric exact match và tokenF1 theo evaluator normalization cụ thể. Không dùng wordpieceF1 thay word/token metric đề. Code minh họa constrainedspan decode, không full dataset alignment.</p>
+<h2 id="5-code-thu-vien-vi-du-nho-chay-oc-lap">5. Code thư viện: ví dụ nhỏ chạy độc lập</h2>
+<p>Chạy từ thư mục repo: <code>python examples/nlp/19-extractive-qa.py</code>. Tensor tổng hợp dùng để kiểm tra API, shape và phép tính; kết quả in ra không phải chất lượng trên dữ liệu thật. Ví dụ tối giản có thể lược decoder hoặc head phụ; phạm vi được ghi trong code và phần phân tích.</p>
+<pre><code class="language-python">import torch
+from torch import nn
+h=torch.randn(2,8,32); logits=nn.Linear(32,2)(h)
+s,e=logits.unbind(-1)
+valid=torch.tensor([[0,0,0,1,1,1,1,0],[0,0,0,1,1,1,1,0]],dtype=torch.bool)
+s=s.masked_fill(~valid,-1e9); e=e.masked_fill(~valid,-1e9)
+score=s[:,:,None]+e[:,None,:]
+i,j=torch.arange(8)[:,None],torch.arange(8)[None,:]
+score=score.masked_fill((j&lt;i)|(j-i&gt;=4),-1e9)
+idx=score.flatten(1).argmax(-1); start,end=idx//8,idx%8
+assert (end&gt;=start).all()
+loss=nn.functional.cross_entropy(s,torch.tensor([3,4]))+nn.functional.cross_entropy(e,torch.tensor([4,6]))
+loss.backward(); print(list(zip(start.tolist(),end.tolist())))
+</code></pre>
+<h2 id="6-thu-nghiem-trong-ngan-sach-5-gio">6. Thử nghiệm trong ngân sách 5 giờ</h2>
+<p>Bắt đầu short context và kiểm tra offset roundtrip. Với longcontext, ưu tiên slidingwindow hoặc retrieval trước model lớn. In số gold spans bị truncate; xem lỗi theo answer length. So sentence/question-only bias để phát hiện shortcut.</p>
+<h2 id="7-chan-oan-failure-mode">7. Chẩn đoán failure mode</h2>
+<p>EM0 nhưng tokenF1 khá: boundary/normalization. Model chọn question: context mask sai. Negative windows bị gán answer index0 nhưng schema index0 không phảiCLS: target bug.</p>
+<h2 id="8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</h2>
+<p>Vì sao argmax start và end riêng có thể sai? Khi nào sliding window phải coi một window là no-answer?</p>
+<h2 id="9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</h2>
+<ul>
+<li><a href="https://arxiv.org/abs/1606.05250">SQuAD</a> — Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi.</li>
+<li><a href="https://huggingface.co/docs/transformers/tasks/question_answering">HF QA guide</a> — Offset mappings, windows và target construction.</li>
+</ul>
+<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p>
+<!-- PROJECT_START -->
+<h2 id="project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</h2>
+<p>Đọc <a href="../projects/nlp-qa.html">project nlp-qa</a> và chạy <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/nlp-qa/practice.ipynb">notebook từng bước</a>. Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.</p>
+<!-- PROJECT_END --></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/18-dim-asqp.html">← DimABSA III — DimASQP: thêm category và structured decoding</a><a href="../nlp/20-candidate-qa-spartqa.html">Candidate QA và SpartQA: chọn vật thay vì sinh token vocab →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
 <ul>
 <li><a href="#extractive-qa-startend-head-va-context-windows">Extractive QA: start/end head và context windows</a><ul>
 <li><a href="#1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</a></li>
 <li><a href="#2-tu-baseline-toi-nang-cap-tai-sao-can-buoc-ke-tiep">2. Từ baseline tới nâng cấp: tại sao cần bước kế tiếp?</a></li>
+<li><a href="#3-kien-truc-theo-dau-tensor">3. Kiến trúc: theo dấu tensor</a></li>
+<li><a href="#4-loss-decoding-va-metric">4. Loss, decoding và metric</a></li>
+<li><a href="#5-code-thu-vien-vi-du-nho-chay-oc-lap">5. Code thư viện: ví dụ nhỏ chạy độc lập</a></li>
+<li><a href="#6-thu-nghiem-trong-ngan-sach-5-gio">6. Thử nghiệm trong ngân sách 5 giờ</a></li>
+<li><a href="#7-chan-oan-failure-mode">7. Chẩn đoán failure mode</a></li>
+<li><a href="#8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</a></li>
+<li><a href="#9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</a></li>
+<li><a href="#project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</a></li>
 </ul>
 </li>
 </ul>

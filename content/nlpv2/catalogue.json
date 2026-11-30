@@ -230,16 +230,6 @@
     "pdf": "https://arxiv.org/pdf/2007.00808"
   },
   {
-    "id": "nlpv2-024",
-    "track": "nlpv2",
-    "number": 24,
-    "slug": "024-retro",
-    "title": "Retrieval-enhanced language modeling ở mức chunk",
-    "group": "Retrieval and knowledge access",
-    "paper": "https://arxiv.org/abs/2112.04426",
-    "pdf": "https://arxiv.org/pdf/2112.04426"
-  },
-  {
     "id": "nlpv2-025",
     "track": "nlpv2",
     "number": 25,
@@ -258,36 +248,6 @@
     "group": "Retrieval and knowledge access",
     "paper": "https://arxiv.org/abs/2005.11401",
     "pdf": "https://arxiv.org/pdf/2005.11401"
-  },
-  {
-    "id": "nlpv2-027",
-    "track": "nlpv2",
-    "number": 27,
-    "slug": "027-self-rag",
-    "title": "Adaptive retrieval và self-reflection tokens",
-    "group": "Retrieval and knowledge access",
-    "paper": "https://arxiv.org/abs/2310.11511",
-    "pdf": "https://arxiv.org/pdf/2310.11511"
-  },
-  {
-    "id": "nlpv2-028",
-    "track": "nlpv2",
-    "number": 28,
-    "slug": "028-raptor",
-    "title": "Recursive retrieval qua clustered document summaries",
-    "group": "Retrieval and knowledge access",
-    "paper": "https://arxiv.org/abs/2401.18059",
-    "pdf": "https://arxiv.org/pdf/2401.18059"
-  },
-  {
-    "id": "nlpv2-029",
-    "track": "nlpv2",
-    "number": 29,
-    "slug": "029-graphrag",
-    "title": "Graph-based retrieval cho global sensemaking",
-    "group": "Retrieval and knowledge access",
-    "paper": "https://arxiv.org/abs/2404.16130",
-    "pdf": "https://arxiv.org/pdf/2404.16130"
   },
   {
     "id": "nlpv2-030",
@@ -460,36 +420,6 @@
     "pdf": "https://aclanthology.org/2020.acl-main.362.pdf"
   },
   {
-    "id": "nlpv2-047",
-    "track": "nlpv2",
-    "number": 47,
-    "slug": "047-deepcoder",
-    "title": "Program synthesis qua learned search guidance",
-    "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/1611.01989",
-    "pdf": "https://arxiv.org/pdf/1611.01989"
-  },
-  {
-    "id": "nlpv2-048",
-    "track": "nlpv2",
-    "number": 48,
-    "slug": "048-codet5",
-    "title": "Identifier-aware code representation và generation",
-    "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/2109.00859",
-    "pdf": "https://arxiv.org/pdf/2109.00859"
-  },
-  {
-    "id": "nlpv2-049",
-    "track": "nlpv2",
-    "number": 49,
-    "slug": "049-graphcodebert",
-    "title": "Code representation với data-flow edges",
-    "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/2009.08366",
-    "pdf": "https://arxiv.org/pdf/2009.08366"
-  },
-  {
     "id": "nlpv2-050",
     "track": "nlpv2",
     "number": 50,
@@ -510,26 +440,6 @@
     "pdf": "https://arxiv.org/pdf/1901.02860"
   },
   {
-    "id": "nlpv2-052",
-    "track": "nlpv2",
-    "number": 52,
-    "slug": "052-compressive",
-    "title": "Long-term language memory và learned compression",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/1911.05507",
-    "pdf": "https://arxiv.org/pdf/1911.05507"
-  },
-  {
-    "id": "nlpv2-053",
-    "track": "nlpv2",
-    "number": 53,
-    "slug": "053-reformer",
-    "title": "LSH attention và reversible sequence layers",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/2001.04451",
-    "pdf": "https://arxiv.org/pdf/2001.04451"
-  },
-  {
     "id": "nlpv2-054",
     "track": "nlpv2",
     "number": 54,
@@ -538,16 +448,6 @@
     "group": "Sequence architectures and memory",
     "paper": "https://arxiv.org/abs/2009.14794",
     "pdf": "https://arxiv.org/pdf/2009.14794"
-  },
-  {
-    "id": "nlpv2-055",
-    "track": "nlpv2",
-    "number": 55,
-    "slug": "055-retnet",
-    "title": "Retention: parallel training và recurrent inference",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/2307.08621",
-    "pdf": "https://arxiv.org/pdf/2307.08621"
   },
   {
     "id": "nlpv2-056",
@@ -568,36 +468,6 @@
     "group": "Sequence architectures and memory",
     "paper": "https://arxiv.org/abs/2312.00752",
     "pdf": "https://arxiv.org/pdf/2312.00752"
-  },
-  {
-    "id": "nlpv2-058",
-    "track": "nlpv2",
-    "number": 58,
-    "slug": "058-rwkv",
-    "title": "Receptance-weighted recurrence và time-mixing language models",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/2305.13048",
-    "pdf": "https://arxiv.org/pdf/2305.13048"
-  },
-  {
-    "id": "nlpv2-059",
-    "track": "nlpv2",
-    "number": 59,
-    "slug": "059-hyena",
-    "title": "Long convolutions, gating và subquadratic sequence modeling",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/2302.10866",
-    "pdf": "https://arxiv.org/pdf/2302.10866"
-  },
-  {
-    "id": "nlpv2-060",
-    "track": "nlpv2",
-    "number": 60,
-    "slug": "060-switch",
-    "title": "Sparse mixture-of-experts: routing, capacity và load balance",
-    "group": "Sequence architectures and memory",
-    "paper": "https://arxiv.org/abs/2101.03961",
-    "pdf": "https://arxiv.org/pdf/2101.03961"
   },
   {
     "id": "nlpv2-061",
@@ -670,16 +540,6 @@
     "pdf": "https://arxiv.org/pdf/1710.04087"
   },
   {
-    "id": "nlpv2-068",
-    "track": "nlpv2",
-    "number": 68,
-    "slug": "068-nllb",
-    "title": "Multilingual transfer, language imbalance và sparse experts",
-    "group": "Multilingual and discrete representation",
-    "paper": "https://arxiv.org/abs/2207.04672",
-    "pdf": "https://arxiv.org/pdf/2207.04672"
-  },
-  {
     "id": "nlpv2-069",
     "track": "nlpv2",
     "number": 69,
@@ -688,16 +548,6 @@
     "group": "Multilingual and discrete representation",
     "paper": "https://arxiv.org/abs/1810.08398",
     "pdf": "https://arxiv.org/pdf/1810.08398"
-  },
-  {
-    "id": "nlpv2-070",
-    "track": "nlpv2",
-    "number": 70,
-    "slug": "070-speechut",
-    "title": "Speech–text unification qua discrete unit representation",
-    "group": "Multilingual and discrete representation",
-    "paper": "https://arxiv.org/abs/2210.03730",
-    "pdf": "https://arxiv.org/pdf/2210.03730"
   },
   {
     "id": "nlpv2-071",
@@ -780,16 +630,6 @@
     "pdf": "https://arxiv.org/pdf/2106.09685"
   },
   {
-    "id": "nlpv2-079",
-    "track": "nlpv2",
-    "number": 79,
-    "slug": "079-dpo",
-    "title": "Preference learning từ implicit reward tới direct objective",
-    "group": "Learning, adaptation and optimization",
-    "paper": "https://arxiv.org/abs/2305.18290",
-    "pdf": "https://arxiv.org/pdf/2305.18290"
-  },
-  {
     "id": "nlpv2-080",
     "track": "nlpv2",
     "number": 80,
@@ -838,26 +678,6 @@
     "group": "Forensics, privacy and interpretability",
     "paper": "https://arxiv.org/abs/2405.07940",
     "pdf": "https://arxiv.org/pdf/2405.07940"
-  },
-  {
-    "id": "nlpv2-085",
-    "track": "nlpv2",
-    "number": 85,
-    "slug": "085-membership",
-    "title": "Training-data detection bằng low-probability token statistics",
-    "group": "Forensics, privacy and interpretability",
-    "paper": "https://arxiv.org/abs/2310.16789",
-    "pdf": "https://arxiv.org/pdf/2310.16789"
-  },
-  {
-    "id": "nlpv2-086",
-    "track": "nlpv2",
-    "number": 86,
-    "slug": "086-dp-sgd",
-    "title": "Privacy-preserving text learning và per-example gradient clipping",
-    "group": "Forensics, privacy and interpretability",
-    "paper": "https://arxiv.org/abs/1607.00133",
-    "pdf": "https://arxiv.org/pdf/1607.00133"
   },
   {
     "id": "nlpv2-087",
@@ -968,35 +788,5 @@
     "group": "Language science and grounded evaluation",
     "paper": "https://arxiv.org/abs/1803.05355",
     "pdf": "https://arxiv.org/pdf/1803.05355"
-  },
-  {
-    "id": "nlpv2-098",
-    "track": "nlpv2",
-    "number": 98,
-    "slug": "098-factscore",
-    "title": "Fine-grained factuality qua atomic facts và evidence",
-    "group": "Language science and grounded evaluation",
-    "paper": "https://arxiv.org/abs/2305.14251",
-    "pdf": "https://arxiv.org/pdf/2305.14251"
-  },
-  {
-    "id": "nlpv2-099",
-    "track": "nlpv2",
-    "number": 99,
-    "slug": "099-colpali",
-    "title": "Visually rich document retrieval không phụ thuộc OCR text-only",
-    "group": "Language science and grounded evaluation",
-    "paper": "https://arxiv.org/abs/2407.01449",
-    "pdf": "https://arxiv.org/pdf/2407.01449"
-  },
-  {
-    "id": "nlpv2-100",
-    "track": "nlpv2",
-    "number": 100,
-    "slug": "100-memit",
-    "title": "Mass knowledge editing và interactions giữa nhiều updates",
-    "group": "Language science and grounded evaluation",
-    "paper": "https://arxiv.org/abs/2210.07229",
-    "pdf": "https://arxiv.org/pdf/2210.07229"
   }
 ]

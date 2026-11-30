@@ -1,0 +1,16 @@
+{
+  "task": "classification",
+  "classes": 10,
+  "channels": 3,
+  "width": 16,
+  "batch_size": 64,
+  "epochs": 20,
+  "patience": 6,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "max_length": 256,
+  "cpu_threads": 2,
+  "select_metric": "macro_f1",
+  "maximize": true
+}

@@ -68,7 +68,11 @@ print(float(loss.detach()))
 <li><a href="https://aclanthology.org/2020.findings-emnlp.234/">GTS</a> — Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi.</li>
 <li><a href="https://dimabsa.github.io/DimABSA2026/">DimABSA: đặc tả chính thức</a> — Nguồn chuẩn cho schema, thang VA và evaluator; dùng scorer của ban tổ chức khi chấm thật.</li>
 </ul>
-<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/13-absa-target.html">← ABSA sentiment cho aspect đã biết: target-aware encoder</a><a href="../nlp/15-aste-table.html">ASTE: span-pair và grid tagging cho triplet sentiment →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
+<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p>
+<!-- PROJECT_START -->
+<h2 id="project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</h2>
+<p>Đọc <a href="../projects/nlp-tagging.html">project nlp-tagging</a> và chạy <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/nlp-tagging/practice.ipynb">notebook từng bước</a>. Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.</p>
+<!-- PROJECT_END --></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/13-absa-target.html">← ABSA sentiment cho aspect đã biết: target-aware encoder</a><a href="../nlp/15-aste-table.html">ASTE: span-pair và grid tagging cho triplet sentiment →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
 <ul>
 <li><a href="#aspect-va-opinion-extraction-hai-bio-streams-chua-u-linking">Aspect và opinion extraction: hai BIO streams chưa đủ linking</a><ul>
 <li><a href="#1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</a></li>
@@ -80,6 +84,7 @@ print(float(loss.detach()))
 <li><a href="#7-chan-oan-failure-mode">7. Chẩn đoán failure mode</a></li>
 <li><a href="#8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</a></li>
 <li><a href="#9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</a></li>
+<li><a href="#project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</a></li>
 </ul>
 </li>
 </ul>

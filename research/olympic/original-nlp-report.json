@@ -1,0 +1,231 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "results": [
+    {
+      "path": "examples/nlp/01-tfidf-linear.py",
+      "ok": true,
+      "seconds": 2.19,
+      "stdout": "[[0.4077846404643285, 0.5922153595356715], [0.6014806274268019, 0.39851937257319814]]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/02-tokenization.py",
+      "ok": true,
+      "seconds": 0.05,
+      "stdout": "[('battery', (0, 7)), ('life', (8, 12)), ('is', (13, 15)), ('good', (16, 20))]\nvocab 44",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/03-embedding-pooling.py",
+      "ok": true,
+      "seconds": 1.95,
+      "stdout": "(2, 16) 1.4306751489639282",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/04-textcnn.py",
+      "ok": true,
+      "seconds": 2.07,
+      "stdout": "(2, 3) 1.1894562244415283",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/05-bilstm-attention.py",
+      "ok": true,
+      "seconds": 1.94,
+      "stdout": "(2, 4, 48) 1.088131308555603",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/06-transformer-scratch.py",
+      "ok": true,
+      "seconds": 6.41,
+      "stdout": "(2, 5, 32) (2, 32)",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/07-encoder-heads.py",
+      "ok": true,
+      "seconds": 1.81,
+      "stdout": "sentence (2, 3) token (2, 6, 5) reg (2, 2)",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/08-sentence-pair-nli.py",
+      "ok": true,
+      "seconds": 5.14,
+      "stdout": "1.0937174558639526",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/09-ner-bio.py",
+      "ok": true,
+      "seconds": 5.24,
+      "stdout": "1.6788291931152344",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/10-crf.py",
+      "ok": true,
+      "seconds": 1.67,
+      "stdout": "[[1, 2, 3, 1], [4, 2]] 4.198607444763184",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/11-span-ner.py",
+      "ok": true,
+      "seconds": 1.82,
+      "stdout": "candidates 21 loss 2.051403045654297",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/12-relation-extraction.py",
+      "ok": true,
+      "seconds": 1.71,
+      "stdout": "(2, 64) 1.311330795288086",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/13-absa-target.py",
+      "ok": true,
+      "seconds": 1.83,
+      "stdout": "1.2437193393707275",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/14-aspect-opinion-extraction.py",
+      "ok": true,
+      "seconds": 1.57,
+      "stdout": "2.5474281311035156",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/15-aste-table.py",
+      "ok": true,
+      "seconds": 1.72,
+      "stdout": "(2, 6, 6, 4) 1.3847600221633911",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/16-dim-asr.py",
+      "ok": true,
+      "seconds": 1.65,
+      "stdout": "pred [[3.721763849258423, 5.126032829284668], [5.648512840270996, 4.9254536628723145], [4.187201023101807, 4.5599565505981445], [5.526372909545898, 5.519001483917236]] toy RMSE 2.419581890106201",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/17-dim-aste.py",
+      "ok": true,
+      "seconds": 1.63,
+      "stdout": "1.2039515972137451 positive pairs 3",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/18-dim-asqp.py",
+      "ok": true,
+      "seconds": 1.66,
+      "stdout": "valid category pairs [[0, 2], [0, 2], [2, 0], [0, 0]]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/19-extractive-qa.py",
+      "ok": true,
+      "seconds": 1.65,
+      "stdout": "[(5, 6), (3, 6)]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/20-candidate-qa-spartqa.py",
+      "ok": true,
+      "seconds": 1.95,
+      "stdout": "[1, 1] 0.8891393542289734",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/21-graph-multihop.py",
+      "ok": true,
+      "seconds": 1.75,
+      "stdout": "(3, 16) 0.21569956839084625",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/22-sentence-contrastive.py",
+      "ok": true,
+      "seconds": 1.7,
+      "stdout": "toy recall@1 1.0",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/23-retrieval-reranking.py",
+      "ok": true,
+      "seconds": 2.04,
+      "stdout": "retrieved [0, 3, 2, 1] RRF [0, 1, 2, 3]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/24-seq2seq-rnn.py",
+      "ok": true,
+      "seconds": 1.85,
+      "stdout": "(2, 40) 3.6738898754119873",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/25-t5-encoder-decoder.py",
+      "ok": true,
+      "seconds": 5.22,
+      "stdout": "5.021079063415527 [[0, 40, 40, 40, 40, 40], [0, 0, 0, 0, 0, 0]]",
+      "stderr": "Passing a tuple of `past_key_values` is deprecated and will be removed in Transformers v4.48.0. You should pass an instance of `EncoderDecoderCache` instead, e.g. `past_key_values=EncoderDecoderCache.from_legacy_cache(past_key_values)`."
+    },
+    {
+      "path": "examples/nlp/26-decoder-only.py",
+      "ok": true,
+      "seconds": 5.54,
+      "stdout": "3.7101991176605225 (1, 1, 40)",
+      "stderr": "`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`."
+    },
+    {
+      "path": "examples/nlp/27-decoding-ensemble.py",
+      "ok": true,
+      "seconds": 1.67,
+      "stdout": "mixture [[0.41517341136932373, 0.4900076687335968, 0.0, 0.09481893479824066]] next [1]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/28-cipher-correction.py",
+      "ok": true,
+      "seconds": 1.62,
+      "stdout": "3.3853957653045654",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/29-hierarchical-food-hazard.py",
+      "ok": true,
+      "seconds": 1.6,
+      "stdout": "child [2, 0, 3, 0] parent [1, 0, 1, 0]",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/30-long-documents.py",
+      "ok": true,
+      "seconds": 1.7,
+      "stdout": "(2, 32) 1.366689920425415",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/31-mlm-domain-pretraining.py",
+      "ok": true,
+      "seconds": 4.95,
+      "stdout": "3.6428608894348145",
+      "stderr": ""
+    },
+    {
+      "path": "examples/nlp/32-evaluation-calibration.py",
+      "ok": true,
+      "seconds": 2.84,
+      "stdout": "toy macro-F1 1.0 NLL 0.2797991931438446",
+      "stderr": ""
+    }
+  ],
+  "passed": 32,
+  "total": 32
+}

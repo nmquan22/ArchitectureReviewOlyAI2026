@@ -93,6 +93,8 @@ def layout(title,body,depth=0,current='',toc='',pager=''):
 for item in ITEMS:
     p=ROOT/item['path'];source=p.read_text()
     source=source.replace('../../docs/assets/','../assets/')
+    source=re.sub(r'\.\./\.\./projects/([^/]+)/README\.md', r'../projects/\1.html', source)
+    source=re.sub(r'\.\./\.\./projects/([^/]+)/practice\.ipynb', r'https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/\1/practice.ipynb', source)
     md=markdown.Markdown(extensions=['fenced_code','tables','toc','sane_lists'],extension_configs={'toc':{'permalink':False}})
     rendered=md.convert(source)
     if item['track']!='guides':
@@ -117,7 +119,8 @@ for track,name,subtitle in [('vision','Vision','Từ pixel tới object, mask v�
     cards+='</div></section>'
 guidecards=''.join(f'<a class="guide-card" href="{href(i)}"><small>0{i["number"]} / THỰC HÀNH</small><strong>{html.escape(i["title"])}</strong><span>Đọc hướng dẫn →</span></a>' for i in GUIDES)
 body=f'''<section class="hero"><span class="eyebrow">SỔ TAY KIẾN TRÚC · OLYMPIC AI 2026</span><h1>Hiểu lý do.<br>Chọn đúng kiến trúc.<br><em>Thử nghiệm có bằng chứng.</em></h1><p>64 chủ đề Vision & NLP, học theo bước nâng cấp. Mỗi chương có hợp đồng dữ liệu, sơ đồ tensor, loss, metric, code thư viện và cách phân tích lỗi trong ngân sách 5 giờ.</p><div class="hero-actions"><a class="primary" href="{href(GUIDES[0])}">Bắt đầu lộ trình →</a><a id="resume-link" href="vision/01-classification-cnn.html">Đọc tiếp</a></div><div class="stats"><div><strong>32 + 32</strong><span>chủ đề có code</span></div><div><strong>64</strong><span>sơ đồ kiến trúc SVG</span></div><div><strong>5 giờ</strong><span>ngân sách để lựa chọn</span></div></div></section><div class="guides-grid">{guidecards}</div><section class="reading-note"><strong>Đọc để ra quyết định.</strong> Model sau không mặc định tốt hơn model trước. Mỗi nâng cấp cần gắn với một lỗi và được kiểm chứng bằng validation. Code mặc định khởi tạo từ đầu, không tải checkpoint.</section><div class="catalogue-header"><h2>Chọn một mảng để bắt đầu</h2><p>Tìm kiếm ở mục lục hỗ trợ cả nội dung từng bài. A: ưu tiên thực hành; B: hiểu sâu và chọn lọc thử nghiệm.</p></div><div class="tracks-grid">{cards}</div>'''
-body='<section style="padding:20px;border:2px solid #087f8c;border-radius:12px;margin-bottom:24px"><strong>Mới: CVv2 + NLPv2</strong><p>200 chủ đề nghiên cứu, hình từ paper, phương trình và mini-lab.</p><a href="v2/index.html">Mở bản đọc v2</a></section>'+body
+body='<section><h2>Projects thực hành</h2><p><a href="projects/index.html">Mở danh mục projects: dữ liệu, train, metric và notebook</a></p></section>'+body
+body='<section style="padding:20px;border:2px solid #087f8c;border-radius:12px;margin-bottom:24px"><strong>Mới: CVv2 + NLPv2</strong><p>Các chương nghiên cứu đã lọc theo Olympic AI, nối tới projects thực hành.</p><a href="v2/index.html">Mở bản đọc v2</a></section>'+body
 (OUT/'index.html').write_text(layout('64 chủ đề Vision & NLP',body))
 search=[]
 for i in ITEMS:

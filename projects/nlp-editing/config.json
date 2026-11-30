@@ -1,0 +1,21 @@
+{
+  "task": "editing",
+  "classes": 3,
+  "channels": 3,
+  "width": 32,
+  "batch_size": 8,
+  "epochs": 30,
+  "patience": 6,
+  "lr": 0.001,
+  "weight_decay": 0.01,
+  "seed": 42,
+  "max_length": 256,
+  "cpu_threads": 2,
+  "select_metric": "accuracy",
+  "maximize": true,
+  "edit_names": [
+    "KEEP",
+    "DELETE",
+    "REPLACE_like"
+  ]
+}

@@ -70,7 +70,11 @@ print(xy.tolist(),float(loss.detach()))
 <li><a href="https://docs.pytorch.org/vision/main/models.html">Torchvision: model API</a> — API khởi tạo model; weights=None. Với detection/segmentation cần tắt cả weights_backbone.</li>
 <li><a href="https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.keypointrcnn_resnet50_fpn.html">Torchvision keypoint API</a> — Keypoints và visibility trong target.</li>
 </ul>
-<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p></article><nav class="pager" aria-label="Chương trước và sau"><a href="../vision/22-mask-queries-panoptic.html">← Mask queries và panoptic: MaskFormer / Mask2Former</a><a href="../vision/24-ocr-text-detection.html">OCR detection: tìm vùng chữ trước khi đọc chữ →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
+<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p>
+<!-- PROJECT_START -->
+<h2 id="project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</h2>
+<p>Đọc <a href="../projects/cv-keypoint.html">project cv-keypoint</a> và chạy <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/cv-keypoint/practice.ipynb">notebook từng bước</a>. Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.</p>
+<!-- PROJECT_END --></article><nav class="pager" aria-label="Chương trước và sau"><a href="../vision/22-mask-queries-panoptic.html">← Mask queries và panoptic: MaskFormer / Mask2Former</a><a href="../vision/24-ocr-text-detection.html">OCR detection: tìm vùng chữ trước khi đọc chữ →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
 <ul>
 <li><a href="#keypoint-va-pose-tu-toa-o-regression-toi-heatmap">Keypoint và pose: từ tọa độ regression tới heatmap</a><ul>
 <li><a href="#1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</a></li>
@@ -82,6 +86,7 @@ print(xy.tolist(),float(loss.detach()))
 <li><a href="#7-chan-oan-failure-mode">7. Chẩn đoán failure mode</a></li>
 <li><a href="#8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</a></li>
 <li><a href="#9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</a></li>
+<li><a href="#project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</a></li>
 </ul>
 </li>
 </ul>

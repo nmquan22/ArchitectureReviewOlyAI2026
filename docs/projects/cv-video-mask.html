@@ -1,0 +1,41 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="../assets/style.css"></head><body><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="../index.html">Sổ tay</a> · <a href="../projects/index.html">Projects</a></p><h1 id="video-mask-propagation">Video mask propagation</h1>
+<h2 id="muc-tieu-va-pham-vi">Mục tiêu và phạm vi</h2>
+<p>Project luyện một pipeline hoàn chỉnh trên <strong>dữ liệu thật do bạn chuẩn bị</strong>, từ manifest tới model/algorithm, đánh giá và prediction. Baseline được đặt tên theo cơ chế thực sự có code; các paper trong chương liên quan là tuyến nâng cấp cần nghiên cứu, không được mặc định là đã tái hiện trong baseline này.</p>
+<h2 id="lich-su-va-ong-co">Lịch sử và động cơ</h2>
+<p>Segment từng frame → mask-conditioned propagation → memory keys/values → long-term memory management.</p>
+<p>Mỗi bước giải một giới hạn: trước khi chọn phương pháp sau, xác định lỗi của phương pháp trước trên validation. Đọc chương liên quan bên dưới để xem phương trình, giả định, hình paper và phần mini-lab riêng của cơ chế đó. Giữ cả baseline đơn giản làm đối chứng.</p>
+<h2 id="pipeline-tensor-va-supervision">Pipeline, tensor và supervision</h2>
+<p>Baseline nhận frame hiện tại, frame trước và mask dự đoán trước; chỉ frame đầu được GT khi inference. Loss trên các frame sau; gradient đi qua các bước propagation. Không dùng GT từng frame khi test.</p>
+<p>Implementation cần đọc: <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/data.py">data.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/vision.py">vision.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/nlp.py">nlp.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/tasks.py">tasks.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/engine.py">engine.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/inference.py">inference.py</a>. Tìm theo task <code>video_mask</code> trong make_model và step để theo đường forward/target/loss/decoder, rồi đọc nhánh predict độc lập không cần test labels.</p>
+<h2 id="dataset-va-hop-ong-du-lieu">Dataset và hợp đồng dữ liệu</h2>
+<p>Nguồn luyện phù hợp: <strong>DAVIS semi-supervised video object segmentation</strong>. Dùng split chính thức hoặc tách patient/video/document/identity theo task. Dataset lớn cần tải trước và kiểm tra điều kiện sử dụng của nguồn; project không tự tải dữ liệu hoặc checkpoint khi import/train.</p>
+<p>Mỗi dòng JSONL là một mẫu:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;sample-0001&quot;, &quot;x&quot;: &quot;clips/a.npy&quot;, &quot;y&quot;: &quot;masks/a.npy&quot;, &quot;first_mask&quot;: &quot;masks/first.npy&quot;}
+</code></pre>
+<p>Paths tương đối được giải từ thư mục manifest; <code>.npy</code> giữ nguyên thứ tự trục ghi trong schema. RGB images thành CHW float [0,1]. Dense targets và input cùng geometry; flow/disparity giữ units pixel. Nếu các ảnh khác kích thước, dùng batch_size=1 hoặc chuẩn bị resize/crop/buckets có target transform đúng. Text dùng whitespace words; spans/heads/tags phải giữ indexing này. Train-only vocabulary được lưu cùng checkpoint.</p>
+<p>File train/valid cần supervision của task. Test bỏ target labels, giữ input cần thiết như given entities, question/candidates hoặc first mask hợp lệ. Với few-shot, support manifest giữ nhãn và test/query bỏ nhãn. Split checker từ chối ID hoặc group trùng nếu field group có mặt.</p>
+<h2 id="chay">Chạy</h2>
+<p>Từ repository root sau khi cài <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/requirements-projects.txt">requirements-projects.txt</a>:</p>
+<pre><code class="language-bash">python -m olympic.run train --config projects/cv-video-mask/config.json --train data/cv-video-mask/train.jsonl --valid data/cv-video-mask/valid.jsonl --output runs/cv-video-mask
+python -m olympic.run predict --checkpoint runs/cv-video-mask/best.pt --data data/cv-video-mask/test.jsonl --output runs/cv-video-mask/predictions.json
+</code></pre>
+<p>Mở <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/cv-video-mask/practice.ipynb">practice.ipynb</a> để chạy lần lượt các bước và sửa paths. Config nằm trong <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/cv-video-mask/config.json">config.json</a>. Một GPU tự được chọn khi có CUDA; CPU phù hợp kiểm tra nhỏ. Không có cam kết runtime 5 giờ trên dataset/GPU chưa đo.</p>
+<p>Configs ablation đã có: đổi từng tham số trong config.json và lưu thành file mới. Chạy cùng train/validation manifests và khác output directory để giữ kết quả đối chứng.</p>
+<h2 id="loss-anh-gia-va-artifacts">Loss, đánh giá và artifacts</h2>
+<p>Runner chọn checkpoint bằng <strong>miou</strong> trên validation. Loss và decoder được triển khai theo nhánh task, không suy metric từ training loss. Dataset/evaluator cụ thể có thể yêu cầu adaptation: AP nội bộ không hỗ trợ COCO crowd/area/maxDets; QA word-span exact chưa phải SQuAD EM/F1; coreference dùng pair-F1; relation baseline dùng given entities; generation/SSL loss chỉ là diagnostic. Khi nộp bài, dùng official evaluator và output schema của BTC.</p>
+<p>Training lưu best.pt, last.pt, vocabulary, history, split hashes và runtime/VRAM. Resume kiểm tra config/vocabulary/data. Inference xuất mỗi record theo ID gốc; dense outputs là <code>.npy</code> với JSON index. JSON index là interchange format để viết formatter theo đề, không được coi là submission universal. Không có score benchmark điền sẵn.</p>
+<h2 id="ablation-trong-5-gio">Ablation trong 5 giờ</h2>
+<p>Ablate previous mask, frame difference và reset interval. Báo drift theo vị trí frame và lỗi sau occlusion.</p>
+<p>0–30 phút: inspect schema/metric, overlay và overfit tiny subset. 30–90 phút: baseline thật và frozen validation predictions. 90–210 phút: 2–3 thay đổi có hypothesis riêng, ghi seconds và VRAM. 210–270 phút: train cấu hình tốt và kiểm inference từ checkpoint mới load. 270–300 phút: chạy formatter/evaluator, kiểm IDs, shape và giữ baseline fallback. Điều chỉnh theo thời gian đo thật.</p>
+<h2 id="debug-va-bai-tap">Debug và bài tập</h2>
+<ol>
+<li>Tự viết input/target/logit shape của một mẫu và một batch; xác định label IDs, mask và units.</li>
+<li>Làm model overfit một nhóm nhỏ, xem prediction trực tiếp thay vì chỉ xem scalar loss.</li>
+<li>Chọn một lỗi validation có tính hệ thống; đề xuất đúng một thay đổi và một đối chứng.</li>
+<li>Chạy inference khi đã xóa toàn bộ test targets; kiểm tra output count/order.</li>
+<li>Tái hiện baseline độc lập trước khi thêm cơ chế paper. Ghi rõ phần nào đã implement, phần nào đang là extension và nguồn supervision nào được phép.</li>
+</ol>
+<h2 id="chuong-va-nguon-goc-lien-quan">Chương và nguồn gốc liên quan</h2>
+<ul>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/cvv2/035-xmem.md">cvv2-035: Video object segmentation với multi-store memory</a></li>
+</ul></main></body></html>

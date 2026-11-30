@@ -7,3 +7,7 @@ outputs/
 *.pt
 *.pth
 .DS_Store
+
+data/
+runs/
+.pytest_cache/

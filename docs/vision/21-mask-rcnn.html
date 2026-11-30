@@ -67,7 +67,11 @@ print({k:tuple(v.shape) for k,v in out.items()})
 <li><a href="https://arxiv.org/abs/1703.06870">Mask R-CNN</a> — Paper gốc: dùng để hiểu cơ chế, không suy ra mức tăng điểm cho đề thi.</li>
 <li><a href="https://docs.pytorch.org/tutorials/intermediate/torchvision_tutorial.html">Torchvision tutorial</a> — Dataset masks và predictors.</li>
 </ul>
-<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p></article><nav class="pager" aria-label="Chương trước và sau"><a href="../vision/20-watershed-instances.html">← Semantic → instance: connected components, distance và watershed</a><a href="../vision/22-mask-queries-panoptic.html">Mask queries và panoptic: MaskFormer / Mask2Former →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
+<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p>
+<!-- PROJECT_START -->
+<h2 id="project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</h2>
+<p>Đọc <a href="../projects/cv-instance.html">project cv-instance</a> và chạy <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/cv-instance/practice.ipynb">notebook từng bước</a>. Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.</p>
+<!-- PROJECT_END --></article><nav class="pager" aria-label="Chương trước và sau"><a href="../vision/20-watershed-instances.html">← Semantic → instance: connected components, distance và watershed</a><a href="../vision/22-mask-queries-panoptic.html">Mask queries và panoptic: MaskFormer / Mask2Former →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
 <ul>
 <li><a href="#mask-r-cnn-instance-segmentation-tu-proposal-toi-mask-tung-vat">Mask R-CNN: instance segmentation từ proposal tới mask từng vật</a><ul>
 <li><a href="#1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</a></li>
@@ -79,6 +83,7 @@ print({k:tuple(v.shape) for k,v in out.items()})
 <li><a href="#7-chan-oan-failure-mode">7. Chẩn đoán failure mode</a></li>
 <li><a href="#8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</a></li>
 <li><a href="#9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</a></li>
+<li><a href="#project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</a></li>
 </ul>
 </li>
 </ul>

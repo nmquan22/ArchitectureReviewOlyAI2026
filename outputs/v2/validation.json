@@ -1,9 +1,9 @@
 {
-  "chapters": 200,
-  "paper_crops": 200,
+  "chapters": 161,
+  "paper_crops": 161,
   "original_flow_diagrams": 20,
-  "reader_pages": 201,
-  "labs_passed": 200,
+  "reader_pages": 162,
+  "labs_passed": 161,
   "errors": [],
   "scope": "Static/link/content and synthetic mechanism/API checks; paper benchmarks and browser rendering not certified by this script."
 }

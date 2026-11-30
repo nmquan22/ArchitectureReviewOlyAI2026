@@ -1,0 +1,71 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="../assets/style.css"></head><body><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="../index.html">Sổ tay</a> · <a href="../projects/index.html">Projects</a></p><h1 id="scratch-text-classification-va-sentence-pairs">Scratch text classification và sentence pairs</h1>
+<h2 id="muc-tieu-va-pham-vi">Mục tiêu và phạm vi</h2>
+<p>Project luyện một pipeline hoàn chỉnh trên <strong>dữ liệu thật do bạn chuẩn bị</strong>, từ manifest tới model/algorithm, đánh giá và prediction. Baseline được đặt tên theo cơ chế thực sự có code; các paper trong chương liên quan là tuyến nâng cấp cần nghiên cứu, không được mặc định là đã tái hiện trong baseline này.</p>
+<h2 id="lich-su-va-ong-co">Lịch sử và động cơ</h2>
+<p>TF-IDF → word embeddings/pooling → BiLSTM attention → small Transformer và pair interaction.</p>
+<p>Mỗi bước giải một giới hạn: trước khi chọn phương pháp sau, xác định lỗi của phương pháp trước trên validation. Đọc chương liên quan bên dưới để xem phương trình, giả định, hình paper và phần mini-lab riêng của cơ chế đó. Giữ cả baseline đơn giản làm đối chứng.</p>
+<h2 id="pipeline-tensor-va-supervision">Pipeline, tensor và supervision</h2>
+<p>Train-only word vocabulary; packed BiLSTM/LSTM attention pooling hoặc pre-norm Transformer; pair inputs có SEP và cân bằng truncation hai phía. Không tải pretrained weights.</p>
+<p>Implementation cần đọc: <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/data.py">data.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/vision.py">vision.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/nlp.py">nlp.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/tasks.py">tasks.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/engine.py">engine.py</a>, <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/olympic/inference.py">inference.py</a>. Tìm theo task <code>text</code> trong make_model và step để theo đường forward/target/loss/decoder, rồi đọc nhánh predict độc lập không cần test labels.</p>
+<h2 id="dataset-va-hop-ong-du-lieu">Dataset và hợp đồng dữ liệu</h2>
+<p>Nguồn luyện phù hợp: <strong>GLUE MRPC/SST-2, AG News hoặc classification của đề</strong>. Dùng split chính thức hoặc tách patient/video/document/identity theo task. Dataset lớn cần tải trước và kiểm tra điều kiện sử dụng của nguồn; project không tự tải dữ liệu hoặc checkpoint khi import/train.</p>
+<p>Mỗi dòng JSONL là một mẫu:</p>
+<pre><code class="language-json">{&quot;id&quot;: &quot;sample-0001&quot;, &quot;text&quot;: &quot;The service is slow&quot;, &quot;text2&quot;: &quot;service&quot;, &quot;y&quot;: 0}
+</code></pre>
+<p>Paths tương đối được giải từ thư mục manifest; <code>.npy</code> giữ nguyên thứ tự trục ghi trong schema. RGB images thành CHW float [0,1]. Dense targets và input cùng geometry; flow/disparity giữ units pixel. Nếu các ảnh khác kích thước, dùng batch_size=1 hoặc chuẩn bị resize/crop/buckets có target transform đúng. Text dùng whitespace words; spans/heads/tags phải giữ indexing này. Train-only vocabulary được lưu cùng checkpoint.</p>
+<p>File train/valid cần supervision của task. Test bỏ target labels, giữ input cần thiết như given entities, question/candidates hoặc first mask hợp lệ. Với few-shot, support manifest giữ nhãn và test/query bỏ nhãn. Split checker từ chối ID hoặc group trùng nếu field group có mặt.</p>
+<h2 id="chay">Chạy</h2>
+<p>Từ repository root sau khi cài <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/requirements-projects.txt">requirements-projects.txt</a>:</p>
+<pre><code class="language-bash">python -m olympic.run train --config projects/nlp-classification/config.json --train data/nlp-classification/train.jsonl --valid data/nlp-classification/valid.jsonl --output runs/nlp-classification
+python -m olympic.run predict --checkpoint runs/nlp-classification/best.pt --data data/nlp-classification/test.jsonl --output runs/nlp-classification/predictions.json
+</code></pre>
+<p>Mở <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/nlp-classification/practice.ipynb">practice.ipynb</a> để chạy lần lượt các bước và sửa paths. Config nằm trong <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/nlp-classification/config.json">config.json</a>. Một GPU tự được chọn khi có CUDA; CPU phù hợp kiểm tra nhỏ. Không có cam kết runtime 5 giờ trên dataset/GPU chưa đo.</p>
+<p>Configs ablation đã có: bilstm, lstm, transformer. Chạy cùng train/validation manifests và khác output directory để giữ kết quả đối chứng.</p>
+<h2 id="loss-anh-gia-va-artifacts">Loss, đánh giá và artifacts</h2>
+<p>Runner chọn checkpoint bằng <strong>macro_f1</strong> trên validation. Loss và decoder được triển khai theo nhánh task, không suy metric từ training loss. Dataset/evaluator cụ thể có thể yêu cầu adaptation: AP nội bộ không hỗ trợ COCO crowd/area/maxDets; QA word-span exact chưa phải SQuAD EM/F1; coreference dùng pair-F1; relation baseline dùng given entities; generation/SSL loss chỉ là diagnostic. Khi nộp bài, dùng official evaluator và output schema của BTC.</p>
+<p>Training lưu best.pt, last.pt, vocabulary, history, split hashes và runtime/VRAM. Resume kiểm tra config/vocabulary/data. Inference xuất mỗi record theo ID gốc; dense outputs là <code>.npy</code> với JSON index. JSON index là interchange format để viết formatter theo đề, không được coi là submission universal. Không có score benchmark điền sẵn.</p>
+<h2 id="ablation-trong-5-gio">Ablation trong 5 giờ</h2>
+<p>bilstm, lstm và transformer cùng vocab/split/time; lưu probabilities để ensemble và tune threshold bằng validation.</p>
+<p>0–30 phút: inspect schema/metric, overlay và overfit tiny subset. 30–90 phút: baseline thật và frozen validation predictions. 90–210 phút: 2–3 thay đổi có hypothesis riêng, ghi seconds và VRAM. 210–270 phút: train cấu hình tốt và kiểm inference từ checkpoint mới load. 270–300 phút: chạy formatter/evaluator, kiểm IDs, shape và giữ baseline fallback. Điều chỉnh theo thời gian đo thật.</p>
+<h2 id="debug-va-bai-tap">Debug và bài tập</h2>
+<ol>
+<li>Tự viết input/target/logit shape của một mẫu và một batch; xác định label IDs, mask và units.</li>
+<li>Làm model overfit một nhóm nhỏ, xem prediction trực tiếp thay vì chỉ xem scalar loss.</li>
+<li>Chọn một lỗi validation có tính hệ thống; đề xuất đúng một thay đổi và một đối chứng.</li>
+<li>Chạy inference khi đã xóa toàn bộ test targets; kiểm tra output count/order.</li>
+<li>Tái hiện baseline độc lập trước khi thêm cơ chế paper. Ghi rõ phần nào đã implement, phần nào đang là extension và nguồn supervision nào được phép.</li>
+</ol>
+<h2 id="chuong-va-nguon-goc-lien-quan">Chương và nguồn gốc liên quan</h2>
+<ul>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/02-tokenization.md">nlp-02: Tokenizer từ đầu: word → BPE/Unigram → byte/character</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/03-embedding-pooling.md">nlp-03: Embedding và pooling: baseline neural rẻ, padding đúng</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/04-textcnn.md">nlp-04: TextCNN: học n-gram bằng convolution</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/05-bilstm-attention.md">nlp-05: RNN → LSTM/GRU → BiLSTM + attention pooling</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/06-transformer-scratch.md">nlp-06: Transformer encoder từ đầu: cấu hình nhỏ và mask đúng</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/07-encoder-heads.md">nlp-07: Encoder gắn head: sentence, multi-label, regression và token</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/08-sentence-pair-nli.md">nlp-08: Sentence pair: NLI, paraphrase và input boundaries</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/13-absa-target.md">nlp-13: ABSA sentiment cho aspect đã biết: target-aware encoder</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/29-hierarchical-food-hazard.md">nlp-29: Hierarchical và multi-task classification: food–hazard như ví dụ</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/30-long-documents.md">nlp-30: Văn bản dài: truncation → sliding windows → hierarchical encoder</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/31-mlm-domain-pretraining.md">nlp-31: MLM trong domain: dùng unlabeled text có đáng ngân sách?</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlp/32-evaluation-calibration.md">nlp-32: Validation, calibration và ensemble: tối ưu quyết định có bằng chứng</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/051-transformer-xl.md">nlpv2-051: Segment recurrence và relative positional attention</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/054-performer.md">nlpv2-054: Linear attention qua positive random features</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/056-s4.md">nlpv2-056: Structured state-space sequence models và convolution kernels</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/057-mamba.md">nlpv2-057: Selective state spaces và input-dependent recurrence</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/071-pet.md">nlpv2-071: Pattern-exploiting training và label verbalizers</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/072-leopard.md">nlpv2-072: Few-shot task adaptation và meta-learned classifiers</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/073-simcse.md">nlpv2-073: Sentence contrastive learning, dropout views và anisotropy</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/074-setfit.md">nlpv2-074: Data-efficient task learning bằng contrastive sentence pairs</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/075-dsir.md">nlpv2-075: Data selection qua importance resampling trong feature space</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/076-pcgrad.md">nlpv2-076: Multi-task gradient conflict và projection methods</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/077-tinybert.md">nlpv2-077: Intermediate-layer distillation và task-specific compression</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/078-lora.md">nlpv2-078: Low-rank adaptation và effective update subspaces</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/080-selective-qa.md">nlpv2-080: Selective prediction: answerability, abstention và domain shift</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/082-detectgpt.md">nlpv2-082: AI-text detection qua curvature của log-probability</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/083-watermark.md">nlpv2-083: Text watermarking qua keyed token partitions và hypothesis testing</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/087-hotflip.md">nlpv2-087: Text adversarial attacks qua directional derivative</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/088-eraser.md">nlpv2-088: Rationale extraction và faithfulness của explanations</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/089-causal-tracing.md">nlpv2-089: Causal localization trong network qua corruption và restoration</a></li>
+<li><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/content/nlpv2/090-sparse-autoencoder.md">nlpv2-090: Sparse feature dictionaries và mechanistic interpretability</a></li>
+</ul></main></body></html>

@@ -8,6 +8,7 @@ p.add_argument('--timeout',type=int,default=180)
 p.add_argument('--report',default='outputs/example-report.json')
 a=p.parse_args()
 files=sorted((ROOT/'examples').glob('*/*.py'))
+files=[f for f in files if f.parent.name in ('vision','nlp')]
 if a.track!='all': files=[f for f in files if f.parent.name==a.track]
 results=[]
 env=dict(os.environ,OMP_NUM_THREADS='2',MKL_NUM_THREADS='2',HF_HUB_OFFLINE='1',TRANSFORMERS_OFFLINE='1',TOKENIZERS_PARALLELISM='false')

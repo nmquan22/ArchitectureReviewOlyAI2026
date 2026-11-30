@@ -380,16 +380,6 @@
     "pdf": "https://arxiv.org/pdf/2202.07925"
   },
   {
-    "id": "cvv2-039",
-    "track": "cvv2",
-    "number": 39,
-    "slug": "039-e2vid",
-    "title": "Event-based vision: tích lũy events và tái dựng recurrent",
-    "group": "Motion and temporal reasoning",
-    "paper": "https://arxiv.org/abs/1906.07165",
-    "pdf": "https://arxiv.org/pdf/1906.07165"
-  },
-  {
     "id": "cvv2-040",
     "track": "cvv2",
     "number": 40,
@@ -520,26 +510,6 @@
     "pdf": "https://arxiv.org/pdf/2101.10997"
   },
   {
-    "id": "cvv2-053",
-    "track": "cvv2",
-    "number": 53,
-    "slug": "053-hdr-transformer",
-    "title": "Ghost-free HDR từ nhiều exposure và context alignment",
-    "group": "Computational photography and perception",
-    "paper": "https://arxiv.org/abs/2208.05114",
-    "pdf": "https://arxiv.org/pdf/2208.05114"
-  },
-  {
-    "id": "cvv2-054",
-    "track": "cvv2",
-    "number": 54,
-    "slug": "054-epinet",
-    "title": "Light-field depth: epipolar-plane geometry và angular views",
-    "group": "Computational photography and perception",
-    "paper": "https://arxiv.org/abs/1804.02379",
-    "pdf": "https://arxiv.org/pdf/1804.02379"
-  },
-  {
     "id": "cvv2-055",
     "track": "cvv2",
     "number": 55,
@@ -590,16 +560,6 @@
     "pdf": "https://arxiv.org/pdf/1912.11035"
   },
   {
-    "id": "cvv2-060",
-    "track": "cvv2",
-    "number": 60,
-    "slug": "060-learned-compression",
-    "title": "Neural compression: rate–distortion và hyperprior entropy model",
-    "group": "Computational photography and perception",
-    "paper": "https://arxiv.org/abs/1802.01436",
-    "pdf": "https://arxiv.org/pdf/1802.01436"
-  },
-  {
     "id": "cvv2-061",
     "track": "cvv2",
     "number": 61,
@@ -640,66 +600,6 @@
     "pdf": "https://arxiv.org/pdf/1801.07829"
   },
   {
-    "id": "cvv2-065",
-    "track": "cvv2",
-    "number": 65,
-    "slug": "065-nerf",
-    "title": "Neural radiance fields và differentiable volume rendering",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/2003.08934",
-    "pdf": "https://arxiv.org/pdf/2003.08934"
-  },
-  {
-    "id": "cvv2-066",
-    "track": "cvv2",
-    "number": 66,
-    "slug": "066-instant-ngp",
-    "title": "Multiresolution hash encoding và spatial interpolation",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/2201.05989",
-    "pdf": "https://arxiv.org/pdf/2201.05989"
-  },
-  {
-    "id": "cvv2-067",
-    "track": "cvv2",
-    "number": 67,
-    "slug": "067-gaussian-splatting",
-    "title": "3D Gaussian splatting: projection, visibility và densification",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/2308.04079",
-    "pdf": "https://arxiv.org/pdf/2308.04079"
-  },
-  {
-    "id": "cvv2-068",
-    "track": "cvv2",
-    "number": 68,
-    "slug": "068-neus",
-    "title": "Surface reconstruction với SDF và unbiased opacity conversion",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/2106.10689",
-    "pdf": "https://arxiv.org/pdf/2106.10689"
-  },
-  {
-    "id": "cvv2-069",
-    "track": "cvv2",
-    "number": 69,
-    "slug": "069-deepsdf",
-    "title": "Implicit signed-distance geometry và latent shape completion",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/1901.05103",
-    "pdf": "https://arxiv.org/pdf/1901.05103"
-  },
-  {
-    "id": "cvv2-070",
-    "track": "cvv2",
-    "number": 70,
-    "slug": "070-dust3r",
-    "title": "Geometry không calibration: point maps và global alignment",
-    "group": "3D geometry and reconstruction",
-    "paper": "https://arxiv.org/abs/2312.14132",
-    "pdf": "https://arxiv.org/pdf/2312.14132"
-  },
-  {
     "id": "cvv2-071",
     "track": "cvv2",
     "number": 71,
@@ -720,26 +620,6 @@
     "pdf": "https://arxiv.org/pdf/2010.02502"
   },
   {
-    "id": "cvv2-073",
-    "track": "cvv2",
-    "number": 73,
-    "slug": "073-score-sde",
-    "title": "Score-based generation qua stochastic differential equations",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2011.13456",
-    "pdf": "https://arxiv.org/pdf/2011.13456"
-  },
-  {
-    "id": "cvv2-074",
-    "track": "cvv2",
-    "number": 74,
-    "slug": "074-latent-diffusion",
-    "title": "Latent generative modeling và autoencoder bottleneck",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2112.10752",
-    "pdf": "https://arxiv.org/pdf/2112.10752"
-  },
-  {
     "id": "cvv2-075",
     "track": "cvv2",
     "number": 75,
@@ -750,36 +630,6 @@
     "pdf": "https://arxiv.org/pdf/2210.02747"
   },
   {
-    "id": "cvv2-076",
-    "track": "cvv2",
-    "number": 76,
-    "slug": "076-rectified-flow",
-    "title": "Straightening transport paths và reflow",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2209.03003",
-    "pdf": "https://arxiv.org/pdf/2209.03003"
-  },
-  {
-    "id": "cvv2-077",
-    "track": "cvv2",
-    "number": 77,
-    "slug": "077-consistency",
-    "title": "Consistency models: cùng quỹ đạo, nhiều noise levels",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2303.01469",
-    "pdf": "https://arxiv.org/pdf/2303.01469"
-  },
-  {
-    "id": "cvv2-078",
-    "track": "cvv2",
-    "number": 78,
-    "slug": "078-controlnet",
-    "title": "Spatially controlled generation với trainable residual branch",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2302.05543",
-    "pdf": "https://arxiv.org/pdf/2302.05543"
-  },
-  {
     "id": "cvv2-079",
     "track": "cvv2",
     "number": 79,
@@ -788,16 +638,6 @@
     "group": "Generative modeling",
     "paper": "https://arxiv.org/abs/2207.12598",
     "pdf": "https://arxiv.org/pdf/2207.12598"
-  },
-  {
-    "id": "cvv2-080",
-    "track": "cvv2",
-    "number": 80,
-    "slug": "080-ddrm",
-    "title": "Diffusion priors cho linear inverse problems",
-    "group": "Generative modeling",
-    "paper": "https://arxiv.org/abs/2201.11793",
-    "pdf": "https://arxiv.org/pdf/2201.11793"
   },
   {
     "id": "cvv2-081",
@@ -978,25 +818,5 @@
     "group": "Scientific and structured vision",
     "paper": "https://arxiv.org/abs/2107.12746",
     "pdf": "https://arxiv.org/pdf/2107.12746"
-  },
-  {
-    "id": "cvv2-099",
-    "track": "cvv2",
-    "number": 99,
-    "slug": "099-smpl",
-    "title": "Articulated body geometry: shape, pose và differentiable skinning",
-    "group": "Scientific and structured vision",
-    "paper": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf",
-    "pdf": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf"
-  },
-  {
-    "id": "cvv2-100",
-    "track": "cvv2",
-    "number": 100,
-    "slug": "100-fourier-operator",
-    "title": "Scientific imaging: Fourier neural operators và function-space learning",
-    "group": "Scientific and structured vision",
-    "paper": "https://arxiv.org/abs/2010.08895",
-    "pdf": "https://arxiv.org/pdf/2010.08895"
   }
 ]

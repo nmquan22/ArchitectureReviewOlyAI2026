@@ -2,8 +2,9 @@
  const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
  const readJSON=(k,f)=>{try{return JSON.parse(localStorage.getItem(k))??f}catch{return f}};
  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
- const done=new Set(readJSON('architecture-v2-read',[]));
- const refresh=()=>{ $$('[data-id]').forEach(e=>e.classList.toggle('read',done.has(e.dataset.id)));if($('#done'))$('#done').textContent=done.has($('#done').dataset.id)?'Đã đọc · bỏ đánh dấu':'Đánh dấu đã đọc';if($('#progress'))$('#progress').textContent=`Đã đọc ${done.size}/200 chủ đề · Tiến độ lưu trên trình duyệt này.`;};refresh();
+ const allowed=new Set((window.V2_SEARCH||[]).map(x=>x.id));
+ const done=new Set(readJSON('architecture-v2-read',[]).filter(id=>allowed.has(id)));
+ const refresh=()=>{ $$('[data-id]').forEach(e=>e.classList.toggle('read',done.has(e.dataset.id)));if($('#done'))$('#done').textContent=done.has($('#done').dataset.id)?'Đã đọc · bỏ đánh dấu':'Đánh dấu đã đọc';if($('#progress'))$('#progress').textContent=`Đã đọc ${done.size}/${allowed.size} chủ đề · Tiến độ lưu trên trình duyệt này.`;};refresh();
  $('#done')?.addEventListener('click',()=>{const id=$('#done').dataset.id;done.has(id)?done.delete(id):done.add(id);save('architecture-v2-read',[...done]);refresh()});
  if(readJSON('architecture-v2-dark',false))document.body.classList.add('dark');
  $('#theme')?.addEventListener('click',()=>{document.body.classList.toggle('dark');save('architecture-v2-dark',document.body.classList.contains('dark'))});

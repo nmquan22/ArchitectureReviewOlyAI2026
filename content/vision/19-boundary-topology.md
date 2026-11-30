@@ -66,3 +66,9 @@ Tại sao một cầu nối giả có thể tăng Dice nhưng giảm PQ? Boundar
 - [clDice implementation tác giả](https://github.com/jocpae/clDice) — Đọc soft skeleton đầy đủ khi dùng loss thật.
 
 Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong `requirements.txt`; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.
+
+<!-- PROJECT_START -->
+## Project thực hành trên dữ liệu thật
+
+Đọc [project cv-segmentation](../../projects/cv-segmentation/README.md) và chạy [notebook từng bước](../../projects/cv-segmentation/practice.ipynb). Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.
+<!-- PROJECT_END -->

@@ -1,0 +1,13 @@
+# Install the matching torch/torchvision CUDA or CPU wheel first.
+torch==2.6.0
+torchvision==0.21.0
+numpy>=1.26,<3
+scipy>=1.13,<2
+scikit-learn>=1.5,<2
+Pillow>=10,<14
+networkx>=3.2,<4
+Markdown==3.7
+nbformat>=5.10,<6
+pytest>=8,<10
+matplotlib>=3.8,<4
+# Optional adapters: datasets (hf-text), pycocotools (COCO instance masks).

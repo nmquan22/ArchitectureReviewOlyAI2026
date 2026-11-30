@@ -304,14 +304,6 @@
     "first_page_title_excerpt": "ActionFormer: Localizing Moments of Actions with Transformers Chen-Lin Zhang⋆1,2, Jianxin Wu1, and Yin Li3 1 State Key Laboratory for Novel Software Technology, Nanjing University, China"
   },
   {
-    "id": "cvv2-039",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1906.07165",
-    "pages": 26,
-    "sha256": "6aad9ae8774be6f6bc19f3ed550986062bfa1e17d88b875ba60c156eea845830",
-    "first_page_title_excerpt": "1 High Speed and High Dynamic Range Video with an Event Camera Henri Rebecq, Ren´e Ranftl, Vladlen Koltun, and Davide Scaramuzza Abstract—Event cameras are novel"
-  },
-  {
     "id": "cvv2-040",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2011.06294",
@@ -416,22 +408,6 @@
     "first_page_title_excerpt": "Deep Burst Super-Resolution Goutam Bhat Martin Danelljan Luc Van Gool Radu Timofte Computer Vision Lab, ETH Zurich, Switzerland RAW Input burst Single Image SR Burst"
   },
   {
-    "id": "cvv2-053",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2208.05114",
-    "pages": 17,
-    "sha256": "ec647ed0fd4db10ccd163c3ce0de371785036552d8b0049a4b98db39596dcfce",
-    "first_page_title_excerpt": "Ghost-free High Dynamic Range Imaging with Context-aware Transformer Zhen Liu1,∗, Yinglong Wang2,∗, Bing Zeng3, and Shuaicheng Liu3,1,† 1 Megvii Technology, Beijing, China liuzhen03@megvii.com 2 Noah’s"
-  },
-  {
-    "id": "cvv2-054",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1804.02379",
-    "pages": 10,
-    "sha256": "16efb4d8f176bf3514d59a536d5cf52dd69bedb908671bc68ffb56a9150e2344",
-    "first_page_title_excerpt": "EPINET: A Fully-Convolutional Neural Network Using Epipolar Geometry for Depth from Light Field Images Changha Shin1 Hae-Gon Jeon2 Youngjin Yoon2 In So Kweon2 Seon Joo"
-  },
-  {
     "id": "cvv2-055",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2108.05997",
@@ -472,14 +448,6 @@
     "first_page_title_excerpt": "CNN-generated images are surprisingly easy to spot... for now Sheng-Yu Wang1 Oliver Wang2 Richard Zhang2 Andrew Owens1,3 Alexei A. Efros1 UC Berkeley1 Adobe Research2 University"
   },
   {
-    "id": "cvv2-060",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1802.01436",
-    "pages": 23,
-    "sha256": "48f2accf70d56f3e8a807ec7cb9dfbdec57183a4fa8a1c6fb6f90a2d8406d94f",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2018 VARIATIONAL IMAGE COMPRESSION WITH A SCALE HYPERPRIOR Johannes Ballé∗ jballe@google.com David Minnen∗ dminnen@google.com Saurabh Singh∗ saurabhsingh@google.com Sung"
-  },
-  {
     "id": "cvv2-061",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/1612.00593",
@@ -512,54 +480,6 @@
     "first_page_title_excerpt": "Dynamic Graph CNN for Learning on Point Clouds YUE WANG, Massachusetts Institute of Technology YONGBIN SUN, Massachusetts Institute of Technology ZIWEI LIU, UC Berkeley /"
   },
   {
-    "id": "cvv2-065",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2003.08934",
-    "pages": 25,
-    "sha256": "c7fc70b38f84cb2e42890a69a7c9b9c26ded464b221e0355031004f24fb8e727",
-    "first_page_title_excerpt": "NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis Ben Mildenhall1⋆ Pratul P. Srinivasan1⋆ Matthew Tancik1⋆ Jonathan T. Barron2 Ravi Ramamoorthi3 Ren Ng1 1UC"
-  },
-  {
-    "id": "cvv2-066",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2201.05989",
-    "pages": 15,
-    "sha256": "8e1950c40dbee009b37349c77a8858fbfb6a8e9dbf135b5ce2c986b7dac76790",
-    "first_page_title_excerpt": "Instant Neural Graphics Primitives with a Multiresolution Hash Encoding THOMAS MÜLLER, NVIDIA, Switzerland ALEX EVANS, NVIDIA, United Kingdom CHRISTOPH SCHIED, NVIDIA, USA ALEXANDER KELLER, NVIDIA,"
-  },
-  {
-    "id": "cvv2-067",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2308.04079",
-    "pages": 14,
-    "sha256": "f4c0c9f27e2d02b0265017f66049d471eb66cb50203bc918f51ba07d20cbbe11",
-    "first_page_title_excerpt": "3D Gaussian Splatting for Real-Time Radiance Field Rendering BERNHARD KERBL∗, Inria, Université Côte d’Azur, France GEORGIOS KOPANAS∗, Inria, Université Côte d’Azur, France THOMAS LEIMKÜHLER, Max-Planck-Institut"
-  },
-  {
-    "id": "cvv2-068",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2106.10689",
-    "pages": 23,
-    "sha256": "6137da520d99f63a54776cb7fbde64f83cf4686d42048126b65476466be7d365",
-    "first_page_title_excerpt": "NeuS: Learning Neural Implicit Surfaces by Volume Rendering for Multi-view Reconstruction Peng Wang†, Lingjie Liu‡∗, Yuan Liu†, Christian Theobalt‡, Taku Komura†, Wenping Wang⋄∗ †The University"
-  },
-  {
-    "id": "cvv2-069",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1901.05103",
-    "pages": 19,
-    "sha256": "2c2b5e703e85b9269e62b2d6f65e35e024e4b04633259830425cdb5b72ac95c8",
-    "first_page_title_excerpt": "DeepSDF: Learning Continuous Signed Distance Functions for Shape Representation Jeong Joon Park1,3† Peter Florence 2,3† Julian Straub3 Richard Newcombe3 Steven Lovegrove3 1University of Washington 2Massachusetts"
-  },
-  {
-    "id": "cvv2-070",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2312.14132",
-    "pages": 23,
-    "sha256": "400fea3f874aed6a9570a0651a701c2a3c635dcfbc2159348e04e83013a0099a",
-    "first_page_title_excerpt": "DUSt3R: Geometric 3D Vision Made Easy Shuzhe Wang∗, Vincent Leroy†, Yohann Cabon†, Boris Chidlovskii† and Jerome Revaud† ∗Aalto University †Naver Labs Europe shuzhe.wang@aalto.fi firstname.lastname@naverlabs.com Figure"
-  },
-  {
     "id": "cvv2-071",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2006.11239",
@@ -576,22 +496,6 @@
     "first_page_title_excerpt": "Published as a conference paper at ICLR 2021 DENOISING DIFFUSION IMPLICIT MODELS Jiaming Song, Chenlin Meng & Stefano Ermon Stanford University {tsong,chenlin,ermon}@cs.stanford.edu ABSTRACT Denoising diffusion"
   },
   {
-    "id": "cvv2-073",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2011.13456",
-    "pages": 36,
-    "sha256": "b244b740e60628d01bc3d4b98d721c2343be1fb9b67ad22593c8555e66f4d4a6",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2021 SCORE-BASED GENERATIVE MODELING THROUGH STOCHASTIC DIFFERENTIAL EQUATIONS Yang Song˚ Stanford University yangsong@cs.stanford.edu Jascha Sohl-Dickstein Google Brain jaschasd@google.com"
-  },
-  {
-    "id": "cvv2-074",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2112.10752",
-    "pages": 45,
-    "sha256": "46ede043a8dc07ca1f0f445620523fe1ad8b2436bd83856a3835612a47e9f79e",
-    "first_page_title_excerpt": "High-Resolution Image Synthesis with Latent Diffusion Models Robin Rombach1 * Andreas Blattmann1 ∗ Dominik Lorenz1 Patrick Esser Bj¨orn Ommer1 1Ludwig Maximilian University of Munich &"
-  },
-  {
     "id": "cvv2-075",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2210.02747",
@@ -600,44 +504,12 @@
     "first_page_title_excerpt": "Preprint FLOW MATCHING FOR GENERATIVE MODELING Yaron Lipman1,2 Ricky T. Q. Chen1 Heli Ben-Hamu2 Maximilian Nickel1 Matt Le1 1Meta AI (FAIR) 2Weizmann Institute of Science"
   },
   {
-    "id": "cvv2-076",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2209.03003",
-    "pages": 41,
-    "sha256": "d81790cb6988ef480002adcc84000d4f44855b11fb868001fd53aad133bc3a74",
-    "first_page_title_excerpt": "Flow Straight and Fast: Learning to Generate and Transfer Data with Rectiﬁed Flow Xingchao Liu* University of Texas at Austin xcliu@utexas.edu Chengyue Gong* University of"
-  },
-  {
-    "id": "cvv2-077",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2303.01469",
-    "pages": 42,
-    "sha256": "b36df36eb96abcad5ad67173952258c34f2ba0624c15acaaf38bebf855074043",
-    "first_page_title_excerpt": "Consistency Models Yang Song 1 Prafulla Dhariwal 1 Mark Chen 1 Ilya Sutskever 1 Abstract Diffusion models have significantly advanced the fields of image, audio,"
-  },
-  {
-    "id": "cvv2-078",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2302.05543",
-    "pages": 12,
-    "sha256": "1539c841018cea52b7f0d4a108e6e698d2a5ba2a26c0a665df81d5da79f88170",
-    "first_page_title_excerpt": "Adding Conditional Control to Text-to-Image Diffusion Models Lvmin Zhang, Anyi Rao, and Maneesh Agrawala Stanford University {lvmin, anyirao, maneesh}@cs.stanford.edu Input Canny edge Default “masterpiece of"
-  },
-  {
     "id": "cvv2-079",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2207.12598",
     "pages": 14,
     "sha256": "ccbdf2da65903ed579d35240165aba2d0e9ad6f015ade81af6e30823eb0a7f24",
     "first_page_title_excerpt": "CLASSIFIER-FREE DIFFUSION GUIDANCE Jonathan Ho & Tim Salimans Google Research, Brain team {jonathanho,salimans}@google.com ABSTRACT Classiﬁer guidance is a recently introduced method to trade off mode"
-  },
-  {
-    "id": "cvv2-080",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2201.11793",
-    "pages": 32,
-    "sha256": "bd41112239e4a301566d1c7c8dd1bd0cae8eed69fa4bf4e8f07b07473556ebf7",
-    "first_page_title_excerpt": "Denoising Diffusion Restoration Models Bahjat Kawar Department of Computer Science Technion, Haifa, Israel bahjat.kawar@cs.technion.ac.il Michael Elad Department of Computer Science Technion, Haifa, Israel elad@cs.technion.ac.il Stefano"
   },
   {
     "id": "cvv2-081",
@@ -782,22 +654,6 @@
     "pages": 24,
     "sha256": "11bd90c0079e868bd6960277fda5e18ea00ed75e3c6449ce013bdf1d83d972df",
     "first_page_title_excerpt": "Rethinking Counting and Localization in Crowds: A Purely Point-Based Framework Qingyu Song1* Changan Wang1∗ Zhengkai Jiang1 Yabiao Wang1 Ying Tai1 Chengjie Wang1 Jilin Li1 Feiyue"
-  },
-  {
-    "id": "cvv2-099",
-    "ok": true,
-    "pdf_url": "https://files.is.tue.mpg.de/black/papers/SMPL2015.pdf",
-    "pages": 16,
-    "sha256": "9f68ab8f077a34d18b9c1c1e41870612fba24554414890928f479778d22ffb01",
-    "first_page_title_excerpt": "SMPL: A Skinned Multi-Person Linear Model Matthew Loper ⇤12 Naureen Mahmood†1 Javier Romero†1 Gerard Pons-Moll†1 Michael J. Black†1 1Max Planck Institute for Intelligent Systems, T¨ubingen,"
-  },
-  {
-    "id": "cvv2-100",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2010.08895",
-    "pages": 16,
-    "sha256": "6cd2645d4a50d1a61a261529b33747c674d78851bdbe6993b0961f81a17dc6f2",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2021 FOURIER NEURAL OPERATOR FOR PARAMETRIC PARTIAL DIFFERENTIAL EQUATIONS Zongyi Li zongyili@caltech.edu Nikola Kovachki nkovachki@caltech.edu Kamyar Azizzadenesheli kamyar@purdue.edu"
   },
   {
     "id": "nlpv2-001",
@@ -984,14 +840,6 @@
     "first_page_title_excerpt": "Preprint APPROXIMATE NEAREST NEIGHBOR NEGATIVE CON- TRASTIVE LEARNING FOR DENSE TEXT RETRIEVAL Lee Xiong∗, Chenyan Xiong∗, Ye Li, Kwok-Fung Tang, Jialin Liu, Paul Bennett, Junaid"
   },
   {
-    "id": "nlpv2-024",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2112.04426",
-    "pages": 43,
-    "sha256": "1b3e89b589b73d51ca76cb7d98f22fa5438f8b13e05363613bc6b3199f9777f4",
-    "first_page_title_excerpt": "Improving language models by retrieving from trillions of tokens Sebastian Borgeaud†, Arthur Mensch†, Jordan Hoﬀmann†, Trevor Cai, Eliza Rutherford, Katie Millican, George van den Driessche,"
-  },
-  {
     "id": "nlpv2-025",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2007.01282",
@@ -1006,30 +854,6 @@
     "pages": 19,
     "sha256": "23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
     "first_page_title_excerpt": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks Patrick Lewis†‡, Ethan Perez⋆, Aleksandra Piktus†, Fabio Petroni†, Vladimir Karpukhin†, Naman Goyal†, Heinrich Küttler†, Mike Lewis†, Wen-tau Yih†, Tim"
-  },
-  {
-    "id": "nlpv2-027",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2310.11511",
-    "pages": 30,
-    "sha256": "d9eaa1398abac0df67a9d0933a5bf8b6d9d83d2e72da2a486073cd842dd52978",
-    "first_page_title_excerpt": "Preprint. SELF-RAG: LEARNING TO RETRIEVE, GENERATE, AND CRITIQUE THROUGH SELF-REFLECTION Akari Asai†, Zeqiu Wu†, Yizhong Wang†§, Avirup Sil‡, Hannaneh Hajishirzi†§ †University of Washington §Allen Institute"
-  },
-  {
-    "id": "nlpv2-028",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2401.18059",
-    "pages": 23,
-    "sha256": "01319e2e6e6ecfd504ee1bbda41d023f9e060bd3505ab3c161baa1d6d696cf75",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2024 RAPTOR: RECURSIVE ABSTRACTIVE PROCESSING FOR TREE-ORGANIZED RETRIEVAL Parth Sarthi, Salman Abdullah, Aditi Tuli, Shubh Khanna, Anna Goldie,"
-  },
-  {
-    "id": "nlpv2-029",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2404.16130",
-    "pages": 26,
-    "sha256": "730f1a9f38d16689900969a3eeeb1b31e45eda1dcc1f37a043afa90aff76c867",
-    "first_page_title_excerpt": "From Local to Global: A GraphRAG Approach to Query-Focused Summarization Darren Edge1† Ha Trinh1† Newman Cheng2 Joshua Bradley2 Alex Chao3 Apurva Mody3 Steven Truitt2 Dasha"
   },
   {
     "id": "nlpv2-030",
@@ -1168,30 +992,6 @@
     "first_page_title_excerpt": "Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics, pages 3928–3937 July 5 - 10, 2020. c⃝2020 Association for Computational Linguistics 3928"
   },
   {
-    "id": "nlpv2-047",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1611.01989",
-    "pages": 21,
-    "sha256": "161376a7c8893cbb1f6b4159829e04fa75f76256533fae6fd6b9c40384ee4467",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2017 DEEPCODER: LEARNING TO WRITE PROGRAMS Matej Balog∗ Department of Engineering University of Cambridge Alexander L. Gaunt, Marc"
-  },
-  {
-    "id": "nlpv2-048",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2109.00859",
-    "pages": 13,
-    "sha256": "095c9374519e87366f0819d1b067771e847f9932df79a6bedaca5646f67ca014",
-    "first_page_title_excerpt": "CodeT5: Identiﬁer-aware Uniﬁed Pre-trained Encoder-Decoder Models for Code Understanding and Generation Yue Wang1, Weishi Wang12, Shaﬁq Joty12, and Steven C.H. Hoi1 1 Salesforce Research Asia"
-  },
-  {
-    "id": "nlpv2-049",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2009.08366",
-    "pages": 18,
-    "sha256": "2089cf580fd13526c7cfdd423c56c496434c0805d7096433e69efb5c0d5bd16a",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2021 GRAPHCODEBERT: PRE-TRAINING CODE REPRESEN- TATIONS WITH DATA FLOW Daya Guo1∗, Shuo Ren2∗, Shuai Lu3∗, Zhangyin Feng4∗, Duyu"
-  },
-  {
     "id": "nlpv2-050",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/1807.03100",
@@ -1208,36 +1008,12 @@
     "first_page_title_excerpt": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context Zihang Dai∗12, Zhilin Yang∗12, Yiming Yang1, Jaime Carbonell1, Quoc V. Le2, Ruslan Salakhutdinov1 1Carnegie Mellon University, 2Google"
   },
   {
-    "id": "nlpv2-052",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1911.05507",
-    "pages": 19,
-    "sha256": "0c650936864a36739c8c34f4860e64fa01ab146c21494e0ebd3a701b4f608768",
-    "first_page_title_excerpt": "COMPRESSIVE TRANSFORMERS FOR LONG-RANGE SEQUENCE MODELLING Jack W. Rae∗∗† ‡ Anna Potapenko*† Siddhant M. Jayakumar† Chloe Hillier† Timothy P. Lillicrap†‡ ABSTRACT We present the Compressive"
-  },
-  {
-    "id": "nlpv2-053",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2001.04451",
-    "pages": 12,
-    "sha256": "f86f29116ea4a04321f4ab8727283096c544255bd31f7efbc10e56390a8b5e8b",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2020 REFORMER: THE EFFICIENT TRANSFORMER Nikita Kitaev∗ U.C. Berkeley & Google Research kitaev@cs.berkeley.edu Łukasz Kaiser∗ Google Research {lukaszkaiser,levskaya}@google.com"
-  },
-  {
     "id": "nlpv2-054",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2009.14794",
     "pages": 38,
     "sha256": "2634d0985b5ebc5235d983e388ec012883369eb1c39b351a024c31ee718b2e25",
     "first_page_title_excerpt": "Published as a conference paper at ICLR 2021 RETHINKING ATTENTION WITH PERFORMERS Krzysztof Choromanski∗1, Valerii Likhosherstov∗2, David Dohan∗1, Xingyou Song∗1 Andreea Gane∗1, Tamas Sarlos∗1, Peter"
-  },
-  {
-    "id": "nlpv2-055",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2307.08621",
-    "pages": 14,
-    "sha256": "b75fdb67fdcc760609a38d28171a785f336ece30f750d210c7379306bb483fa7",
-    "first_page_title_excerpt": "Retentive Network: A Successor to Transformer for Large Language Models Yutao Sun∗†‡ Li Dong∗† Shaohan Huang† Shuming Ma† Yuqing Xia† Jilong Xue† Jianyong Wang‡ Furu"
   },
   {
     "id": "nlpv2-056",
@@ -1254,30 +1030,6 @@
     "pages": 36,
     "sha256": "adf70ed1803c85b1899dec3e21f3af0b124411439e8654b840ea65f7b9f52b2e",
     "first_page_title_excerpt": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces Albert Gu∗1 and Tri Dao∗2 1Machine Learning Department, Carnegie Mellon University 2Department of Computer Science, Princeton University"
-  },
-  {
-    "id": "nlpv2-058",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2305.13048",
-    "pages": 30,
-    "sha256": "57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
-    "first_page_title_excerpt": "RWKV: Reinventing RNNs for the Transformer Era Bo Peng1,2∗Eric Alcaide2,3,4∗Quentin Anthony2,5∗ Alon Albalak2,6 Samuel Arcadinho2,7 Stella Biderman2,8 Huanqi Cao9 Xin Cheng10 Michael Chung11 Xingjian Du1"
-  },
-  {
-    "id": "nlpv2-059",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2302.10866",
-    "pages": 38,
-    "sha256": "98364bcd99e339208d1044f5ea8d965acf6fb5c8eeba5bee69b7a11a5ec7dcf1",
-    "first_page_title_excerpt": "Hyena Hierarchy: Towards Larger Convolutional Language Models Michael Poli∗,1, Stefano Massaroli∗,2, Eric Nguyen1,∗, Daniel Y. Fu1, Tri Dao1, Stephen Baccus1, Yoshua Bengio2, Stefano Ermon1,†, Christopher"
-  },
-  {
-    "id": "nlpv2-060",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2101.03961",
-    "pages": 40,
-    "sha256": "f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
-    "first_page_title_excerpt": "Journal of Machine Learning Research 23 (2022) 1-40 Submitted 8/21; Revised 3/22; Published 4/22 Switch Transformers: Scaling to Trillion Parameter Models with Simple and Eﬃcient"
   },
   {
     "id": "nlpv2-061",
@@ -1336,28 +1088,12 @@
     "first_page_title_excerpt": "Published as a conference paper at ICLR 2018 WORD TRANSLATION WITHOUT PARALLEL DATA Alexis Conneau∗† ‡, Guillaume Lample∗† §, Marc’Aurelio Ranzato†, Ludovic Denoyer§, Herv´e J´egou†"
   },
   {
-    "id": "nlpv2-068",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2207.04672",
-    "pages": 192,
-    "sha256": "2e5c7cc19c5d99bf60b19a94333dbc4dd82425e1f3d8d1f05cc0587ad3b0b124",
-    "first_page_title_excerpt": "No Language Left Behind: Scaling Human-Centered Machine Translation NLLB Team, Marta R. Costa-jussà∗, James Cross∗, Onur Çelebi∗, Maha Elbayad∗, Kenneth Heafield∗, Kevin Heffernan∗, Elahe Kalbassi∗,"
-  },
-  {
     "id": "nlpv2-069",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/1810.08398",
     "pages": 12,
     "sha256": "2defdf00ae8b14caab23c4484a04151ccb32158d479dcf67879d0eb66d6d2038",
     "first_page_title_excerpt": "STACL: Simultaneous Translation with Implicit Anticipation and Controllable Latency using Preﬁx-to-Preﬁx Framework ∗ Mingbo Ma1,3 Liang Huang1,3 Hao Xiong2 Renjie Zheng3 Kaibo Liu1,3 Baigong Zheng1"
-  },
-  {
-    "id": "nlpv2-070",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2210.03730",
-    "pages": 14,
-    "sha256": "839d67416f349ccb820f6003bcf0efc2caad57034df1cc1084ae2052fefd38dc",
-    "first_page_title_excerpt": "SpeechUT: Bridging Speech and Text with Hidden-Unit for Encoder-Decoder Based Speech-Text Pre-training Ziqiang Zhang1,∗, Long Zhou2,†, Junyi Ao3,∗, Shujie Liu2, Lirong Dai1, Jinyu Li2, Furu"
   },
   {
     "id": "nlpv2-071",
@@ -1424,14 +1160,6 @@
     "first_page_title_excerpt": "LORA: LOW-RANK ADAPTATION OF LARGE LAN- GUAGE MODELS Edward Hu∗ Yelong Shen∗ Phillip Wallis Zeyuan Allen-Zhu Yuanzhi Li Shean Wang Lu Wang Weizhu Chen Microsoft"
   },
   {
-    "id": "nlpv2-079",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2305.18290",
-    "pages": 27,
-    "sha256": "92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
-    "first_page_title_excerpt": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model Rafael Rafailov∗† Archit Sharma∗† Eric Mitchell∗† Stefano Ermon†‡ Christopher D. Manning† Chelsea Finn† †Stanford"
-  },
-  {
     "id": "nlpv2-080",
     "ok": true,
     "pdf_url": "https://arxiv.org/pdf/2006.09462",
@@ -1470,22 +1198,6 @@
     "pages": 30,
     "sha256": "291b3e73ebc087dfd432789fcc2f9b55f97b174aea6092d2f5999501182b806c",
     "first_page_title_excerpt": "RAID: A Shared Benchmark for Robust Evaluation of Machine-Generated Text Detectors Liam Dugan1, Alyssa Hwang1, Filip Trhlik2, Josh Magnus Ludan1 Andrew Zhu1, Hainiu Xu3, Daphne"
-  },
-  {
-    "id": "nlpv2-085",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2310.16789",
-    "pages": 23,
-    "sha256": "23beb04974cad703b56d13739b4e83a0a9c51c6a04b2b414c786451964626f0a",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2024 DETECTING PRETRAINING DATA FROM LARGE LAN- GUAGE MODELS Weijia Shi1 ∗ Anirudh Ajith2∗ Mengzhou Xia2 Yangsibo Huang2"
-  },
-  {
-    "id": "nlpv2-086",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/1607.00133",
-    "pages": 14,
-    "sha256": "c88a9b68a2cdf2eff61e1e9e1f8c493c72a13a673293a3b3bbce9ffe326b48f0",
-    "first_page_title_excerpt": "A preliminary version of this paper appears in the proceedings of the 23rd ACM Conference on Computer and Communications Security (CCS 2016). This is a"
   },
   {
     "id": "nlpv2-087",
@@ -1574,29 +1286,5 @@
     "pages": 20,
     "sha256": "b30a428e5c8bf864257a7e40dcd48ae01b4807f7d422aeb2763ba10e53695cf0",
     "first_page_title_excerpt": "FEVER: a large-scale dataset for Fact Extraction and VERiﬁcation James Thorne1, Andreas Vlachos1, Christos Christodoulopoulos2, and Arpit Mittal2 1Department of Computer Science, University of Shefﬁeld"
-  },
-  {
-    "id": "nlpv2-098",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2305.14251",
-    "pages": 25,
-    "sha256": "88f7542131228f320829a67678f5dec2b069a72acf3852b3e563f0c1d03fc8ff",
-    "first_page_title_excerpt": "FACTSCORE: Fine-grained Atomic Evaluation of Factual Precision in Long Form Text Generation Sewon Min†1 Kalpesh Krishna†2 Xinxi Lyu1 Mike Lewis4 Wen-tau Yih4 Pang Wei Koh1"
-  },
-  {
-    "id": "nlpv2-099",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2407.01449",
-    "pages": 26,
-    "sha256": "852ec724f3d48316265611579f4c556a14fea24f29360b5929d02e4604662631",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2025 ColPali: EFFICIENT DOCUMENT RETRIEVAL WITH VISION LANGUAGE MODELS Manuel Faysse∗1,3 Hugues Sibille∗1,4 Tony Wu∗1 Bilel Omrani1 Gautier"
-  },
-  {
-    "id": "nlpv2-100",
-    "ok": true,
-    "pdf_url": "https://arxiv.org/pdf/2210.07229",
-    "pages": 21,
-    "sha256": "d7c0c76e55db1c053b31bcf2ce7f7aaee3c0846efd69c80f86ce8174b301c5bd",
-    "first_page_title_excerpt": "Published as a conference paper at ICLR 2023 MASS-EDITING MEMORY IN A TRANSFORMER Kevin Meng1,2 Arnab Sen Sharma2 Alex Andonian1 Yonatan Belinkov† 3 David Bau2"
   }
 ]

@@ -7,8 +7,9 @@ function page(file){
  const dom=new JSDOM(fs.readFileSync(path.join(docs,file),'utf8'),{url:'https://example.test/ArchitectureReviewOlyAI2026/'+file,runScripts:'outside-only'});
  const w=dom.window;w.eval(fs.readFileSync(require.resolve('katex'),'utf8'));w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};w.eval(fs.readFileSync(path.join(docs,'assets/v2-search.js'),'utf8'));w.eval(fs.readFileSync(path.join(docs,'assets/v2.js'),'utf8'));return dom;
 }
+const total=['cvv2','nlpv2'].reduce((n,t)=>n+JSON.parse(fs.readFileSync(path.join(root,'content',t,'catalogue.json'),'utf8')).length,0);
 const index=page('v2/index.html'),w=index.window,d=w.document;
-assert.equal(w.V2_SEARCH.length,200);assert.equal(d.querySelectorAll('.card:not(.pending)').length,200);
+assert.equal(w.V2_SEARCH.length,total);assert.equal(d.querySelectorAll('.card:not(.pending)').length,total);
 function search(s){const e=d.querySelector('#search');e.value=s;e.dispatchEvent(new w.Event('input'));return [...d.querySelectorAll('.searchresult')].map(x=>x.href)}
 const a=search('tiếng'),b=search('TIENG');assert(a.length>0);assert.deepEqual(a,b);search('');assert.equal(d.querySelector('#chapternav').hidden,false);
 d.querySelector('#theme').click();assert(d.body.classList.contains('dark'));d.querySelector('#theme').click();assert(!d.body.classList.contains('dark'));
@@ -22,6 +23,6 @@ for(const track of ['cvv2','nlpv2'])for(const file of fs.readdirSync(path.join(d
  const dom=new JSDOM(fs.readFileSync(path.join(docs,'v2',track,file),'utf8'));
  for(const e of dom.window.document.querySelectorAll('.math')){try{katex.renderToString(e.dataset.tex,{throwOnError:true,strict:'ignore',trust:false})}catch(err){parseErrors.push({file,tex:e.dataset.tex,error:err.rawMessage})}equations++}dom.window.close();
 }
-assert.equal(equations,200);assert.deepEqual(parseErrors,[]);
+assert.equal(equations,total);assert.deepEqual(parseErrors,[]);
 const result={equations_checked:equations,search:'accent/case parity',progress:'toggle and persistence',theme:'toggle',menu:'open/escape',figures:'dialog source and close',code:'copy button exists',scope:'JSDOM functional checks and KaTeX syntax; no pixel/browser-layout claim'};
 fs.writeFileSync(path.join(root,'outputs/v2/reader-qa.json'),JSON.stringify(result,null,2)+'\n');console.log(result);index.window.close();chapter.window.close();

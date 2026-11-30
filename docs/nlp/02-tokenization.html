@@ -66,7 +66,11 @@ print('vocab',tok.get_vocab_size())
 <ul>
 <li><a href="https://huggingface.co/docs/tokenizers/quicktour">Tokenizers quicktour</a> — Train tokenizer từ iterator và offsets.</li>
 </ul>
-<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/01-tfidf-linear.html">← Text classification: TF-IDF → linear model → neural encoder</a><a href="../nlp/03-embedding-pooling.html">Embedding và pooling: baseline neural rẻ, padding đúng →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
+<p>Ngày tra cứu: 30/11/2026. Môi trường ví dụ được ghim riêng trong <code>requirements.txt</code>; API của tài liệu live có thể mới hơn. Không chuyển điểm số pretrained trong paper thành kỳ vọng điểm scratch.</p>
+<!-- PROJECT_START -->
+<h2 id="project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</h2>
+<p>Đọc <a href="../projects/nlp-classification.html">project nlp-classification</a> và chạy <a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/projects/nlp-classification/practice.ipynb">notebook từng bước</a>. Project ghi rõ baseline đã implement, schema dữ liệu, metric, train/checkpoint, inference không cần test labels và ablation. Mini-lab ở chương này tiếp tục chỉ cô lập cơ chế; các phương pháp paper ngoài baseline được ghi là bước nâng cấp cần kiểm chứng.</p>
+<!-- PROJECT_END --></article><nav class="pager" aria-label="Chương trước và sau"><a href="../nlp/01-tfidf-linear.html">← Text classification: TF-IDF → linear model → neural encoder</a><a href="../nlp/03-embedding-pooling.html">Embedding và pooling: baseline neural rẻ, padding đúng →</a></nav><footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main><aside class="page-toc"><div>TRONG CHƯƠNG NÀY</div><div class="toc">
 <ul>
 <li><a href="#tokenizer-tu-au-word-bpeunigram-bytecharacter">Tokenizer từ đầu: word → BPE/Unigram → byte/character</a><ul>
 <li><a href="#1-bai-toan-va-hop-ong-du-lieu">1. Bài toán và hợp đồng dữ liệu</a></li>
@@ -78,6 +82,7 @@ print('vocab',tok.get_vocab_size())
 <li><a href="#7-chan-oan-failure-mode">7. Chẩn đoán failure mode</a></li>
 <li><a href="#8-tu-kiem-tra-truoc-khi-chuyen-bai">8. Tự kiểm tra trước khi chuyển bài</a></li>
 <li><a href="#9-nguon-goc-va-tai-lieu-chinh-thuc">9. Nguồn gốc và tài liệu chính thức</a></li>
+<li><a href="#project-thuc-hanh-tren-du-lieu-that">Project thực hành trên dữ liệu thật</a></li>
 </ul>
 </li>
 </ul>

@@ -1,0 +1,181 @@
+<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="../assets/style.css"></head><body><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="../index.html">Sổ tay</a> · <a href="../projects/index.html">Projects</a></p><h1 id="chuan-bi-du-lieu-that">Chuẩn bị dữ liệu thật</h1>
+<p>Mọi project nhận JSONL. Mỗi dòng có <code>id</code> duy nhất, inputs và supervision đúng task; xem schema riêng trong README của project. Paths tương đối giải từ thư mục JSONL. Dùng <code>group</code> để giữ patient/video/document/identity khỏi trùng train/validation. <code>group</code> không phải class label chung trong classification thông thường.</p>
+<p>Chạy từ repo root. Cài torch/torchvision wheel phù hợp trước, sau đó <code>pip install -r requirements-projects.txt</code>. Không có network hoặc checkpoint download ngầm khi train/inference. Optional adapters <code>hf-text</code> và COCO masks cần cài thêm <code>datasets</code> hoặc <code>pycocotools</code> trong lúc chuẩn bị, trước khi vào môi trường offline.</p>
+<h2 id="adapters-co-san">Adapters có sẵn</h2>
+<pre><code class="language-bash"># Dataset ảnh thật có sẵn trong scikit-learn, không download:
+python scripts/prepare_project_data.py digits --output data/digits
+
+# train/class/*.jpg, valid/class/*.jpg, test/*.jpg:
+python scripts/prepare_project_data.py imagefolder --root /path/dataset --output data/cv-classification
+
+# Download TÙY CHỌN khi chuẩn bị ngoài phòng thi:
+python scripts/prepare_project_data.py hf-text --dataset glue --subset mrpc --text sentence1 --text2 sentence2 --output data/nlp-classification
+
+# FlyingChairs: dùng official split, không random chia hai frames cùng pair:
+python scripts/prepare_project_data.py flow --kind chairs --root /path/FlyingChairs_release/data --split-file /path/FlyingChairs_train_val.txt --output data/cv-flow
+
+# MPI Sintel training GT; chọn held-out SCENES tường minh:
+python scripts/prepare_project_data.py flow --kind sintel --root /path/MPI-Sintel-complete --valid-scenes alley_1,market_2 --output data/cv-flow
+
+# COCO: category IDs được map về 1..C, crowd annotations được bỏ trong baseline adapter:
+python scripts/prepare_project_data.py coco --images /path/train2017 --annotations /path/instances_train2017.json --output data/cv-detection/train.jsonl
+
+# CoNLL word ... BIO-tag, dòng trắng chia câu; label mapping chỉ fit train:
+python scripts/prepare_project_data.py conll --train /path/train.txt --valid /path/dev.txt --output data/nlp-tagging
+</code></pre>
+<p>Adapter imagefolder không resize/crop images. Batch size=1 hỗ trợ ảnh khác kích thước, hoặc bạn tạo transform/buckets đúng target trước. Sau adapter, sửa <code>classes</code>, <code>tag_names</code>, <code>keypoints</code>, <code>channels</code>, <code>max_length</code> theo dữ liệu; giá trị config là điểm xuất phát có schema minh họa.</p>
+<h2 id="tensor-contracts">Tensor contracts</h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Input</th>
+<th>Supervision</th>
+<th>Điều phải giữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ảnh</td>
+<td>PNG/JPG/PPM → float RGB C,H,W</td>
+<td>Class scalar hoặc multi-hot</td>
+<td>Range [0,1], class map</td>
+</tr>
+<tr>
+<td>Dense masks</td>
+<td>RGB C,H,W</td>
+<td>PNG/npy H,W class IDs</td>
+<td>Integer IDs, ignore=255</td>
+</tr>
+<tr>
+<td>Instance</td>
+<td>RGB</td>
+<td>Boxes xyxy pixel, labels 1..C, masks N,H,W</td>
+<td>Cùng thứ tự; overlap giữ ở N masks</td>
+</tr>
+<tr>
+<td>Flow</td>
+<td>Hai RGB images</td>
+<td>.flo hoặc npy 2,H,W; valid H,W tùy chọn</td>
+<td>u sang phải, v xuống; units pixel ảnh gốc</td>
+</tr>
+<tr>
+<td>Stereo/depth</td>
+<td>Pair hoặc một RGB</td>
+<td>npy H,W float; nonpositive invalid</td>
+<td>Disparity pixel/depth mét theo config data</td>
+</tr>
+<tr>
+<td>Restoration/SR</td>
+<td>RGB C,h,w</td>
+<td>RGB C,H,W</td>
+<td>Aligned, scale nguyên, cùng color/range</td>
+</tr>
+<tr>
+<td>Keypoint</td>
+<td>RGB</td>
+<td>points K×3 = normalized x,y,visibility</td>
+<td>Visibility mask; flip semantic indices</td>
+</tr>
+<tr>
+<td>Counting</td>
+<td>RGB</td>
+<td>npy H,W density</td>
+<td>Sum density = count; resize giữ tổng</td>
+</tr>
+<tr>
+<td>Point cloud</td>
+<td>npy N,3</td>
+<td>Class scalar</td>
+<td>Center/scale rõ ràng; permutation invariance</td>
+</tr>
+<tr>
+<td>Video</td>
+<td>npy T,3,H,W</td>
+<td>Clip class hoặc npy T,H,W masks</td>
+<td>Split theo video; first_mask riêng khi inference</td>
+</tr>
+<tr>
+<td>Matching</td>
+<td>npy 2,N,D descriptors</td>
+<td>N indices sang tập B, -1 unmatched</td>
+<td>Feature extraction chỉ dùng thông tin được phép</td>
+</tr>
+<tr>
+<td>Decoder repair</td>
+<td>npy latent vector D</td>
+<td>RGB target</td>
+<td>Pairing chính xác, architecture khớp init checkpoint</td>
+</tr>
+<tr>
+<td>Text</td>
+<td>text/text2 strings</td>
+<td>Class/regression</td>
+<td>Train-only vocab; special IDs lưu cùng model</td>
+</tr>
+<tr>
+<td>Tagging</td>
+<td>Whitespace-tokenized text</td>
+<td>tags L integer IDs</td>
+<td>Một tag/token; CRF mask liên tục</td>
+</tr>
+<tr>
+<td>Spans</td>
+<td>Whitespace-tokenized text</td>
+<td>[start,end,type], end inclusive</td>
+<td>Word offsets, max-width coverage</td>
+</tr>
+<tr>
+<td>Relations</td>
+<td>Text + given entities [start,end]</td>
+<td>[subject_index,object_index,relation]</td>
+<td>Direction và multi-label</td>
+</tr>
+<tr>
+<td>Coreference</td>
+<td>Text + given entities</td>
+<td>Một cluster ID/mention</td>
+<td>Pair-F1 là baseline; official scorer khi so paper</td>
+</tr>
+<tr>
+<td>QA</td>
+<td>question + text context</td>
+<td>answer=[start,end] word offsets</td>
+<td>Không truncate gold; inference chỉ context</td>
+</tr>
+<tr>
+<td>Retrieval</td>
+<td>text query + positive document + positive_id</td>
+<td>Positive document association</td>
+<td>Deduplicate gallery; many positives không là negatives</td>
+</tr>
+<tr>
+<td>Generation</td>
+<td>text source</td>
+<td>target_text</td>
+<td>BOS/shift/EOS/PAD, char/word unit</td>
+</tr>
+<tr>
+<td>Editing</td>
+<td>Text</td>
+<td>tags theo edit_names</td>
+<td>Từ vựng edits fit train; xuất câu sau edits</td>
+</tr>
+<tr>
+<td>Parsing</td>
+<td>Text</td>
+<td>heads 0..L, labels 0..R-1</td>
+<td>ROOT=0, tokens 1..L, single-root MST</td>
+</tr>
+<tr>
+<td>Boundary</td>
+<td>sentences list</td>
+<td>y length S-1 binary</td>
+<td>Một document/record, split document</td>
+</tr>
+</tbody>
+</table>
+<h2 id="artifacts-va-submission">Artifacts và submission</h2>
+<p><code>best.pt</code> và <code>last.pt</code> chứa model, optimizer, config, vocabulary, history và split hashes. <code>history.json</code> ghi metric thực của manifests đã chạy. <code>validation_predictions.json</code> giữ IDs để ensemble/error analysis. Dense predictions là file npy, JSON giữ đường dẫn tới từng array.</p>
+<p><code>predict</code> chạy được khi đã bỏ target fields: class labels, masks, flow, spans gold, answer, transcript, target_text. Inputs được đề cung cấp như given entities/candidates, support labels trong few-shot hoặc first mask vẫn được giữ. Có tests riêng cho điều này.</p>
+<p>Output interchange không tự là submission của mọi đề. Viết formatter theo sample submission và chạy official evaluator. Các nhánh AP/QA/coreference/relations/generation ghi giới hạn metric cụ thể trong README; không suy paper score từ internal smoke tests.</p></main></body></html>

@@ -1,13 +1,13 @@
 {
   "scope": "Offline mechanism/API checks on synthetic tensors; not benchmark reproduction or accuracy validation.",
-  "passed": 200,
-  "total": 200,
+  "passed": 161,
+  "total": 161,
   "results": [
     {
       "path": "examples/cvv2/001-mae.py",
       "sha256": "7f8b30a7abe21090ceda38175e1365f0518e93481ca6dfdd103f52a9f7ce998e",
       "passed": true,
-      "seconds": 1.075,
+      "seconds": 1.78,
       "output": "visible torch.Size([2, 4, 8]) masked loss 1.0333921909332275\n",
       "error": ""
     },
@@ -15,15 +15,15 @@
       "path": "examples/cvv2/002-dino.py",
       "sha256": "90d6841fbd4ba9696044fe06306d07a749809b8f338bebac84b86b83172dad29",
       "passed": true,
-      "seconds": 0.002,
-      "output": "entropy 0.12335845828056335\n",
+      "seconds": 0.003,
+      "output": "entropy 0.12335844337940216\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/003-vicreg.py",
       "sha256": "4e05d3a16935270e78e570b49a8c83d6d1d1cda466e49f81bf8b4953b8bff50c",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "0.009415102191269398 0.05872580036520958 5.826772689819336\n",
       "error": ""
     },
@@ -31,15 +31,15 @@
       "path": "examples/cvv2/004-swav.py",
       "sha256": "7a07a7bb27bae43b231544ca54ba01224149d7a15d1192de883d36184d8129a5",
       "passed": true,
-      "seconds": 0.001,
-      "output": "cluster masses [1.999954104423523, 2.0000033378601074, 2.000002384185791, 2.000040054321289]\n",
+      "seconds": 0.002,
+      "output": "cluster masses [1.9999542236328125, 2.0000033378601074, 2.000002145767212, 2.000040054321289]\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/005-ibot.py",
       "sha256": "673646250778138fafb27ee881c083b174d9a2b6871ab46593c23e83f56fd3ef",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "supervised patches 5 2.556910753250122\n",
       "error": ""
     },
@@ -48,14 +48,14 @@
       "sha256": "e7462c26118cfdfcfd125192805291c8f54924785548c12052c07f10c871af12",
       "passed": true,
       "seconds": 0.002,
-      "output": "PCA variance fractions [0.16128851473331451, 0.14507366716861725, 0.1305980086326599]\n",
+      "output": "PCA variance fractions [0.1612885296344757, 0.1450737565755844, 0.13059799373149872]\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/007-ijepa.py",
       "sha256": "49d79de44dd4e6406134e489cc9d0254ed8df8ef0fe133c131afc683b717832e",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.007,
       "output": "predicted target block torch.Size([2, 3, 24])\n",
       "error": ""
     },
@@ -63,7 +63,7 @@
       "path": "examples/cvv2/008-group-equivariance.py",
       "sha256": "e4364822e629053e0f3977812d0deccf19a0bdeb114cfce569b0652fbca112f5",
       "passed": true,
-      "seconds": 0.003,
+      "seconds": 0.022,
       "output": "C4 invariant discrepancy 2.9802322387695312e-08\n",
       "error": ""
     },
@@ -79,7 +79,7 @@
       "path": "examples/cvv2/010-swin-v2.py",
       "sha256": "089ce8c11b4073dc41d881c49ac68c86a1e6cfac29f3e54bad53eecd0b5b0a75",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.01,
       "output": "attention torch.Size([2, 4, 4])\n",
       "error": ""
     },
@@ -87,7 +87,7 @@
       "path": "examples/cvv2/011-protonet.py",
       "sha256": "8c5dd31037ba4f7043b6d95a9ea597fff108c886ac5a34d9065c641f1bcb3a4a",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "episode logits torch.Size([6, 4])\n",
       "error": ""
     },
@@ -95,8 +95,8 @@
       "path": "examples/cvv2/012-meta-baseline.py",
       "sha256": "86ace50a4d191796c078ece785a14ef11d043f809277b71de22eb017084fdf44",
       "passed": true,
-      "seconds": 0.002,
-      "output": "scale gradient 0.27730515599250793\n",
+      "seconds": 0.006,
+      "output": "scale gradient 0.27730512619018555\n",
       "error": ""
     },
     {
@@ -111,7 +111,7 @@
       "path": "examples/cvv2/014-ewc.py",
       "sha256": "39252b56ffced8d2f33a78b7d219f66db41480d73e9b10b7e7d7dafc19c34644",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "protected-direction gradients [20.000003814697266, 0.20000004768371582]\n",
       "error": ""
     },
@@ -119,7 +119,7 @@
       "path": "examples/cvv2/015-dann.py",
       "sha256": "1870cd37a17a5e3fb80a7c48e2d536d4f10bfc16eea73f15e92b90b294438b44",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "reversed gradient [-0.699999988079071, -0.699999988079071]\n",
       "error": ""
     },
@@ -135,7 +135,7 @@
       "path": "examples/cvv2/017-energy-ood.py",
       "sha256": "c21e801ffd6a3c25c14f4c01dc2ea15ae6b1ae6d603c22ceec72eb9a1f2d7c72",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "energy shift [-7.0, -6.999999523162842, -7.0, -7.000000476837158, -7.0]\n",
       "error": ""
     },
@@ -143,7 +143,7 @@
       "path": "examples/cvv2/018-openmax.py",
       "sha256": "abf6b9fdf3ce64ae0d4b881d0f5c652b53a1ede97260cb58439dc60b291ef4de",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.006,
       "output": "tail-based retained mass [0.9955654144287109, 0.8948392868041992, 0.6411803960800171, 0.16901326179504395, 0.0008159875869750977]\n",
       "error": ""
     },
@@ -151,7 +151,7 @@
       "path": "examples/cvv2/019-balanced-softmax.py",
       "sha256": "f4ecb36e3060f0987fc24bff3e370d2cedd191d874a030768f6f84891e140cf1",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.008,
       "output": "gradient difference 0.36606523394584656\n",
       "error": ""
     },
@@ -159,7 +159,7 @@
       "path": "examples/cvv2/020-dividemix.py",
       "sha256": "a5e6b5a2cc9ff8fd042719cfb148973b0bfd047829255c08aef38413ebd7f5f4",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.003,
       "output": "refined targets [[0.9977255463600159, 0.0010175261413678527, 0.0012569399550557137], [0.08879242092370987, 0.8726180791854858, 0.03858943656086922], [0.8089542984962463, 0.00272739096544683, 0.18831832706928253], [0.309934139251709, 0.2526458501815796, 0.43741995096206665]]\n",
       "error": ""
     },
@@ -167,7 +167,7 @@
       "path": "examples/cvv2/021-loftr.py",
       "sha256": "292a107d17fc144139e6d0a675e1bb62cb8cf8387888464d196838b54705f021",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.173,
       "output": "coarse mutual matches: [(0, 1), (1, 3), (2, 0), (3, 5), (4, 4), (5, 6), (6, 2)]\n",
       "error": ""
     },
@@ -175,15 +175,15 @@
       "path": "examples/cvv2/022-superglue.py",
       "sha256": "3f9aedc37c1e60b51586eb7cf5f0a375bd68c5a453bce71b4e647aea4a570573",
       "passed": true,
-      "seconds": 0.003,
-      "output": "transport mass: 0.9999998807907104\n",
+      "seconds": 0.021,
+      "output": "transport mass: 1.0\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/023-raft.py",
       "sha256": "c064cb6809a3a2acff0d50f9058f214528f5854bc8ddb5ed5a087fdfc033ea02",
       "passed": true,
-      "seconds": 0.693,
+      "seconds": 1.945,
       "output": "iterations / flow shape: 2 (1, 2, 128, 128)\n",
       "error": ""
     },
@@ -199,7 +199,7 @@
       "path": "examples/cvv2/025-psmnet.py",
       "sha256": "10b99e91b2df0cde08c95f8a6a40ccc172116a06640f5b3bb76ebc13c0766bd7",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "disparity / entropy: 4.278415679931641 0.7433691024780273\n",
       "error": ""
     },
@@ -207,7 +207,7 @@
       "path": "examples/cvv2/026-monodepth2.py",
       "sha256": "30f137b50286be829257a555c29dff442aa52814b1585f84707126616c340a96",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.015,
       "output": "valid geometry pixels: [True, True, False, False]\n",
       "error": ""
     },
@@ -215,7 +215,7 @@
       "path": "examples/cvv2/027-dpt.py",
       "sha256": "b1fe26d2de985fb09f5eccaa221eab933e6be9cc39a499c7eeeda12d34f59739",
       "passed": true,
-      "seconds": 0.003,
+      "seconds": 0.009,
       "output": "dense prediction: (2, 1, 16, 16)\n",
       "error": ""
     },
@@ -223,15 +223,15 @@
       "path": "examples/cvv2/028-mvsnet.py",
       "sha256": "84c7240d23e088630311e5f02aa95b159f347fe08122d1596dc8543ab3154168",
       "passed": true,
-      "seconds": 0.003,
-      "output": "depth range: 2.7638797760009766 3.22153639793396\n",
+      "seconds": 0.007,
+      "output": "depth range: 2.7638800144195557 3.221536636352539\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/029-dsac.py",
       "sha256": "e765bb9271bf0bd07507e29b599e3b5650727e046016879fc9fe1aa62b2a4ca0",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "score gradients: [-0.3578324019908905, 0.0641435906291008, 0.2936888337135315]\n",
       "error": ""
     },
@@ -239,7 +239,7 @@
       "path": "examples/cvv2/030-superpoint.py",
       "sha256": "da45861f53c61cb0d39042ff611033741de6102ae723aad3bd9161ee6b8763c9",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "heatmap: (1, 1, 24, 32) max 0.20716357231140137\n",
       "error": ""
     },
@@ -247,7 +247,7 @@
       "path": "examples/cvv2/031-bytetrack.py",
       "sha256": "94350a8ae07b8d11fa2fbf77f92f99ab1e91672b15b8d60142b0706c7886b3d8",
       "passed": true,
-      "seconds": 0.23,
+      "seconds": 0.544,
       "output": "recovered association: [(0, 0), (1, 1)]\n",
       "error": ""
     },
@@ -255,7 +255,7 @@
       "path": "examples/cvv2/032-trackformer.py",
       "sha256": "1e714853382b237891306076d7e1547821ebb4e2f792116ca9ff14fe904caef8",
       "passed": true,
-      "seconds": 0.004,
+      "seconds": 0.012,
       "output": "track/new outputs: (1, 3, 4) (1, 5, 4)\n",
       "error": ""
     },
@@ -271,7 +271,7 @@
       "path": "examples/cvv2/034-cotracker.py",
       "sha256": "f2ee15912455a2ec419280c74f5cd6c264c47174853310623d77ce4636b6505b",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "joint trajectory tokens: (1, 5, 4, 16)\n",
       "error": ""
     },
@@ -303,23 +303,15 @@
       "path": "examples/cvv2/038-actionformer.py",
       "sha256": "7ddb6d47e9f73b6a29130f97856de8ee19feb8b8849bc3223d3421527f058a31",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "segments / tIoU: [[1.68673837184906, 5.126928329467773], [3.9514126777648926, 8.313261985778809]] [0.8028395771980286, 0.8543503880500793]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/039-e2vid.py",
-      "sha256": "b8c97bd40b426863f6358429e76c583beb7752b95c89c494658e0e8f62d489f5",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "voxel grid: (3, 2, 3) sum 0.9999999403953552\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/040-rife.py",
       "sha256": "af9885f6cad1a0d7f67dbfb5ae6061ff08a59a570f87dc3d3c5bbbf7cf14ba30",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "fusion gradient norm: 0.012763303704559803\n",
       "error": ""
     },
@@ -327,7 +319,7 @@
       "path": "examples/cvv2/041-nafnet.py",
       "sha256": "e3266d224630c1e8bb75255c16000cf43abc2b567527e1fee0c3aa5fe27460d9",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "initial residual scale gradient: 0.06162918359041214\n",
       "error": ""
     },
@@ -335,7 +327,7 @@
       "path": "examples/cvv2/042-restormer.py",
       "sha256": "50dc22c9470f82dbebd212d028230f621426b202dd93b96637e6f721fc577b05",
       "passed": true,
-      "seconds": 0.003,
+      "seconds": 0.002,
       "output": "channel attention: (1, 12, 12)\n",
       "error": ""
     },
@@ -351,7 +343,7 @@
       "path": "examples/cvv2/044-real-esrgan.py",
       "sha256": "ce1b8ec05a2e0a145c4c37ea46dd391b546dce6b4dd5b593f18e39a0a45defd0",
       "passed": true,
-      "seconds": 0.003,
+      "seconds": 0.01,
       "output": "synthetic LR range: 0.22558508813381195 0.8114981651306152\n",
       "error": ""
     },
@@ -360,7 +352,7 @@
       "sha256": "64b76a72860780c5a5550faf12b4ea2f27ae3982d458315107ee33b28883b36b",
       "passed": true,
       "seconds": 0.001,
-      "output": "Charbonnier gradients: [0.0, 0.09950371831655502, 0.9999499320983887]\n",
+      "output": "Charbonnier gradients: [0.0, 0.09950371831655502, 0.9999500513076782]\n",
       "error": ""
     },
     {
@@ -375,7 +367,7 @@
       "path": "examples/cvv2/047-retinexformer.py",
       "sha256": "d0ebf6cc57cc44bcbd1db86c2321d02e0cd8eccc9da155c672ae5dc6e07361b4",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "illumination-guided features: (1, 8, 6, 6)\n",
       "error": ""
     },
@@ -383,15 +375,15 @@
       "path": "examples/cvv2/048-lama.py",
       "sha256": "ddb762a7a680a0aac22e1146ef6569c4ad89ad47d33683ca0293e4144f653b0f",
       "passed": true,
-      "seconds": 0.002,
-      "output": "global spectral response sum: 1.0000001192092896\n",
+      "seconds": 0.003,
+      "output": "global spectral response sum: 1.0\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/049-noise2noise.py",
       "sha256": "125c689d4ab94c19034d5cfc5b131f490babd62d6e78a14d8c3308ee166b8d8c",
       "passed": true,
-      "seconds": 0.004,
+      "seconds": 0.007,
       "output": "zero-mean / biased optimum: 1.9995108842849731 2.3995108604431152\n",
       "error": ""
     },
@@ -399,15 +391,15 @@
       "path": "examples/cvv2/050-noise2self.py",
       "sha256": "e0d22a7680bfe7d11eca01b9892fae66864b014ae98f263eba189d397148a322",
       "passed": true,
-      "seconds": 0.002,
-      "output": "supervised masked pixels: 24 loss 1.267299771308899\n",
+      "seconds": 0.004,
+      "output": "supervised masked pixels: 24 loss 1.2672998905181885\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/051-raw-isp.py",
       "sha256": "5ee44c2fb69811a3b4ba13cec77fbb6ec08f9a9bd1f75b79f02e0ba6005f8eac",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "RGGB packed: (1, 4, 4, 4)\n",
       "error": ""
     },
@@ -415,31 +407,15 @@
       "path": "examples/cvv2/052-deep-burst.py",
       "sha256": "df01d5414081c79806d62c6d41688c3b43d09e3e8cf87730ed66b4bd8259ec1b",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.003,
       "output": "uniform/weighted MSE: 0.020891888067126274 0.0003439105348661542\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/053-hdr-transformer.py",
-      "sha256": "a654cb6aad717ef4da366f7dfe6dea39c83846c626b883b3d2d452b7b64f8099",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "radiance recovery max error: 2.384185791015625e-07\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/054-epinet.py",
-      "sha256": "65c3fbad8d596d68cf0408b69d8d9696c87f458637fb49fd378096c1d82f34ec",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "EPI peak indices: [19, 18, 17, 16, 15]\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/055-musiq.py",
       "sha256": "c9c3049cd3a361db9eaf4828f97b9770d8c65165717b1a8152d3bf4282e1c3ea",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "quality pooled features: (2, 1, 24)\n",
       "error": ""
     },
@@ -447,15 +423,15 @@
       "path": "examples/cvv2/056-clip-iqa.py",
       "sha256": "ad4add1013b823f850c3a6b7ba82f064d91d601da78cc3412a5f2f63f6af1cc8",
       "passed": true,
-      "seconds": 0.001,
-      "output": "positive prompt probabilities: [0.9066118001937866, 0.05337590351700783, 0.9584133625030518, 0.0009290060261264443]\n",
+      "seconds": 0.002,
+      "output": "positive prompt probabilities: [0.9066118001937866, 0.05337589234113693, 0.9584133625030518, 0.0009290051530115306]\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/057-deepgaze.py",
       "sha256": "1f64db5fc9f990089982906e5c73a02771411986a4c859ad63feab2c761f81f8",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "fixation NLL: 3.985896587371826\n",
       "error": ""
     },
@@ -471,23 +447,15 @@
       "path": "examples/cvv2/059-synthetic-detection.py",
       "sha256": "e3719614cb3035dfdf4ab668b9f057318f5e8f51c7cea40b22db41949bd290dd",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.003,
       "output": "shift changes image, preserves spectrum magnitude: 1.106379747390747\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/060-learned-compression.py",
-      "sha256": "08e58f9bc288d1d1374e76e6f453d18754f7f22b8fc82b903ae333aba4b442f2",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "quantized symbol bits: [2.6683602333068848, 1.3848665952682495, 3.0471882820129395]\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/061-pointnet.py",
       "sha256": "6cfecf4b6821e2776e70bb67912381103e10507de27c6c5d1102bf934a0c67dc",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.004,
       "output": "global / point predictions: (2, 64) (2, 40, 5)\n",
       "error": ""
     },
@@ -503,7 +471,7 @@
       "path": "examples/cvv2/063-point-transformer.py",
       "sha256": "1a5acc33f137a75034ae32f25b76a00e4c77f2c74e32967988d90b0585f2645b",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "vector attention output: (5, 16)\n",
       "error": ""
     },
@@ -511,56 +479,8 @@
       "path": "examples/cvv2/064-dgcnn.py",
       "sha256": "54859a98fa1efd965359a89a456698f2161a5b9787497b34bb377eea5553f6fa",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.007,
       "output": "dynamic graph features: (12, 24)\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/065-nerf.py",
-      "sha256": "ee261ec4dd0f9a3f090dc5f91a059656c34c648c9cb230c2d232a025f6dfeeb3",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "rendered color / opacity: [0.294657826423645, 0.25358182191848755, 0.2780487537384033] 0.5800480246543884\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/066-instant-ngp.py",
-      "sha256": "edc20931bc0891561ceed5739c3f17d0ec4aaa774969eac0bc18b5656ca3ce33",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "hashed encoding: (2, 4)\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/067-gaussian-splatting.py",
-      "sha256": "366fe38394155a531964dadf0876e79a2dc675b1c7fbf98f1d91c81bd2a17c66",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "Gaussian covariance eigenvalues: [0.3678794205188751, 1.491824746131897, 4.055199146270752]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/068-neus.py",
-      "sha256": "2946946bdbe744263832220a53eb5ab361d19cd862c6b089e571208385292cd5",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "sphere eikonal loss: 1.2789769751901572e-15\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/069-deepsdf.py",
-      "sha256": "04958a202e0ed7ac032f8e281b38d77ce4119788e39af9fa71c84fbb7877f33a",
-      "passed": true,
-      "seconds": 0.003,
-      "output": "latent-fit objective (random frozen decoder): 0.47738030552864075\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/070-dust3r.py",
-      "sha256": "881331a02c1024fa5f3051459e5214e9fa043460f584d2daff368ecef5fda4ce",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "pointmap alignment scale: 2.000000238418579\n",
       "error": ""
     },
     {
@@ -575,56 +495,16 @@
       "path": "examples/cvv2/072-ddim.py",
       "sha256": "ad26b2e0e6f14a9bdea98d290d2f93530be3ef5e656e6dda4fe0530cc57e736a",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "deterministic skipped-step shape: (5,)\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/073-score-sde.py",
-      "sha256": "5360964fe0b7e8cbdb36d987174299d0f388d1940838b5ac4227b0d780e8d245",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "reverse SDE / probability-flow drift: [0.0, 0.0, 0.0] [-0.25, 0.5, -0.125]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/074-latent-diffusion.py",
-      "sha256": "9f3ccc011ef9a05cf4a4ad933a9ab70831a0c45194e0795ae7abaefd9bbff0e3",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "latent shape / KL: (2, 4, 8, 8) 0.6456049680709839\n",
       "error": ""
     },
     {
       "path": "examples/cvv2/075-flow-matching.py",
       "sha256": "5be5cbe6cae49783742cfc244f04c1e41d701d502bd037accf3cd4c1e8d7132c",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "conditional velocity loss: 4.462894916534424\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/076-rectified-flow.py",
-      "sha256": "438a4da7d44b9b73fdc0c9c18ad322962a31cd8c05bb29ba15a68c57b199521c",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "straight constant field one/many-step equal: [2.0, 1.0]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/077-consistency.py",
-      "sha256": "d996f496b7b3dc5b37b5842123a8800c0a6aceb4d41ae728a1231bb62ea1c2c2",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "consistency toy loss: 0.00016036925080697984\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/078-controlnet.py",
-      "sha256": "ad26a546b7ebe94508b0898f08a5817c0d6348fcab36c60f208d760eec9382e1",
-      "passed": true,
-      "seconds": 0.004,
-      "output": "zero projection gradient: 0.1571582406759262\n",
       "error": ""
     },
     {
@@ -636,18 +516,10 @@
       "error": ""
     },
     {
-      "path": "examples/cvv2/080-ddrm.py",
-      "sha256": "271991f7eb6c75f4714a67711444fc7dfb79115ad576117a72779137fa5ab85c",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "same measurements, different nullspace: [0.4000000059604645, 0.800000011920929, 0.0] [0.4000000059604645, 0.800000011920929, 3.0]\n",
-      "error": ""
-    },
-    {
       "path": "examples/cvv2/081-psenet.py",
       "sha256": "a3a290747d9fda75695c90f98c710c9ea45148946435ce97aa8da8ab69a88795",
       "passed": true,
-      "seconds": 0.004,
+      "seconds": 0.005,
       "output": "expanded instance areas: [25, 20]\n",
       "error": ""
     },
@@ -671,7 +543,7 @@
       "path": "examples/cvv2/084-abinet.py",
       "sha256": "17ba07e9d28315462adcd981a7983dedba6161eebf8f59cf34814e7e013cd318",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.007,
       "output": "cloze diagonal blocked; vision gradient detached\n",
       "error": ""
     },
@@ -679,7 +551,7 @@
       "path": "examples/cvv2/085-svtr.py",
       "sha256": "150517a18fee8f5c4f7e2b1c8238f955a055c4cdc379c91a6bd9a0b31ce43600",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "CTC loss / repeated-char decode: 2.88944935798645 [1, 1, 2]\n",
       "error": ""
     },
@@ -687,7 +559,7 @@
       "path": "examples/cvv2/086-trocr.py",
       "sha256": "4bf41d52a1b8eaa05770d3b86cf350ad9c789fd2118eb58195096366ac11fc45",
       "passed": true,
-      "seconds": 1.001,
+      "seconds": 1.925,
       "output": "`loss_type=None` was set in the config but it is unrecognised.Using the default loss: `ForCausalLMLoss`.\nscratch image-to-text loss: 3.542935848236084\n",
       "error": ""
     },
@@ -703,7 +575,7 @@
       "path": "examples/cvv2/088-layoutlmv3.py",
       "sha256": "d7e739b485c42200891f54df74dedf2caa473dcde03b709c5d1b3141aefbb2de",
       "passed": true,
-      "seconds": 0.011,
+      "seconds": 0.014,
       "output": "/home/agent/.local/lib/python3.12/site-packages/transformers/modeling_utils.py:1575: FutureWarning: The `device` argument is deprecated and will be removed in v5 of Transformers.\n  warnings.warn(\ntext + image tokens: (1, 21, 24)\n",
       "error": ""
     },
@@ -735,8 +607,8 @@
       "path": "examples/cvv2/092-padim.py",
       "sha256": "ba1e829e4566338e14fceea857e5db683af372404defcc550986510f8132b4c2",
       "passed": true,
-      "seconds": 0.002,
-      "output": "Mahalanobis distances: [1.8456898927688599, 2.7384095191955566, 3.122792959213257, 2.166682720184326]\n",
+      "seconds": 0.003,
+      "output": "Mahalanobis distances: [1.8456897735595703, 2.7384095191955566, 3.1227927207946777, 2.166682481765747]\n",
       "error": ""
     },
     {
@@ -759,7 +631,7 @@
       "path": "examples/cvv2/095-stardist.py",
       "sha256": "f74d26942acdbaf84d4048d16b48421f57323918090689839f27cf7d0a438d8a",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "star polygon area: 28.093006134033203\n",
       "error": ""
     },
@@ -767,7 +639,7 @@
       "path": "examples/cvv2/096-bit-change.py",
       "sha256": "06f6304098a6fba7c9e7243395369ff55cd9017cfce692f186346ac077da112e",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "pixels→semantic tokens: 36 4\n",
       "error": ""
     },
@@ -788,26 +660,10 @@
       "error": ""
     },
     {
-      "path": "examples/cvv2/099-smpl.py",
-      "sha256": "d1a72ca3657c9103be35078bddbf1d96f6c2f4225dd115b5c8284ed33620b6e1",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "toy skinned vertices: [[0.0, 0.0, 0.0], [1.0, 0.75, 0.0]]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/cvv2/100-fourier-operator.py",
-      "sha256": "6b11b1945e0d75b4b91d2505834511f90a5994efa46f7cfbd653fff5058ef808",
-      "passed": true,
-      "seconds": 0.003,
-      "output": "Fourier operator layer: (2, 6, 32)\n",
-      "error": ""
-    },
-    {
       "path": "examples/nlpv2/001-biaffine.py",
       "sha256": "dfbf5914a6bfd28e8e15b25bd6190a89536bbbb0d8d474b2652cced68cd8451e",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "local cycle 0↔1 [1, 0, 0] biaffine shape torch.Size([3, 3])\n",
       "error": ""
     },
@@ -815,7 +671,7 @@
       "path": "examples/nlpv2/002-constituency.py",
       "sha256": "14938c8f6141a05d79082e457d34539be9410d7745731064eb3bc02baa01c5dc",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "best root split 4 tree score 2.512692928314209\n",
       "error": ""
     },
@@ -823,7 +679,7 @@
       "path": "examples/nlpv2/003-semantic-dependency.py",
       "sha256": "003118da515da33f774147ae86ed1669cae21f4d1fd2914c536dae374a373e3c",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "multi-head dependent [1.0, 1.0, 0.0, 0.0]\n",
       "error": ""
     },
@@ -831,7 +687,7 @@
       "path": "examples/nlpv2/004-span-coref.py",
       "sha256": "0103e0cc177f52fb6061772ba728ec9278f5d41bfeb91df024b35202ab237e73",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "marginal antecedent loss 0.28859812021255493\n",
       "error": ""
     },
@@ -887,7 +743,7 @@
       "path": "examples/nlpv2/011-casrel.py",
       "sha256": "06c9f0b1210d81782a28ebd4502ce2c436f42025f94b4bfc95f81b4690783b47",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "object relation logits: (2, 9, 6)\n",
       "error": ""
     },
@@ -903,7 +759,7 @@
       "path": "examples/nlpv2/013-oneie.py",
       "sha256": "fb2a00f08698a066113a6713489bab3c780dda46f36a5273a1438a2b6ab3d835",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "local best [0,0]; globally reranked: (0, 1)\n",
       "error": ""
     },
@@ -911,7 +767,7 @@
       "path": "examples/nlpv2/014-docunet.py",
       "sha256": "9e1be079efa26125e0944aa0506ace1679057222a8b78269092e1c5db60bbf56",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "entity-pair relation map: (1, 4, 5, 5)\n",
       "error": ""
     },
@@ -919,7 +775,7 @@
       "path": "examples/nlpv2/015-distant-re.py",
       "sha256": "70052147068762136f3e89222077aa2b43293c9d1a476c186863a80c7e834583",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.003,
       "output": "relation-specific bag vectors: (3, 20)\n",
       "error": ""
     },
@@ -927,7 +783,7 @@
       "path": "examples/nlpv2/016-blink.py",
       "sha256": "ea0c1704e25b2802b86b366aad2a28993c488d87e5240ed8eeeda77adb5c71d2",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "candidate recall@5: 1.0\n",
       "error": ""
     },
@@ -943,7 +799,7 @@
       "path": "examples/nlpv2/018-w2ner.py",
       "sha256": "7aedbf8a79609a8a76c561172059822d492e157a8084099d6479e95f60ad7391",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "discontinuous entity word indices: [1, 3, 4]\n",
       "error": ""
     },
@@ -967,8 +823,8 @@
       "path": "examples/nlpv2/021-colbert.py",
       "sha256": "e88b08ce2addcc4ef22ce7d72eb8eac374c9701d7f36d608ad8182672ba33e30",
       "passed": true,
-      "seconds": 0.002,
-      "output": "late interaction scores: [1.3464179039001465, 1.128488540649414]\n",
+      "seconds": 0.005,
+      "output": "late interaction scores: [1.3464179039001465, 1.1284884214401245]\n",
       "error": ""
     },
     {
@@ -984,22 +840,14 @@
       "sha256": "3840bdb3a3a361e95286680dd8d724c77075cf42ce03d23c9d28cb9289b74b65",
       "passed": true,
       "seconds": 0.001,
-      "output": "hard negative similarities: [0.5052506923675537, 0.4842705726623535, 0.4712943732738495, 0.4523278474807739, 0.413036048412323] random -0.030371300876140594\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/024-retro.py",
-      "sha256": "3df2819fb8a575df4f5ceac8690952631f2fcc02d0368bdd560f172d7e60cbcc",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "chunk-to-neighbor attention: (2, 8, 36)\n",
+      "output": "hard negative similarities: [0.5052506327629089, 0.4842706620693207, 0.47129443287849426, 0.4523278474807739, 0.4130361080169678] random -0.030371304601430893\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/025-fid.py",
       "sha256": "fc12cb20b116ea0ab7b7f6aa23fc23bed65eb1881986a40c22d893015832b79c",
       "passed": true,
-      "seconds": 0.005,
+      "seconds": 0.015,
       "output": "FiD encoder memory: (2, 18, 24)\n",
       "error": ""
     },
@@ -1007,39 +855,15 @@
       "path": "examples/nlpv2/026-rag.py",
       "sha256": "ac5232f3bfba10814ef6c28784bd9dd2b34348baf6407d348bf8261e2499e683",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "sequence/token likelihood: 0.20399998128414154 0.2903999984264374\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/027-self-rag.py",
-      "sha256": "90404ff4b668436efe894ca435f353934aa0494fb4091f8495f839091dfd14f5",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "selected supported branch: 0\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/028-raptor.py",
-      "sha256": "4e62431990d19a0d28614609afc319c0883a7788e66743be0de5c5421c4f28e6",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "retrieved nodes / source leaves: [6, 0, 2] [0, 1, 2]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/029-graphrag.py",
-      "sha256": "c0f2ec017c3137402a8ab5898b885c6a9e90781701e9e4b3f6382a786c22b171",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "toy communities with node lineage: {2: [0, 1, 2], 4: [3, 4]}\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/030-contriever.py",
       "sha256": "187df75dcb0edf55df781e43ea3d6e73bccfa6ca924240097ac867cb4bd1080b",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "contrastive loss: 0.011254848912358284\n",
       "error": ""
     },
@@ -1047,7 +871,7 @@
       "path": "examples/nlpv2/031-pointer-generator.py",
       "sha256": "1a057f27e6d331741f380fc46b33271ca7c848398c163ba728952df74be7a4db",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.004,
       "output": "extended vocab distribution: [0.08000000566244125, 0.42000001668930054, 0.20000000298023224, 0.0, 0.30000001192092896]\n",
       "error": ""
     },
@@ -1055,7 +879,7 @@
       "path": "examples/nlpv2/032-copynet.py",
       "sha256": "f96ed9a7becc711edebf8031d68518c86f24671645946a1f59592b7f38869058",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "shared-normalizer word probabilities: [0.2250000387430191, 0.43241560459136963, 0.06776870787143707, 0.2748156785964966]\n",
       "error": ""
     },
@@ -1071,7 +895,7 @@
       "path": "examples/nlpv2/034-nat.py",
       "sha256": "38a0e95cd7cb06b9b89e3a1acd13e14f5d812e18cd0b024323b8ba214aaeb081",
       "passed": true,
-      "seconds": 0.003,
+      "seconds": 0.002,
       "output": "source fertility / target length: [1, 0, 2, 1] 4\n",
       "error": ""
     },
@@ -1111,7 +935,7 @@
       "path": "examples/nlpv2/039-muss.py",
       "sha256": "081f502f9335a7ebb474bc3b3ab106c591b036393b6c44f8c561e1971c549310",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "control-prefix tokens: (1, 6, 16)\n",
       "error": ""
     },
@@ -1119,7 +943,7 @@
       "path": "examples/nlpv2/040-constrained-beam.py",
       "sha256": "7b519604e6587b92a6ce9fa47a849178fc3a209cecac0b884a1bc19b8b1c6dfa",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "lexical constraint completed: [7, 8, 9]\n",
       "error": ""
     },
@@ -1135,7 +959,7 @@
       "path": "examples/nlpv2/042-picard.py",
       "sha256": "72212373d429262dd8a4b131ebdd9d1c3d82605c4f6f33e09c4729f98a07ebbe",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.003,
       "output": "legal next-token distribution: [0.0, 0.0, 1.0, 0.0, 0.0]\n",
       "error": ""
     },
@@ -1143,7 +967,7 @@
       "path": "examples/nlpv2/043-tranx.py",
       "sha256": "16825c590031c66bb2472d23f0611a4793d86b0ab7ffde384e296df16fb866d7",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "grammar-built AST: (2+(3+4))\n",
       "error": ""
     },
@@ -1151,7 +975,7 @@
       "path": "examples/nlpv2/044-tapas.py",
       "sha256": "3c11883e383b09830f198e8c47c850abeae50ad7f333cf1c0d35c61ef97c05bc",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "soft SUM/COUNT/AVG: 8.9547700881958 1.880797028541565 4.761157035827637\n",
       "error": ""
     },
@@ -1159,7 +983,7 @@
       "path": "examples/nlpv2/045-numnet.py",
       "sha256": "393d996f0a6c0f410cd0f6845c57a107014ceca63e90bb11f13f51f2612e1677",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "numeric ordering graph: [[0, 1, 0, 1], [0, 0, 0, 1], [1, 1, 0, 1], [0, 0, 0, 0]] features (4, 16)\n",
       "error": ""
     },
@@ -1169,30 +993,6 @@
       "passed": true,
       "seconds": 0.001,
       "output": "tree execution: 16.0\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/047-deepcoder.py",
-      "sha256": "933eb2da64b5e965d236e74a0f2989092b12c9bd57e6fe4ede8f75cd81e588eb",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "verified program / candidates tried: sum ['max', 'sum']\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/048-codet5.py",
-      "sha256": "f8272eb0017cc244a593323ad60625d83f2bacc721c75ae5ff58a9b4640ed374",
-      "passed": true,
-      "seconds": 0.019,
-      "output": "scratch code-to-text interface loss: 5.279860973358154\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/049-graphcodebert.py",
-      "sha256": "17d0180423e032edb3eaafcc9df46d0ecbf4e1bce1cabb060fd7945fd01d9dad",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "graph attention allowed edges: 29\n",
       "error": ""
     },
     {
@@ -1207,47 +1007,23 @@
       "path": "examples/nlpv2/051-transformer-xl.py",
       "sha256": "f8273c0991bbaf836171ab2a6e2445b33357bbce42fd8b83249c500cd9ffe385",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "memory/current attention shape: (1, 4, 9)\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/052-compressive.py",
-      "sha256": "9e4658c4f3db6397048225af2f6d8a4e7ba3a067603dd4746484ccc536535e17",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "compressed memory: (1, 2, 16) within-block order lost\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/053-reformer.py",
-      "sha256": "3cf59d44ce5b3ca38de0a72330179b87e8a629a4619ecdd2a6f3b37508dce64e",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "reversible reconstruction error: 1.1920928955078125e-07\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/054-performer.py",
       "sha256": "436cfcdb541e3e516df5c084a6213abc4cc78b7c53008cf47c2a394725397995",
       "passed": true,
-      "seconds": 0.001,
-      "output": "associative feature attention error: 1.7881393432617188e-07\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/055-retnet.py",
-      "sha256": "40e0ef58fddc4448ca1a9e18b6206c73958e8d11f32ea9e45a3d2d88975654e0",
-      "passed": true,
       "seconds": 0.002,
-      "output": "retention duality error: 1.9073486328125e-06\n",
+      "output": "associative feature attention error: 1.4901161193847656e-07\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/056-s4.py",
       "sha256": "eb07b162066ff86d008f335003ffeb2f5a43ea4b37f992f472ade237436037d8",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "SSM recurrent/convolution max error: 1.7881393432617188e-07\n",
       "error": ""
     },
@@ -1255,47 +1031,23 @@
       "path": "examples/nlpv2/057-mamba.py",
       "sha256": "704052bbd9d4b4a421ec52487d08e1752de24b55d7db46ee25db98b75f8038b3",
       "passed": true,
-      "seconds": 0.001,
-      "output": "selective decay range: 0.15057557821273804 0.7940437197685242\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/058-rwkv.py",
-      "sha256": "c2fce39a1fe986de2bf5253ace51bf858c18ef4f50fd49b245c10ef8d3c0334b",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "recurrent normalized WKV: -0.06085938587784767\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/059-hyena.py",
-      "sha256": "14758e91d22106d41dc67da4a6299edb07eeb4f8ecf715007fc760764f166835",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "gated long convolution shape: (12,)\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/060-switch.py",
-      "sha256": "93d529e1699b5c814251c9ea03ef41e691e687e3b38bc7102fcb1c29118e1dd0",
-      "passed": true,
       "seconds": 0.002,
-      "output": "expert loads / balance loss: [0.05000000074505806, 0.5, 0.25, 0.20000000298023224] 1.098528265953064\n",
+      "output": "selective decay range: 0.15057557821273804 0.7940437197685242\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/061-unigram.py",
       "sha256": "45989e76a4bb587b22a4cdd2cfd514910dab62d7085422498e36a4f7988c5fff",
       "passed": true,
-      "seconds": 0.004,
-      "output": "segmentation probabilities / samples: [0.18394215404987335, 0.3562024235725403, 0.4598553776741028] [0, 0, 0, 0, 1, 1, 2, 2]\n",
+      "seconds": 0.002,
+      "output": "segmentation probabilities / samples: [0.18394215404987335, 0.35620245337486267, 0.4598553776741028] [0, 0, 0, 0, 1, 1, 2, 2]\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/062-canine.py",
       "sha256": "8aa605f1420f794c8720338578852a1df07c6cae870002f32afcf9986c73ae43",
       "passed": true,
-      "seconds": 0.005,
+      "seconds": 0.008,
       "output": "coarse/fine lengths: 5 20\n",
       "error": ""
     },
@@ -1311,8 +1063,8 @@
       "path": "examples/nlpv2/064-charformer.py",
       "sha256": "baeb0016d6e4ab18d81de10d6b2f03ab15371f77823913034f789abdc29e31f0",
       "passed": true,
-      "seconds": 0.002,
-      "output": "soft block weights: [0.2581123411655426, 0.3498477339744568, 0.3920398950576782]\n",
+      "seconds": 0.004,
+      "output": "soft block weights: [0.258112370967865, 0.3498477339744568, 0.3920398950576782]\n",
       "error": ""
     },
     {
@@ -1327,7 +1079,7 @@
       "path": "examples/nlpv2/066-unsup-mt.py",
       "sha256": "20934b8c68723aec85950dc04d433f43a45cb3ebcb67346a9b721f5d14d2a00f",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "monolingual denoising input/target: [4, 6, 9, 8] [4, 7, 9, 6, 8]\n",
       "error": ""
     },
@@ -1336,15 +1088,7 @@
       "sha256": "1c36bcd8fa75a78460e72f614127e3dc448c696341d91dab7095195262d9477f",
       "passed": true,
       "seconds": 0.002,
-      "output": "orthogonal mapping residual: 8.67976268636994e-06\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/068-nllb.py",
-      "sha256": "42f00b644cb26408426b05ebe13176c44251bb68d63158d6dacc197f54e643b0",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "raw / temperature language probabilities: [0.9900009632110596, 0.00990001019090414, 9.900009899865836e-05] [0.7608703374862671, 0.19112199544906616, 0.048007674515247345]\n",
+      "output": "orthogonal mapping residual: 1.0188827218371443e-05\n",
       "error": ""
     },
     {
@@ -1353,14 +1097,6 @@
       "passed": true,
       "seconds": 0.001,
       "output": "source tokens read per target step: [3, 4, 5, 6, 7, 8]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/070-speechut.py",
-      "sha256": "319e0f140e14639d1a40243619a703dfb4940c4d5c858e3c4d702bbf770b80cd",
-      "passed": true,
-      "seconds": 0.002,
-      "output": "speech-unit loss / unit sequence: 4.404215335845947 (4, 24)\n",
       "error": ""
     },
     {
@@ -1375,7 +1111,7 @@
       "path": "examples/nlpv2/072-leopard.py",
       "sha256": "49d4bdf0cf83356f13e4ed7a7903b9d21f5c1738bcb12ca4c24b9a3b042bcc65",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "support-generated classifier: (3, 16)\n",
       "error": ""
     },
@@ -1383,15 +1119,15 @@
       "path": "examples/nlpv2/073-simcse.py",
       "sha256": "617b929262e33319934a5efb7949546d09e645efdbc9266ce38200b54e2fde87",
       "passed": true,
-      "seconds": 0.005,
-      "output": "dropout contrastive loss: 0.041735291481018066\n",
+      "seconds": 0.003,
+      "output": "dropout contrastive loss: 0.04173532500863075\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/074-setfit.py",
       "sha256": "e8440a3fe6fba4c9e0aedf762a09932b24290308febf41ffe8df82ae1cfe154e",
       "passed": true,
-      "seconds": 0.002,
+      "seconds": 0.003,
       "output": "positive/negative contrastive pairs: 6 9\n",
       "error": ""
     },
@@ -1423,23 +1159,15 @@
       "path": "examples/nlpv2/078-lora.py",
       "sha256": "4f82876562781decdd4a98c6ee11ed22140300512a95b9070ff007051fc8bfcf",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "LoRA parameters / full: 60 96\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/079-dpo.py",
-      "sha256": "36ed402d58e7cdbcf90c331aa68c482533f66da8713494614b03b284dba192d8",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "DPO loss: 0.7043552398681641\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/080-selective-qa.py",
       "sha256": "db42ec5f35b440124b5d3d846e439cd094ff9655206e8cd15ef4520a3e5b32cc",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "risk/coverage: [(0.0, 0.20000000298023224), (0.5, 0.4000000059604645), (0.3333333432674408, 0.6000000238418579), (0.25, 0.800000011920929), (0.4000000059604645, 1.0)]\n",
       "error": ""
     },
@@ -1447,7 +1175,7 @@
       "path": "examples/nlpv2/081-style-change.py",
       "sha256": "4506fc2647dc260340b63fce3368583a827a9ac2a7b2b1725a70b9f11f3fdecf",
       "passed": true,
-      "seconds": 0.041,
+      "seconds": 0.044,
       "output": "document boundary logits: (2, 7)\n",
       "error": ""
     },
@@ -1455,7 +1183,7 @@
       "path": "examples/nlpv2/082-detectgpt.py",
       "sha256": "2b60c477f59c9ddc80e4cec9b82ab69255a19febebe42d63445b9523f41075f9",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "normalizedcurvatureproxy: [5.000002861022949, -0.1601279377937317]\n",
       "error": ""
     },
@@ -1471,31 +1199,15 @@
       "path": "examples/nlpv2/084-raid.py",
       "sha256": "248e708531c0039190e49ad1ddbb4c6f2ddebf6b5f05e5ec346d3242ae40ad17",
       "passed": true,
-      "seconds": 0.001,
-      "output": "pergroup/macro/worstTPR: [1.0, 0.0, 1.0] 0.6666666865348816 0.0\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/085-membership.py",
-      "sha256": "17723f02f57da20635f5e0626389ea61c648f7a6c9b4a4d193d8ba57b60a084c",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "mean/tailscores: -1.0399999618530273 -1.399999976158142 -1.1500000953674316 -2.799999952316284\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/086-dp-sgd.py",
-      "sha256": "9521260fd538c7e180d7e48f76d21db44ddb3da18ad99faa84424a910c51cacd",
-      "passed": true,
       "seconds": 0.003,
-      "output": "noisyaveragegradient (no accountant): [-0.008693982847034931, 0.503872811794281]\n",
+      "output": "pergroup/macro/worstTPR: [1.0, 0.0, 1.0] 0.6666666865348816 0.0\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/087-hotflip.py",
       "sha256": "483ac57fb11ef2291a5868b48afa5379a83998efd469384b16fa055500c86d65",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "highestfirst-orderreplacement: 3 9 1.4418925046920776\n",
       "error": ""
     },
@@ -1535,23 +1247,23 @@
       "path": "examples/nlpv2/092-glossbert.py",
       "sha256": "fc7c7fd1fe3f2c4db742a3427d842106f1ad80c1d673caebe337ccfcd5b17770",
       "passed": true,
-      "seconds": 0.001,
-      "output": "sense candidate probabilities: [[0.7399327158927917, 0.260067343711853], [0.4207735061645508, 0.09862924367189407, 0.4805971384048462]]\n",
+      "seconds": 0.002,
+      "output": "sense candidate probabilities: [[0.7399327158927917, 0.260067343711853], [0.42077353596687317, 0.09862923622131348, 0.48059719800949097]]\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/093-lexical-complexity.py",
       "sha256": "942cc73eb76e8049eec0387dfe702d6c378cd2f11d6c466e357724082ab4848a",
       "passed": true,
-      "seconds": 0.001,
-      "output": "single/multiword complexity prediction: [0.36701786518096924, 0.4861609637737274]\n",
+      "seconds": 0.002,
+      "output": "single/multiword complexity prediction: [0.36701783537864685, 0.4861609637737274]\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/094-essay-scoring.py",
       "sha256": "2600c9ab8b01cb50167a071d1a29233bffc98d5a5c1a1cfd638b1dcac8c5c989",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "quadratic weighted kappa: 0.8945385813713074\n",
       "error": ""
     },
@@ -1559,15 +1271,15 @@
       "path": "examples/nlpv2/095-narrative.py",
       "sha256": "6e46ca1ca88aa868da3510e9ab0239d4b02951ac548bf18d92b010fd31284c56",
       "passed": true,
-      "seconds": 0.001,
-      "output": "ending-choice probabilities: [[0.5877895355224609, 0.41221052408218384], [0.5321092009544373, 0.46789076924324036], [0.5053257942199707, 0.4946741759777069]]\n",
+      "seconds": 0.002,
+      "output": "ending-choice probabilities: [[0.5877895355224609, 0.41221046447753906], [0.5321092009544373, 0.46789076924324036], [0.5053257942199707, 0.4946742057800293]]\n",
       "error": ""
     },
     {
       "path": "examples/nlpv2/096-abductive.py",
       "sha256": "16c7f94bd22ef40cb855068f608a65035af592748caa317691ded60ad4d2db78",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "prior/posterior explanation ranking: [0.699999988079071, 0.30000001192092896] [0.20588235557079315, 0.7941176891326904]\n",
       "error": ""
     },
@@ -1575,32 +1287,8 @@
       "path": "examples/nlpv2/097-fever.py",
       "sha256": "f5628f1305324ab4052610412f20a0aad45736b43d71c2119bd66db774213b74",
       "passed": true,
-      "seconds": 0.001,
+      "seconds": 0.002,
       "output": "complete multi-page evidence recovered\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/098-factscore.py",
-      "sha256": "117ab182aa1512b6a8cd64086dbf5c8f2166d58f676c9aa67e8488b63b1fcf1f",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "fullanswer factualprecision: 0.6000000238418579 singlefactanswer: 1.0 coverage must be measured separately\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/099-colpali.py",
-      "sha256": "cc1419f71c27b8518b012e791ae7d13082e3406f5fb79589f66ec5078a881346",
-      "passed": true,
-      "seconds": 0.004,
-      "output": "visualpage lateinteractionranking: [2, 1, 0]\n",
-      "error": ""
-    },
-    {
-      "path": "examples/nlpv2/100-memit.py",
-      "sha256": "9231e7f7e33cd568410b410f13a5b1a69e96a8fbe4d181b2cf0a40a0c38d62d7",
-      "passed": true,
-      "seconds": 0.001,
-      "output": "editMSE before/after;offkeydrift: 9.267906188964844 0.31782105565071106 2.0297482013702393\n",
       "error": ""
     }
   ]
