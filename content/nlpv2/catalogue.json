@@ -26,8 +26,8 @@
     "slug": "003-semantic-dependency",
     "title": "Semantic dependency graphs: multi-head arcs thay tree constraint",
     "group": "Syntax, semantics and discourse",
-    "paper": "https://arxiv.org/abs/1808.09101",
-    "pdf": "https://arxiv.org/pdf/1808.09101"
+    "paper": "https://arxiv.org/abs/1807.01396",
+    "pdf": "https://arxiv.org/pdf/1807.01396"
   },
   {
     "id": "nlpv2-004",
@@ -56,8 +56,8 @@
     "slug": "006-amr",
     "title": "AMR semantic parsing và graph linearization",
     "group": "Syntax, semantics and discourse",
-    "paper": "https://arxiv.org/abs/2010.09930",
-    "pdf": "https://arxiv.org/pdf/2010.09930"
+    "paper": "https://aclanthology.org/2021.emnlp-demo.16/",
+    "pdf": "https://aclanthology.org/2021.emnlp-demo.16.pdf"
   },
   {
     "id": "nlpv2-007",
@@ -76,8 +76,8 @@
     "slug": "008-discourse",
     "title": "Discourse parsing: elementary units, relations và document trees",
     "group": "Syntax, semantics and discourse",
-    "paper": "https://aclanthology.org/P14-1005.pdf",
-    "pdf": "https://aclanthology.org/P14-1005.pdf"
+    "paper": "https://aclanthology.org/P14-1002.pdf",
+    "pdf": "https://aclanthology.org/P14-1002.pdf"
   },
   {
     "id": "nlpv2-009",
@@ -86,8 +86,8 @@
     "slug": "009-dygie",
     "title": "Document-level joint extraction với dynamic span graphs",
     "group": "Syntax, semantics and discourse",
-    "paper": "https://arxiv.org/abs/1909.01379",
-    "pdf": "https://arxiv.org/pdf/1909.01379"
+    "paper": "https://arxiv.org/abs/1909.03546",
+    "pdf": "https://arxiv.org/pdf/1909.03546"
   },
   {
     "id": "nlpv2-010",
@@ -126,8 +126,8 @@
     "slug": "013-oneie",
     "title": "Global features cho joint entity, relation và event extraction",
     "group": "Structured information extraction",
-    "paper": "https://arxiv.org/abs/2005.00889",
-    "pdf": "https://arxiv.org/pdf/2005.00889"
+    "paper": "https://aclanthology.org/2020.acl-main.713.pdf",
+    "pdf": "https://aclanthology.org/2020.acl-main.713.pdf"
   },
   {
     "id": "nlpv2-014",
@@ -136,8 +136,8 @@
     "slug": "014-docunet",
     "title": "Document-level relations như semantic segmentation",
     "group": "Structured information extraction",
-    "paper": "https://arxiv.org/abs/2106.06295",
-    "pdf": "https://arxiv.org/pdf/2106.06295"
+    "paper": "https://arxiv.org/abs/2106.03618",
+    "pdf": "https://arxiv.org/pdf/2106.03618"
   },
   {
     "id": "nlpv2-015",
@@ -166,8 +166,8 @@
     "slug": "017-global-entity",
     "title": "Collective entity disambiguation và global coherence",
     "group": "Structured information extraction",
-    "paper": "https://arxiv.org/abs/1704.04923",
-    "pdf": "https://arxiv.org/pdf/1704.04923"
+    "paper": "https://arxiv.org/abs/1704.04920",
+    "pdf": "https://arxiv.org/pdf/1704.04920"
   },
   {
     "id": "nlpv2-018",
@@ -196,8 +196,8 @@
     "slug": "020-temporal",
     "title": "Temporal relation extraction và multi-axis event ordering",
     "group": "Structured information extraction",
-    "paper": "https://arxiv.org/abs/1808.07815",
-    "pdf": "https://arxiv.org/pdf/1808.07815"
+    "paper": "https://arxiv.org/abs/1804.07828",
+    "pdf": "https://arxiv.org/pdf/1804.07828"
   },
   {
     "id": "nlpv2-021",
@@ -426,8 +426,8 @@
     "slug": "043-tranx",
     "title": "Grammar-based semantic parsing và transition systems",
     "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/1806.07897",
-    "pdf": "https://arxiv.org/pdf/1806.07897"
+    "paper": "https://arxiv.org/abs/1810.02720",
+    "pdf": "https://arxiv.org/pdf/1810.02720"
   },
   {
     "id": "nlpv2-044",
@@ -446,8 +446,8 @@
     "slug": "045-numnet",
     "title": "Numerical reasoning qua number graph và comparison operations",
     "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/1907.03950",
-    "pdf": "https://arxiv.org/pdf/1907.03950"
+    "paper": "https://arxiv.org/abs/1910.06701",
+    "pdf": "https://arxiv.org/pdf/1910.06701"
   },
   {
     "id": "nlpv2-046",
@@ -456,8 +456,8 @@
     "slug": "046-graph2tree",
     "title": "Math word problems: quantity graphs và expression-tree decoding",
     "group": "Programs, tables and numerical reasoning",
-    "paper": "https://arxiv.org/abs/2004.00443",
-    "pdf": "https://arxiv.org/pdf/2004.00443"
+    "paper": "https://aclanthology.org/2020.acl-main.362.pdf",
+    "pdf": "https://aclanthology.org/2020.acl-main.362.pdf"
   },
   {
     "id": "nlpv2-047",
@@ -646,8 +646,8 @@
     "slug": "065-morphology",
     "title": "Morphological inflection với character transduction và feature bundles",
     "group": "Multilingual and discrete representation",
-    "paper": "https://aclanthology.org/K16-2001.pdf",
-    "pdf": "https://aclanthology.org/K16-2001.pdf"
+    "paper": "https://aclanthology.org/W16-2007.pdf",
+    "pdf": "https://aclanthology.org/W16-2007.pdf"
   },
   {
     "id": "nlpv2-066",
@@ -806,8 +806,8 @@
     "slug": "081-style-change",
     "title": "Authorship style-change detection và document segmentation",
     "group": "Forensics, privacy and interpretability",
-    "paper": "https://pan.webis.de/clef25/pan25-web/style-change-detection.html",
-    "pdf": null
+    "paper": "https://ceur-ws.org/Vol-4283/paper413.pdf",
+    "pdf": "https://ceur-ws.org/Vol-4283/paper413.pdf"
   },
   {
     "id": "nlpv2-082",

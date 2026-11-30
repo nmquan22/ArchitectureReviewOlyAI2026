@@ -256,8 +256,8 @@
     "slug": "026-monodepth2",
     "title": "Monocular depth tự giám sát: reprojection, occlusion và scale ambiguity",
     "group": "Correspondence and depth",
-    "paper": "https://arxiv.org/abs/1907.01341",
-    "pdf": "https://arxiv.org/pdf/1907.01341"
+    "paper": "https://arxiv.org/abs/1806.01260",
+    "pdf": "https://arxiv.org/pdf/1806.01260"
   },
   {
     "id": "cvv2-027",
@@ -286,8 +286,8 @@
     "slug": "029-dsac",
     "title": "Robust pose estimation qua differentiable RANSAC",
     "group": "Correspondence and depth",
-    "paper": "https://arxiv.org/abs/1609.05158",
-    "pdf": "https://arxiv.org/pdf/1609.05158"
+    "paper": "https://arxiv.org/abs/1611.05705",
+    "pdf": "https://arxiv.org/pdf/1611.05705"
   },
   {
     "id": "cvv2-030",
@@ -386,8 +386,8 @@
     "slug": "039-e2vid",
     "title": "Event-based vision: tích lũy events và tái dựng recurrent",
     "group": "Motion and temporal reasoning",
-    "paper": "https://arxiv.org/abs/1811.12899",
-    "pdf": "https://arxiv.org/pdf/1811.12899"
+    "paper": "https://arxiv.org/abs/1906.07165",
+    "pdf": "https://arxiv.org/pdf/1906.07165"
   },
   {
     "id": "cvv2-040",
@@ -536,8 +536,8 @@
     "slug": "054-epinet",
     "title": "Light-field depth: epipolar-plane geometry và angular views",
     "group": "Computational photography and perception",
-    "paper": "https://arxiv.org/abs/1802.02379",
-    "pdf": "https://arxiv.org/pdf/1802.02379"
+    "paper": "https://arxiv.org/abs/1804.02379",
+    "pdf": "https://arxiv.org/pdf/1804.02379"
   },
   {
     "id": "cvv2-055",
@@ -814,10 +814,10 @@
     "track": "cvv2",
     "number": 82,
     "slug": "082-aster",
-    "title": "Scene text rectification: thin-plate splines và recognition gradients",
+    "title": "Scene text rectification RARE→ASTER: thin-plate splines và recognition gradients",
     "group": "OCR and document structure",
-    "paper": "https://arxiv.org/abs/1808.06097",
-    "pdf": "https://arxiv.org/pdf/1808.06097"
+    "paper": "https://arxiv.org/abs/1603.03915",
+    "pdf": "https://arxiv.org/pdf/1603.03915"
   },
   {
     "id": "cvv2-083",
@@ -926,8 +926,8 @@
     "slug": "093-loco",
     "title": "Logical anomaly detection và global structural constraints",
     "group": "Scientific and structured vision",
-    "paper": "https://arxiv.org/abs/2206.12410",
-    "pdf": "https://arxiv.org/pdf/2206.12410"
+    "paper": "https://link.springer.com/content/pdf/10.1007/s11263-022-01578-9.pdf",
+    "pdf": "https://link.springer.com/content/pdf/10.1007/s11263-022-01578-9.pdf"
   },
   {
     "id": "cvv2-094",
