@@ -109,3 +109,15 @@ Mặc định khởi tạo từ đầu. Ví dụ dùng tensor tổng hợp để
 - `experiments/template.csv`: mẫu ghi run thật.
 
 Sau khi sửa nội dung, chạy builder và commit cảdocs. Workflow kiểm tra deterministic build và examples. Tiến độ đọc lưu local trên browser; có Export/ImportJSON.
+
+
+## CVv2 và NLPv2 — 200 bài nghiên cứu
+
+- [CVv2: 100 chủ đề](content/cvv2/README.md)
+- [NLPv2: 100 chủ đề](content/nlpv2/README.md)
+- Bản đọc website: `docs/v2/index.html`; các phần ban đầu vẫn giữ nguyên.
+- 200 mini-lab trong `examples/cvv2` và `examples/nlpv2`; đây là kiểm tra cơ chế/API trên dữ liệu tổng hợp, không phải reproduction benchmark.
+- Hình gốc, trang PDF và tọa độ vùng cắt: [provenance](research/v2/figures.json).
+- [Cách build, kiểm tra và deploy thủ công](V2_REVIEW.md).
+
+Build cả hai bản: `python scripts/build_site.py` rồi `python scripts/build_v2.py`.

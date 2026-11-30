@@ -1,0 +1,33 @@
+name: Verify V2 research reader
+on:
+  push:
+    branches: [v2-research, main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  research-reader:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements-v2.txt
+      - run: python scripts/v2/run_labs.py
+      - run: python scripts/build_v2.py
+      - run: python scripts/v2/validate.py
+      - run: git diff --exit-code -- docs/v2 docs/assets/v2.css docs/assets/v2.js docs/assets/v2-search.js
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --prefix /tmp/v2-qa jsdom@26.1.0 katex@0.16.22
+      - run: NODE_PATH=/tmp/v2-qa/node_modules node tests/v2_reader.test.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v2-validation
+          path: outputs/v2/*.json
