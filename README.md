@@ -4,6 +4,10 @@ Bộ ôn Vision và NLP bằng tiếng Việt cho Nguyễn Minh Quân: **64 chư
 
 [Đọc website](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [Nguồn nghiên cứu](SOURCES.md) · [Kết quả kiểm tra](VALIDATION.md)
 
+**GitHub Pages:** [Ôn tập — README hiện tại](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [SemEval 2024 — đọc toàn bộ review](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2024/)
+
+Thanh điều hướng trên website chuyển giữa **Ôn tập** và **SemEval 2024**. Phần SemEval có 10 task, winner/runner-up theo đúng track, 13 hình từ paper có thể phóng to, kiến trúc nâng từng bước, các experiment đã báo cáo, code từng block và bảng quyết định khi nào đổi hướng. [Nguồn Markdown](content/semeval2024/README.md). Điểm paper và ablation tự đề xuất được ghi riêng.
+
 Mỗi chương: bài toán và tensor contract → baseline → điểm yếu → động cơ nâng cấp → kiến trúc → loss/decoding/metric → code → ablation5h → failure modes → câu tự kiểm tra → nguồn chính thức.
 
 ## Bắt đầu

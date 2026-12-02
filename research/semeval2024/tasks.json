@@ -1,0 +1,490 @@
+[
+  {
+    "number": 1,
+    "short_title": "Textual relatedness",
+    "focus": "Cross-encoder · TAPT · ensemble",
+    "contract": "sentence_a, sentence_b → relatedness ∈ [0,1]; metric Spearman.",
+    "example": "“Tôi đang bị cảm.” + “Chúc bạn mau khỏe.” → có liên quan dù không phải paraphrase.",
+    "stages": [
+      [
+        "Lexical baseline",
+        "TF-IDF(A), TF-IDF(B) → cosine",
+        "Đo tín hiệu từ vựng trước khi dùng neural model."
+      ],
+      [
+        "Shared BiLSTM",
+        "Embedding → BiLSTM → pooling → pair head",
+        "Hai câu dùng chung encoder; ghép u, v, |u−v|, u×v."
+      ],
+      [
+        "Cross-encoder nhỏ",
+        "[A; SEP; B] → Transformer → regression",
+        "Thử khi hai câu cần tương tác chi tiết; giữ cùng budget."
+      ],
+      [
+        "Adaptation / ensemble",
+        "MLM(train text) → STR → average 2 seeds",
+        "Chỉ thêm khi còn ngân sách; kiểm tra từng ngôn ngữ."
+      ]
+    ],
+    "decisions": [
+      [
+        "MSE giảm nhưng Spearman không tăng",
+        "Checkpoint theo thứ hạng; đọc các cặp đảo thứ tự",
+        "Đổi metric chọn model trước khi tăng capacity."
+      ],
+      [
+        "Model sai nhiều với overlap thấp",
+        "Thử cross-encoder; phân nhóm overlap và độ dài",
+        "Giữ tokenizer/split để biết gain từ interaction."
+      ],
+      [
+        "Ensemble thấp hơn best single",
+        "Bỏ từng model; so tương quan lỗi",
+        "Giữ single nếu model mới chỉ kéo trung bình xuống."
+      ]
+    ],
+    "code": [
+      0
+    ]
+  },
+  {
+    "number": 2,
+    "short_title": "Clinical NLI",
+    "focus": "Evidence · counterfactual · robustness",
+    "contract": "trial report(s), statement → entailment/contradiction; thêm consistency và faithfulness.",
+    "example": "“Có 20 bệnh nhân” → “hai mươi người” giữ nghĩa; đổi thành “30 bệnh nhân” thay đổi thông tin.",
+    "stages": [
+      [
+        "Pair classifier",
+        "[evidence; statement] → BiLSTM → CE",
+        "Baseline phân loại hai nhãn, group split theo trial/anchor."
+      ],
+      [
+        "Evidence selection",
+        "statement → retrieve sentences → classifier",
+        "Thử khi context dài bị truncation hoặc nhiều câu không liên quan."
+      ],
+      [
+        "Counterfactual training",
+        "original + preserving/altering edits → CE",
+        "Mỗi thay đổi phải có nhãn đúng; không phủ định cơ học mù quáng."
+      ],
+      [
+        "Consistency / self-consistency",
+        "paired predictions → robustness; optional vote",
+        "Đo đúng và nhất quán riêng; LLM sampling chỉ khi luật cho phép."
+      ]
+    ],
+    "decisions": [
+      [
+        "Đúng câu gốc, sai khi paraphrase",
+        "Thêm sửa giữ nghĩa đã xác minh",
+        "Theo dõi consistency và accuracy, không chỉ một metric."
+      ],
+      [
+        "Sai sau khi đổi số/phủ định",
+        "Đọc evidence, sinh counterfactual có nhãn kiểm tra",
+        "Đổi hướng sang numeric/negation errors thay vì tăng context."
+      ],
+      [
+        "Dữ liệu synthetic nhiều hơn nhưng điểm giảm",
+        "Đọc và lọc mẫu; ưu tiên chất lượng/coverage",
+        "Dừng augmentation đại trà khi label noise lấn gain."
+      ]
+    ],
+    "code": [
+      9
+    ]
+  },
+  {
+    "number": 3,
+    "short_title": "Emotion–cause pairs",
+    "focus": "Speaker · pair grid · error propagation",
+    "contract": "utterances/speakers/modalities → (emotion utterance, emotion class, cause utterance); có nhánh cause span.",
+    "example": "U2: “Tớ còn vé dự phòng.”; U3: “May quá!” → (U3, joy, U2).",
+    "stages": [
+      [
+        "Utterance baseline",
+        "words → encoder → utterance vectors → heads",
+        "Có emotion head và cause-pair scorer; text-only trước."
+      ],
+      [
+        "Conversation context",
+        "utterance vectors → BiLSTM + speaker → pair grid",
+        "Thử khi cùng một câu đổi nghĩa theo người nói/lượt trước."
+      ],
+      [
+        "Emotion-conditioned pairs",
+        "predicted emotion → pair scorer → threshold",
+        "So oracle và predicted emotion để xác định lỗi lan truyền."
+      ],
+      [
+        "Auxiliary / modality",
+        "shared encoder + emotion loss + A/V features",
+        "Thêm một modality mỗi lần; báo text-only và modality-only."
+      ]
+    ],
+    "decisions": [
+      [
+        "Oracle emotion tốt, predicted emotion kém",
+        "Cải thiện ERC hoặc đưa confidence vào stage sau",
+        "Chưa nên chỉ tăng pair head; bottleneck nằm ở bước trước."
+      ],
+      [
+        "Pair recall thấp",
+        "Xem candidate coverage, khoảng cách và speaker mask",
+        "Không tự cấm cause ở tương lai nếu dataset không cấm."
+      ],
+      [
+        "Thêm video/audio không tăng",
+        "Kiểm tra alignment, missing modality và label noise",
+        "Giữ text-only; thêm modality chỉ khi ablation có bằng chứng."
+      ]
+    ],
+    "code": [
+      2
+    ]
+  },
+  {
+    "number": 4,
+    "short_title": "Persuasion in memes",
+    "focus": "Hierarchy · multi-label · fusion",
+    "contract": "meme text/image → nhiều persuasion labels có quan hệ DAG; English-2a chấm hierarchical F1.",
+    "example": "Một meme có thể vừa mang “Loaded Language” vừa “Name Calling”; nhãn con đi cùng quan hệ tổ tiên.",
+    "stages": [
+      [
+        "Text-only BCE",
+        "Embedding → BiLSTM → C logits → sigmoid",
+        "Đo phân bố nhãn và threshold chung trước."
+      ],
+      [
+        "Hierarchy baseline",
+        "leaf targets → ancestor closure → BCE",
+        "Thử cấu trúc nhãn; DAG nhiều cha cần reconcile đúng."
+      ],
+      [
+        "Imbalance / stacking",
+        "balanced loss hoặc OOF label scores → meta head",
+        "Đổi một yếu tố; negative dominance và co-occurrence khác nhau."
+      ],
+      [
+        "Multimodal ablation",
+        "text + image → concat / gated fusion → labels",
+        "So text-only, image-only và fusion, không mặc định fusion thắng."
+      ]
+    ],
+    "decisions": [
+      [
+        "Child cao nhưng parent thấp",
+        "Closure/constraint và decode nhất quán",
+        "Đổi output structure trước khi tăng encoder."
+      ],
+      [
+        "Recall nhãn hiếm thấp",
+        "Đọc co-occurrence, thử balanced loss hoặc sampling",
+        "Tăng một lớp có thể làm lệch các lớp cùng xuất hiện."
+      ],
+      [
+        "Fusion kém text-only",
+        "Kiểm tra scale/alignment và modality ablation",
+        "Bỏ nhánh ảnh nếu chưa có gain ổn định trên held-out data."
+      ]
+    ],
+    "code": [
+      3
+    ]
+  },
+  {
+    "number": 5,
+    "short_title": "Legal reasoning",
+    "focus": "Multiple choice · explanations · ensemble",
+    "contract": "case introduction, question, candidate answer → correct/incorrect; có thể không choice nào đúng.",
+    "example": "Các phương án cùng một câu hỏi cần được so trực tiếp; analysis gold chỉ dùng ở train nếu được cung cấp.",
+    "stages": [
+      [
+        "Binary pair",
+        "[case; question; answer] → encoder → binary head",
+        "Đo baseline trực tiếp với đúng class balance."
+      ],
+      [
+        "Shared choice scorer",
+        "K encoded pairs → shared score → softmax",
+        "Thêm NONE nếu contract cho phép không có đáp án đúng."
+      ],
+      [
+        "Train explanation",
+        "answer + train analysis → auxiliary generation",
+        "Chỉ dùng analysis được cấp ở train; không đưa gold test vào input."
+      ],
+      [
+        "Ensemble / supervisor",
+        "OOF scores hoặc generated answers → aggregate",
+        "Voting/average khác model sinh làm supervisor; xét chi phí."
+      ]
+    ],
+    "decisions": [
+      [
+        "Binary đoán sai nhiều options cùng question",
+        "Thử multiple-choice formulation",
+        "Split theo case/question và giữ nguyên dữ liệu train."
+      ],
+      [
+        "Confidence cao nhưng sai",
+        "Đo calibration thay vì tin số model tự báo",
+        "Không diễn giải self-reported confidence là xác suất chuẩn."
+      ],
+      [
+        "Supervisor tốn thời gian mà không cải thiện",
+        "So best single và voting đơn giản",
+        "Dừng cascade nếu gain dev không đủ bù runtime."
+      ]
+    ],
+    "code": [
+      1
+    ]
+  },
+  {
+    "number": 6,
+    "short_title": "Hallucination detection",
+    "focus": "Reference · calibration · OOF stacking",
+    "contract": "reference/source, hypothesis, task → binary hallucination và probability; Accuracy + Spearman.",
+    "example": "Reference: “Có 20 bệnh nhân”; hypothesis: “Có 30 bệnh nhân” → thông tin không được hỗ trợ.",
+    "stages": [
+      [
+        "Lexical / numeric LR",
+        "overlap + numbers + negation → LR",
+        "Baseline rẻ; fit vectorizer chỉ trên train."
+      ],
+      [
+        "Cross-encoder",
+        "[reference; hypothesis] → encoder → binary head",
+        "Chọn đúng reference theo task, tránh ghép thêm text không cần."
+      ],
+      [
+        "Threshold / calibration",
+        "held-out probabilities → threshold",
+        "Kiểm tra polarity 0/1; accuracy và correlation là hai mục tiêu."
+      ],
+      [
+        "OOF stacking",
+        "base-model OOF scores → regularized meta model",
+        "Không fit meta trên prediction in-sample; teacher/API tùy luật."
+      ]
+    ],
+    "decisions": [
+      [
+        "Model tốt nhưng điểm như đảo ngược",
+        "Kiểm tra 1−score và mapping label",
+        "Sửa polarity trước mọi lần train lại."
+      ],
+      [
+        "Train có ít nhãn nhưng stack quá mạnh",
+        "Kiểm tra OOF và validation độc lập",
+        "Giảm số model/meta capacity khi có dấu hiệu overfit."
+      ],
+      [
+        "Thêm source/reference làm điểm giảm",
+        "Ablate field theo từng loại generation task",
+        "Chọn đúng cặp thông tin trước khi thêm model lớn."
+      ]
+    ],
+    "code": [
+      7
+    ]
+  },
+  {
+    "number": 7,
+    "short_title": "Numerical understanding",
+    "focus": "Option-conditioned evidence · numeric features",
+    "contract": "NQuAD: news, question blank, 4 numerical choices → answer index; Accuracy.",
+    "example": "Lãi suất 1.986% đang tiến gần ___%; choices 0.04/1.986/2/2.5 → chọn 2 theo ngữ cảnh.",
+    "stages": [
+      [
+        "Multiple choice",
+        "K question-option pairs → shared encoder → CE",
+        "Giữ scorer dùng chung; không học shortcut theo tên A/B/C/D."
+      ],
+      [
+        "Fill the blank",
+        "question.replace(blank, option) → encoder",
+        "Chỉ thay biểu diễn input, giữ model và lịch train."
+      ],
+      [
+        "Evidence per option",
+        "candidate evidence + filled question → score",
+        "Retrieval chỉ đọc input; đo coverage trước scorer."
+      ],
+      [
+        "Numeric adaptation",
+        "comparison examples / unit features → fine-tune",
+        "So riêng copy, rounding, arithmetic và equivalence cases."
+      ]
+    ],
+    "decisions": [
+      [
+        "Sai vì không thấy evidence",
+        "Đo evidence recall; thử candidate-specific sentences",
+        "Chưa cần tăng encoder nếu evidence đầu vào đã sai."
+      ],
+      [
+        "Đúng từ khóa nhưng sai số/đơn vị",
+        "Thêm numeric/unit representation hoặc so sánh số",
+        "Tách lỗi copy, rounding, arithmetic và ký hiệu tương đương."
+      ],
+      [
+        "ROUGE tăng nhưng số sai nhiều",
+        "Chọn bằng numerical accuracy cho nhánh này",
+        "Metric fluency không thay thế độ đúng của numeral."
+      ]
+    ],
+    "code": []
+  },
+  {
+    "number": 8,
+    "short_title": "Human–machine boundary",
+    "focus": "Transformer + BiLSTM · loss · constrained decode",
+    "contract": "mixed text → whitespace-word index của human→machine transition; MAE.",
+    "example": "Văn bản có nhãn 0 0 0 1 1 1 → boundary ở word index 3, không phải BPE index.",
+    "stages": [
+      [
+        "Token baseline",
+        "Embedding → BiLSTM → token CE",
+        "Giữ mapping subword→word, padding labels = −100."
+      ],
+      [
+        "Encoder ablation",
+        "Transformer → optional BiLSTM → token head",
+        "So cùng budget và thêm đối chứng MLP cùng capacity."
+      ],
+      [
+        "Loss / decode",
+        "BCE-Dice + single-transition decode → word index",
+        "Loss và decoder là hai ablation riêng; không cộng gain khác nhánh."
+      ],
+      [
+        "Ensemble / cascade",
+        "2 seeds hoặc decoder → BREAK → encoder",
+        "Chọn bằng word MAE; cascade chỉ khi đủ thời gian và luật cho phép."
+      ]
+    ],
+    "decisions": [
+      [
+        "Token F1 cao nhưng boundary MAE tệ",
+        "Kiểm tra đơn vị; thử single-transition decode",
+        "Một false positive sớm có thể phá first-positive decoder."
+      ],
+      [
+        "BiLSTM tốt, CRF kém",
+        "Kiểm tra bias 000…111; dùng decoder theo contract",
+        "CRF không mặc định phù hợp mọi sequence labeling."
+      ],
+      [
+        "Dev MAE thấp nhưng test tăng mạnh",
+        "Group/domain split, xem length/domain errors",
+        "Không chọn ensemble chỉ vì dev đẹp nếu không ổn định qua split."
+      ]
+    ],
+    "code": [
+      4,
+      6,
+      5
+    ]
+  },
+  {
+    "number": 9,
+    "short_title": "BRAINTEASER",
+    "focus": "Choice scoring · char reasoning · grouped evaluation",
+    "contract": "puzzle + K options → answer; đo instance và group accuracy trên original/reconstructions.",
+    "example": "Sentence puzzle cần cách hiểu tình huống; word puzzle có thể cần thao tác chữ cái thay vì ngữ nghĩa.",
+    "stages": [
+      [
+        "Lexical baseline",
+        "question + option features → LR",
+        "Đo shortcut và phân bố vị trí đáp án."
+      ],
+      [
+        "Shared choice scorer",
+        "K encoded pairs → shared head → CE",
+        "Dùng lại multiple-choice head; shuffle options khi kiểm định."
+      ],
+      [
+        "Type-specific features",
+        "sentence semantics + optional char encoder",
+        "CharCNN phù hợp giả thuyết word-level letter reasoning."
+      ],
+      [
+        "Group robustness",
+        "original + semantic/context variants → grouped eval",
+        "Split theo puzzle gốc; không tách reconstruction sang fold khác."
+      ]
+    ],
+    "decisions": [
+      [
+        "Sentence tốt nhưng word kém",
+        "Thử char features, phân loại kiểu reasoning",
+        "Tăng semantic encoder có thể không giải quyết letter composition."
+      ],
+      [
+        "Điểm random split quá cao",
+        "Kiểm tra puzzle family/reconstruction overlap",
+        "Đổi split trước khi kết luận model có lateral reasoning."
+      ],
+      [
+        "Temperature tăng mà điểm giảm",
+        "Giữ deterministic baseline, so nhiều runs",
+        "Sampling diversity không tự đồng nghĩa reasoning tốt hơn."
+      ]
+    ],
+    "code": []
+  },
+  {
+    "number": 10,
+    "short_title": "Emotion-flip reasoning",
+    "focus": "Emotion window · XGBoost · dataset shortcuts",
+    "contract": "Track B: full conversation + supplied emotion labels → trigger utterances; F1.",
+    "example": "Các utterances có emotion sẵn; task tìm trigger, khác track A phải đoán emotion từ text.",
+    "stages": [
+      [
+        "Position rule",
+        "always-negative / penultimate → trigger",
+        "Đo precision/recall theo độ dài để thấy shortcut."
+      ],
+      [
+        "Emotion-window tree",
+        "4 emotion IDs → XGBoost → trigger",
+        "Code TW-NLP có current + future context; chỉ dùng ở setting offline."
+      ],
+      [
+        "Feature extension",
+        "position + same-speaker + emotion window → tree",
+        "Thêm một nhóm feature mỗi lần; kiểm tra group split."
+      ],
+      [
+        "Text / hybrid model",
+        "text encoder + emotion features → trigger head",
+        "Chỉ thêm khi feature-only thiếu tín hiệu; giữ tree làm đối chứng."
+      ]
+    ],
+    "decisions": [
+      [
+        "Rule vị trí đã gần model neural",
+        "Phân tích cách cắt episode và độ dài",
+        "Ưu tiên chống shortcut trước khi tăng depth."
+      ],
+      [
+        "Offline tốt nhưng streaming không dùng được",
+        "Bỏ future window, train causal alternative",
+        "Đổi input contract; không báo cùng điều kiện đánh giá."
+      ],
+      [
+        "Đổi emotion gold sang predicted thì điểm giảm",
+        "Đo lỗi lan truyền từ emotion recognition",
+        "Không lấy điểm gold-input làm kỳ vọng end-to-end."
+      ]
+    ],
+    "code": [
+      8
+    ]
+  }
+]

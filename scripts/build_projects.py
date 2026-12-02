@@ -7,6 +7,7 @@ import re
 import sys
 import markdown
 import nbformat as nb
+from site_navigation import section_navigation, copy_navigation_assets
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -430,11 +431,12 @@ Các manifests probe có schema ảnh/classification; test không cần labels. 
     (ROOT/'projects/COVERAGE.md').write_text(coverage)
     # The project reader is standalone; source links point to main, downloads are exact repo files.
     dest = ROOT/'docs/projects'; dest.mkdir(parents=True, exist_ok=True)
+    copy_navigation_assets(ROOT)
     def render(source, depth, target):
         content = markdown.markdown(source, extensions=['tables','fenced_code','toc'])
         content = re.sub(r'href="([^"#]+)"', lambda m: 'href="'+project_link(m.group(1), target)+'"', content)
         prefix = '../'*depth
-        return f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="{prefix}assets/style.css"></head><body><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="{prefix}index.html">Sổ tay</a> · <a href="{prefix}projects/index.html">Projects</a></p>{content}</main></body></html>'
+        return f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css"></head><body><div class="standalone-section-bar">{section_navigation(prefix)}</div><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="{prefix}index.html">Sổ tay</a> · <a href="{prefix}projects/index.html">Projects</a></p>{content}</main></body></html>'
     def project_link(url, target):
         if re.match(r'^[a-z]+:', url): return url
         if target is None:

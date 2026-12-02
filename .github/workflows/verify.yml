@@ -17,6 +17,7 @@ jobs:
       - run: pip install -r requirements-site.txt
       - run: python scripts/build_site.py
       - run: python scripts/validate_repo.py
+      - run: python scripts/validate_semeval2024.py
       - run: git diff --exit-code -- docs SOURCES.md
   examples:
     runs-on: ubuntu-latest

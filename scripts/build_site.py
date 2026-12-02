@@ -2,6 +2,7 @@
 from pathlib import Path
 import html,json,re,shutil,textwrap
 import markdown
+from site_navigation import section_navigation, copy_navigation_assets
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'docs'
 CAT=json.loads((ROOT/'content/catalog.json').read_text())
@@ -69,6 +70,7 @@ for item in CAT:diagram(item)
 for name in ('style.css','app.js'):
     shutil.copyfile(ROOT/'web'/name,OUT/'assets'/name)
 (OUT/'.nojekyll').touch()
+copy_navigation_assets(ROOT)
 
 def href(i):return i['track']+'/'+i['slug']+'.html'
 def linkpath(i,depth):return ('../'*depth)+href(i)
@@ -87,8 +89,8 @@ def sidebar(depth,current):
 def layout(title,body,depth=0,current='',toc='',pager=''):
     prefix='../'*depth
     return f'''<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ôn Vision và NLP từ baseline tới kiến trúc nâng cấp: động cơ, sơ đồ tensor, loss, metric và code thư viện từ đầu."><meta name="color-scheme" content="light dark"><title>{html.escape(title)} · Architecture Review</title><link rel="stylesheet" href="{prefix}assets/style.css"><script src="{prefix}assets/search-data.js" defer></script><script src="{prefix}assets/app.js" defer></script></head>
-<body data-chapter="{current}"><a class="skip" href="#main">Đến nội dung</a><div id="overlay"></div><aside class="sidebar" id="sidebar">{sidebar(depth,current)}</aside><div class="page"><header class="topbar"><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">☰ Mục lục</button><span>SCRATCH FIRST <span class="top-sep">/</span> FAILURE → HYPOTHESIS → EXPERIMENT</span><div><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026" target="_blank" rel="noopener">GitHub ↗</a><button id="theme-toggle" aria-label="Đổi giao diện sáng tối">◐</button></div></header><div class="reading-layout"><main id="main">{body}{pager}<footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main>{toc}</div></div></body></html>'''
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ôn Vision và NLP từ baseline tới kiến trúc nâng cấp: động cơ, sơ đồ tensor, loss, metric và code thư viện từ đầu."><meta name="color-scheme" content="light dark"><title>{html.escape(title)} · Architecture Review</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css"><script src="{prefix}assets/search-data.js" defer></script><script src="{prefix}assets/app.js" defer></script></head>
+<body data-chapter="{current}"><a class="skip" href="#main">Đến nội dung</a><div id="overlay"></div><aside class="sidebar" id="sidebar">{sidebar(depth,current)}</aside><div class="page"><header class="topbar"><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">☰ Mục lục</button>{section_navigation(prefix)}<div><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026" target="_blank" rel="noopener">GitHub ↗</a><button id="theme-toggle" aria-label="Đổi giao diện sáng tối">◐</button></div></header><div class="reading-layout"><main id="main">{body}{pager}<footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main>{toc}</div></div></body></html>'''
 
 for item in ITEMS:
     p=ROOT/item['path'];source=p.read_text()
@@ -121,7 +123,33 @@ guidecards=''.join(f'<a class="guide-card" href="{href(i)}"><small>0{i["number"]
 body=f'''<section class="hero"><span class="eyebrow">SỔ TAY KIẾN TRÚC · OLYMPIC AI 2026</span><h1>Hiểu lý do.<br>Chọn đúng kiến trúc.<br><em>Thử nghiệm có bằng chứng.</em></h1><p>64 chủ đề Vision & NLP, học theo bước nâng cấp. Mỗi chương có hợp đồng dữ liệu, sơ đồ tensor, loss, metric, code thư viện và cách phân tích lỗi trong ngân sách 5 giờ.</p><div class="hero-actions"><a class="primary" href="{href(GUIDES[0])}">Bắt đầu lộ trình →</a><a id="resume-link" href="vision/01-classification-cnn.html">Đọc tiếp</a></div><div class="stats"><div><strong>32 + 32</strong><span>chủ đề có code</span></div><div><strong>64</strong><span>sơ đồ kiến trúc SVG</span></div><div><strong>5 giờ</strong><span>ngân sách để lựa chọn</span></div></div></section><div class="guides-grid">{guidecards}</div><section class="reading-note"><strong>Đọc để ra quyết định.</strong> Model sau không mặc định tốt hơn model trước. Mỗi nâng cấp cần gắn với một lỗi và được kiểm chứng bằng validation. Code mặc định khởi tạo từ đầu, không tải checkpoint.</section><div class="catalogue-header"><h2>Chọn một mảng để bắt đầu</h2><p>Tìm kiếm ở mục lục hỗ trợ cả nội dung từng bài. A: ưu tiên thực hành; B: hiểu sâu và chọn lọc thử nghiệm.</p></div><div class="tracks-grid">{cards}</div>'''
 body='<section><h2>Projects thực hành</h2><p><a href="projects/index.html">Mở danh mục projects: dữ liệu, train, metric và notebook</a></p></section>'+body
 body='<section style="padding:20px;border:2px solid #087f8c;border-radius:12px;margin-bottom:24px"><strong>Mới: CVv2 + NLPv2</strong><p>Các chương nghiên cứu đã lọc theo Olympic AI, nối tới projects thực hành.</p><a href="v2/index.html">Mở bản đọc v2</a></section>'+body
-(OUT/'index.html').write_text(layout('64 chủ đề Vision & NLP',body))
+(OUT/'handbook.html').write_text(layout('64 chủ đề Vision & NLP',body))
+
+# The study tab renders the current repository README, keeping the source as truth.
+def readme_link(url):
+    if re.match(r'^[a-zA-Z][a-zA-Z0-9+.-]*:',url) or url.startswith(('#','//')):
+        return url
+    clean=url.split('#',1)[0]
+    if clean.startswith('docs/'):
+        return url[5:]
+    if clean=='content/semeval2024/README.md':return 'semeval2024/index.html'
+    if clean=='content/cvv2/README.md' or clean=='content/nlpv2/README.md':return 'v2/index.html'
+    for item in ITEMS:
+        if clean==item['path']:return href(item)
+    if clean=='projects/README.md':return 'projects/index.html'
+    if clean in ('projects/DATA.md','projects/COVERAGE.md'):return clean.replace('.md','.html')
+    if re.fullmatch(r'projects/[^/]+/README.md',clean):return clean.replace('/README.md','.html')
+    return 'https://github.com/nmquan22/ArchitectureReviewOlyAI2026/blob/main/'+url
+
+readme_md=markdown.Markdown(extensions=['tables','fenced_code','toc','sane_lists'])
+readme_html=readme_md.convert((ROOT/'README.md').read_text())
+readme_html=re.sub(r'href="([^"]+)"',lambda m:'href="'+html.escape(readme_link(html.unescape(m[1])),quote=True)+'"',readme_html)
+readme_intro='<div class="readme-intro"><p><strong>Ôn tập</strong> · Nội dung dưới đây được dựng trực tiếp từ README hiện tại của repo. <a href="handbook.html">Mở danh mục 64 bài</a> · <a href="v2/index.html">161 bài nghiên cứu</a> · <a href="projects/index.html">46 projects</a></p></div>'
+readme_toc='<aside class="page-toc"><div>TRONG README</div>'+readme_md.toc+'</aside>'
+(OUT/'index.html').write_text(layout('Ôn tập · README',readme_intro+'<article class="readme-index">'+readme_html+'</article>',toc=readme_toc))
+
+from build_semeval2024 import build as build_semeval2024
+build_semeval2024(ROOT)
 search=[]
 for i in ITEMS:
     text=(ROOT/i['path']).read_text()

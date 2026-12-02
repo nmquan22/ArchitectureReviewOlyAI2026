@@ -1,0 +1,189 @@
+[
+  {
+    "name": "t1-nrk",
+    "paper": 13,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      280
+    ],
+    "caption": "NRK, Figure 2, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.13/",
+    "file": "research/semeval2024/figures/t1-nrk.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.13.pdf",
+    "sha256": "8fcf0c6a4ebb6810dd433a04e278f53c0711a7659d4b6eeb2758c40f4292a3fb"
+  },
+  {
+    "name": "t2-fzi",
+    "paper": 184,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      218
+    ],
+    "caption": "FZI-WIM, Figure 2, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.184/",
+    "file": "research/semeval2024/figures/t2-fzi.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.184.pdf",
+    "sha256": "3fe5a315c3066f4b494548796579ac408979abf2d87eda78947f96fa5a192814"
+  },
+  {
+    "name": "t3-samsung",
+    "paper": 81,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      173
+    ],
+    "caption": "Samsung Research China-Beijing, Figure 1, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.81/",
+    "file": "research/semeval2024/figures/t3-samsung.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.81.pdf",
+    "sha256": "4dfc53e70639395340b256bd1612b6bb7ce9a279ddf3925aad269a1273996e34"
+  },
+  {
+    "name": "t3-nus",
+    "paper": 226,
+    "page": 3,
+    "crop": [
+      301,
+      67,
+      530,
+      214
+    ],
+    "caption": "NUS-Emo, Figure 3, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.226/",
+    "file": "research/semeval2024/figures/t3-nus.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.226.pdf",
+    "sha256": "d1e20ccce9dbd50026d4ae5f3fff08477b76b101fbd977c1f8dc5389735445c3"
+  },
+  {
+    "name": "t4-hierarchy",
+    "paper": 247,
+    "page": 2,
+    "crop": [
+      65,
+      70,
+      530,
+      320
+    ],
+    "caption": "HierarchyEverywhere, Figure 1 (DAG from task overview), PDF p.2",
+    "url": "https://aclanthology.org/2024.semeval-1.247/",
+    "file": "research/semeval2024/figures/t4-hierarchy.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.247.pdf",
+    "sha256": "935fcebb87ec5c71eda8e43939536094b7061800099f44adcc1291c357face42"
+  },
+  {
+    "name": "t7-jn666",
+    "paper": 76,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      300
+    ],
+    "caption": "JN666, Figures 3 and 4, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.76/",
+    "file": "research/semeval2024/figures/t7-jn666.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.76.pdf",
+    "sha256": "fc391c1c3696a1c15359970d821292d460418dc05e35aa4005dacb86eff10470"
+  },
+  {
+    "name": "t8-tmtrek",
+    "paper": 102,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      249
+    ],
+    "caption": "TM-TREK, Figure 1, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.102/",
+    "file": "research/semeval2024/figures/t8-tmtrek.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.102.pdf",
+    "sha256": "260368ef5c416257efebade1d1581a71a52daf997132f9d4058df9a589efe5c5"
+  },
+  {
+    "name": "t8-aipom",
+    "paper": 238,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      246
+    ],
+    "caption": "AIpom, Figure 1, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.238/",
+    "file": "research/semeval2024/figures/t8-aipom.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.238.pdf",
+    "sha256": "c9667191069380ef2e3e72b735975f063d1201a4e872bee86dfdd789ea7b1a4e"
+  },
+  {
+    "name": "t9-abdelhak",
+    "paper": 31,
+    "page": 3,
+    "crop": [
+      65,
+      70,
+      530,
+      206
+    ],
+    "caption": "Abdelhak, Figure 1, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.31/",
+    "file": "research/semeval2024/figures/t9-abdelhak.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.31.pdf",
+    "sha256": "7ad33331024cd749e67fdbe68864217fe790fa87c92932391ad55ccc27761a79"
+  },
+  {
+    "name": "t10-twnlp",
+    "paper": 48,
+    "page": 3,
+    "crop": [
+      65,
+      173,
+      295,
+      543
+    ],
+    "caption": "TW-NLP, Figure 1, PDF p.3",
+    "url": "https://aclanthology.org/2024.semeval-1.48/",
+    "file": "research/semeval2024/figures/t10-twnlp.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.48.pdf",
+    "sha256": "e304686fbbdacdd16f363cff8f79a4e80aa515f990426f2c2299e0313be2fb10"
+  },
+  {
+    "name": "t5-hwtsc",
+    "paper": 255,
+    "page": 3,
+    "url": "https://aclanthology.org/2024.semeval-1.255/",
+    "file": "research/semeval2024/figures/t5-hwtsc.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.255.pdf",
+    "sha256": "74fac40318150ed1a0e7569a4fb37ef5079d16400532ad333d3f9c884691ce6c"
+  },
+  {
+    "name": "t6-harmonee",
+    "paper": 191,
+    "page": 5,
+    "url": "https://aclanthology.org/2024.semeval-1.191/",
+    "file": "research/semeval2024/figures/t6-harmonee.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.191.pdf",
+    "sha256": "1a51cab56b3a294b9007442803f437ca980f959e8aa04e8c65afaef089bd8f99"
+  },
+  {
+    "name": "t10-xgboost",
+    "paper": 48,
+    "page": 4,
+    "url": "https://aclanthology.org/2024.semeval-1.48/",
+    "file": "research/semeval2024/figures/t10-xgboost.png",
+    "source_pdf": "https://aclanthology.org/2024.semeval-1.48.pdf",
+    "sha256": "70ea797800f0dea153806422c88dad93a7d574362de87fd3a0d45252ec87e8d4"
+  }
+]
