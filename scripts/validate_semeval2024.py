@@ -72,6 +72,9 @@ for heading in re.findall(r'^#{1,2} (.+)$',readme,re.M):
     check(heading in plain,'Study view missing README heading: '+heading)
 check('Khi nào nên đổi hướng?' in plain or source.count('### Khi nào nên đổi hướng?')==10,'Missing decision tables')
 check('data:image' not in source,'Use local attributed images, not embedded base64')
+for entry,destination in [('index.html','docs/'),('semeval2024/index.html','../docs/semeval2024/')]:
+    text=(ROOT/entry).read_text()
+    check('location.replace(destination.href)' in text and destination in text,f'{entry}: missing root Pages route')
 if errors:
     print('\n'.join(errors));raise SystemExit(1)
 print(f'PASS: 10 tasks; 20 top-solution papers; 13 attributed figures; 40 proposed stages; {len(code)} syntax-checked Python blocks; README and section navigation.')

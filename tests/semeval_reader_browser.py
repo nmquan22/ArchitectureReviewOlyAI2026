@@ -9,9 +9,10 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'outputs/site-qa';OUT.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
-server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT/'docs')))
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
 threading.Thread(target=server.serve_forever,daemon=True).start()
-base=f'http://127.0.0.1:{server.server_port}/'
+root_base=f'http://127.0.0.1:{server.server_port}/'
+base=root_base+'docs/'
 checks=[]
 try:
     with sync_playwright() as pw:
@@ -22,7 +23,8 @@ try:
         context=browser.new_context(viewport={'width':1440,'height':1000},permissions=['clipboard-read','clipboard-write'])
         page=context.new_page();errors=[]
         page.on('pageerror',lambda e:errors.append(str(e)))
-        page.goto(base,wait_until='networkidle')
+        page.goto(root_base,wait_until='networkidle')
+        page.wait_for_url('**/docs/')
         assert page.locator('h1').inner_text()=='Architecture Review — Olympic AI 2026'
         assert page.locator('.readme-index').get_by_text('NLP —32 chủ đề',exact=True).count()==1
         page.screenshot(path=str(OUT/'study-desktop.png'))
@@ -34,7 +36,7 @@ try:
         page.locator('article img').evaluate_all("images=>images.forEach(img=>img.loading='eager')")
         page.wait_for_function("[...document.querySelectorAll('article img')].every(i=>i.complete && i.naturalWidth>0)")
         assert page.locator('article img').count()==13
-        checks+=['README rendered as study view','Study -> SemEval tab navigation','10 tasks / 40 stages / 13 code blocks','13 images loaded']
+        checks+=['Root Pages route -> README study view','Study -> SemEval tab navigation','10 tasks / 40 stages / 13 code blocks','13 images loaded']
         page.screenshot(path=str(OUT/'semeval-desktop.png'))
         search=page.locator('#semeval-search')
         def results(q):
@@ -99,6 +101,10 @@ try:
             page.goto(base,wait_until='networkidle')
             assert not page.evaluate('document.documentElement.scrollWidth > innerWidth'),f'README overflow at {width}'
         checks.append('390 / 768 / 1440 responsive layout, mobile menu and shortcuts')
+        page.goto(root_base+'semeval2024/?review=qa#task-8',wait_until='networkidle')
+        page.wait_for_url('**/docs/semeval2024/?review=qa#task-8')
+        assert page.locator('#task-8').count()==1
+        checks.append('Public SemEval alias preserves query and task anchor')
         assert not errors, errors
         browser.close()
     report={'passed':True,'browser':'Chromium','checks':checks,'page_errors':errors,'scope':'Reader/navigation/layout only; no model training or paper-score reproduction.'}

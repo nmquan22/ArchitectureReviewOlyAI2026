@@ -18,7 +18,7 @@ jobs:
       - run: python scripts/build_site.py
       - run: python scripts/validate_repo.py
       - run: python scripts/validate_semeval2024.py
-      - run: git diff --exit-code -- docs SOURCES.md
+      - run: git diff --exit-code -- docs SOURCES.md index.html semeval2024
   examples:
     runs-on: ubuntu-latest
     strategy:

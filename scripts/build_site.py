@@ -150,6 +150,19 @@ readme_toc='<aside class="page-toc"><div>TRONG README</div>'+readme_md.toc+'</as
 
 from build_semeval2024 import build as build_semeval2024
 build_semeval2024(ROOT)
+
+# Pages can publish either main:/ or main:/docs. Keep the advertised URLs
+# working in the repository-root configuration without duplicating the reader.
+def root_entrypoint(target, destination, title):
+    target.parent.mkdir(parents=True,exist_ok=True)
+    target.write_text(f'''<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)} · Architecture Review</title>
+<script>const destination=new URL({json.dumps(destination)},location.href);destination.search=location.search;destination.hash=location.hash;location.replace(destination.href);</script>
+<meta http-equiv="refresh" content="0; url={html.escape(destination,quote=True)}"></head>
+<body style="font-family:system-ui,sans-serif;max-width:720px;margin:10vh auto;padding:24px;line-height:1.8"><h1>{html.escape(title)}</h1><p><a href="{html.escape(destination,quote=True)}">Mở bài đọc đầy đủ →</a></p></body></html>''')
+
+root_entrypoint(ROOT/'index.html','docs/','Ôn tập Olympic AI')
+root_entrypoint(ROOT/'semeval2024/index.html','../docs/semeval2024/','SemEval 2024')
 search=[]
 for i in ITEMS:
     text=(ROOT/i['path']).read_text()
