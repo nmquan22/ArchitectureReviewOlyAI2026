@@ -4,9 +4,11 @@ Bộ ôn Vision và NLP bằng tiếng Việt cho Nguyễn Minh Quân: **64 chư
 
 [Đọc website](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [Nguồn nghiên cứu](SOURCES.md) · [Kết quả kiểm tra](VALIDATION.md)
 
-**GitHub Pages:** [Ôn tập — README hiện tại](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [SemEval 2024 — đọc toàn bộ review](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2024/)
+**GitHub Pages:** [Ôn tập — README hiện tại](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [SemEval 2024](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2024/) · [SemEval 2025](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2025/) · [SemEval 2026](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2026/)
 
-Thanh điều hướng trên website chuyển giữa **Ôn tập** và **SemEval 2024**. Phần SemEval có 10 task, winner/runner-up theo đúng track, 13 hình từ paper có thể phóng to, kiến trúc nâng từng bước, các experiment đã báo cáo, code từng block và bảng quyết định khi nào đổi hướng. [Nguồn Markdown](content/semeval2024/README.md). Điểm paper và ablation tự đề xuất được ghi riêng.
+Bản **SemEval 2024** có 10 task, winner/runner-up theo đúng track, 13 hình từ paper có thể phóng to, kiến trúc nâng từng bước, các experiment đã báo cáo, code từng block và bảng quyết định khi nào đổi hướng. [Nguồn Markdown](content/semeval2024/README.md). Điểm paper và ablation tự đề xuất được ghi riêng.
+
+Thanh điều hướng đã thêm **SemEval 2025** và **SemEval 2026**: đọc đủ 11 và 13 task, đối chiếu 48 system papers, 24 hình/bảng gốc, 24 block cơ chế và 96 bậc kiến trúc tự đề xuất. Mỗi task có experiments, điều kiện đổi hướng và nguồn chính thức; best-paper awards, leaderboard, các đội đồng hạng và trường hợp thiếu system paper được phân biệt rõ. [Nguồn 2025](content/semeval2025/README.md) · [Nguồn 2026](content/semeval2026/README.md).
 
 Mỗi chương: bài toán và tensor contract → baseline → điểm yếu → động cơ nâng cấp → kiến trúc → loss/decoding/metric → code → ablation5h → failure modes → câu tự kiểm tra → nguồn chính thức.
 

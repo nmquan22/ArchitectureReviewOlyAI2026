@@ -28,7 +28,9 @@
   const dialog=$('#figure-dialog');let opener=null;
   function openFigure(img){
     opener=img;$('#expanded-figure').src=img.src;$('#expanded-figure').alt=img.alt;
-    $('#expanded-caption').textContent=img.closest('figure')?.querySelector('figcaption')?.textContent||img.alt;
+    const caption=img.closest('figure')?.querySelector('figcaption')?.cloneNode(true);
+    caption?.querySelector('.figure-hint')?.remove();
+    $('#expanded-caption').textContent=caption?.textContent.trim()||img.alt;
     dialog.showModal();
   }
   $$('article figure img').forEach(img=>{

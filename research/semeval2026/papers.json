@@ -1,0 +1,197 @@
+[
+  {
+    "id": "2026.semeval-1.110",
+    "title": "BAHAHA at SemEval-2026 Task 1: Multi-Style Humor Generation via Comedian-Inspired Prompting and LLM Self-Assessment",
+    "url": "https://aclanthology.org/2026.semeval-1.110/"
+  },
+  {
+    "id": "2026.semeval-1.120",
+    "title": "PolDeck at SemEval-2026 Task 9: Multilingual Online Polarization Detection via Hybrid Model Ensembling and Data Augmentation",
+    "url": "https://aclanthology.org/2026.semeval-1.120/"
+  },
+  {
+    "id": "2026.semeval-1.128",
+    "title": "NJUSTKMG at SemEval 2026 Task 10 PsyCoMark—Subtask 2:Conspiracy Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.128/"
+  },
+  {
+    "id": "2026.semeval-1.137",
+    "title": "YoungDSMLKZ at SemEval-2026 Task 13: MIL-UniXcoder with Meta-Stacking and Handcrafted Features for AI-Generated Code Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.137/"
+  },
+  {
+    "id": "2026.semeval-1.139",
+    "title": "HABIB_TAZ at SemEval-2026 Task 11: Disentangling Formal Logic from Content via Synthetic Training and Multi-Objective Optimization",
+    "url": "https://aclanthology.org/2026.semeval-1.139/"
+  },
+  {
+    "id": "2026.semeval-1.147",
+    "title": "FactUEP at SemEval-2026 Task 4: Structured Narrative Similarity Scoring with Aspect Decomposition and Weak-Signal Gating",
+    "url": "https://aclanthology.org/2026.semeval-1.147/"
+  },
+  {
+    "id": "2026.semeval-1.15",
+    "title": "lmfaoooo at SemEval-2026 Task 1: Humor Is an Audience. Preference Modeling for Constrained Humor Generation",
+    "url": "https://aclanthology.org/2026.semeval-1.15/"
+  },
+  {
+    "id": "2026.semeval-1.175",
+    "title": "AILS-NTUA at SemEval-2026 Task 8: Query Diversity via Nested Reciprocal Rank Fusion and Evidence-Guided Agentic Generation for Multi-Turn RAG",
+    "url": "https://aclanthology.org/2026.semeval-1.175/"
+  },
+  {
+    "id": "2026.semeval-1.202",
+    "title": "AsymVerify at SemEval-2026 Task 6: Asymmetric Confidence-Gated Verification for Political Evasion Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.202/"
+  },
+  {
+    "id": "2026.semeval-1.206",
+    "title": "TeleAI at SemEval-2026 Task 6: A Confidence-Aware Multi-Stage Reasoning Framework with Chain-of-Thought",
+    "url": "https://aclanthology.org/2026.semeval-1.206/"
+  },
+  {
+    "id": "2026.semeval-1.211",
+    "title": "UTokyo Tsuruoka Lab at SemEval-2026 Task 9: Efficient Single Forward Pass Inference for Multi-Label Polarization Classification",
+    "url": "https://aclanthology.org/2026.semeval-1.211/"
+  },
+  {
+    "id": "2026.semeval-1.216",
+    "title": "RaguTeam at SemEval-2026 Task 8: Meno and Friends in a Judge-Orchestrated LLM Ensemble for Faithful Multi-Turn Response Generation",
+    "url": "https://aclanthology.org/2026.semeval-1.216/"
+  },
+  {
+    "id": "2026.semeval-1.219",
+    "title": "Takoyaki at SemEval-2026 Task 3: Ensembling LLM Predictions using Demonstration Retrieval for Dimensional Aspect-based Sentiment Analysis",
+    "url": "https://aclanthology.org/2026.semeval-1.219/"
+  },
+  {
+    "id": "2026.semeval-1.228",
+    "title": "d-itlab at SemEval-2026 Task 12: Per-Option Surprisal and Multi-Stage Gating for Precision-Oriented Causal Reasoning",
+    "url": "https://aclanthology.org/2026.semeval-1.228/"
+  },
+  {
+    "id": "2026.semeval-1.246",
+    "title": "SRCB at SemEval-2026 Task 5 A Multi-Target Finetuning Framework for Large Language Models with Joint Regression and Text Generation",
+    "url": "https://aclanthology.org/2026.semeval-1.246/"
+  },
+  {
+    "id": "2026.semeval-1.252",
+    "title": "AILS-NTUA at SemEval-2026 Task 12: Graph-Based Retrieval and Reflective Prompting for Abductive Event Reasoning",
+    "url": "https://aclanthology.org/2026.semeval-1.252/"
+  },
+  {
+    "id": "2026.semeval-1.290",
+    "title": "COGNAC at SemEval-2026 Task 4: Evaluating Narrative Components with LLMs for Hard Story Similarity Cases",
+    "url": "https://aclanthology.org/2026.semeval-1.290/"
+  },
+  {
+    "id": "2026.semeval-1.340",
+    "title": "UAlberta at SemEval-2026 Task 5: Disambiguating Stories via Task Decomposition",
+    "url": "https://aclanthology.org/2026.semeval-1.340/"
+  },
+  {
+    "id": "2026.semeval-1.38",
+    "title": "TeleAI at SemEval-2026 Task 13: Data-Centric Full-Parameter Fine-Tuning with Multi-Level Ensembling for Generated Code Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.38/"
+  },
+  {
+    "id": "2026.semeval-1.399",
+    "title": "uir-cis-7 at SemEval-2026 Task 7: Zero-Shot Chain-of-Thought Reasoning for Cross-Cultural Daily Knowledge",
+    "url": "https://aclanthology.org/2026.semeval-1.399/"
+  },
+  {
+    "id": "2026.semeval-1.40",
+    "title": "YNU-HPCC at SemEval-2026 Task 11: Mitigating Content Effects in Syllogistic Reasoning with Qwen2-1.5B-Instruct and XLM-RoBERTa-Large for English and Multilingual TasksMultilingual Tasks",
+    "url": "https://aclanthology.org/2026.semeval-1.40/"
+  },
+  {
+    "id": "2026.semeval-1.429",
+    "title": "SemEval-2026 Task 4: Narrative Story Similarity and Narrative Representation Learning",
+    "url": "https://aclanthology.org/2026.semeval-1.429/"
+  },
+  {
+    "id": "2026.semeval-1.438",
+    "title": "GUIR at SemEval-2026 Task 7: Probing Cultural Knowledge in LLMs via Multi-Agent Debate",
+    "url": "https://aclanthology.org/2026.semeval-1.438/"
+  },
+  {
+    "id": "2026.semeval-1.444",
+    "title": "SemEval-2026 Task 10: PsyCoMark – Psycholinguistic Conspiracy Marker Extraction and Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.444/"
+  },
+  {
+    "id": "2026.semeval-1.445",
+    "title": "SemEval-2026 Task 13: Detecting Machine-Generated Code with Multiple Programming Languages, Generators, and Application Scenarios",
+    "url": "https://aclanthology.org/2026.semeval-1.445/"
+  },
+  {
+    "id": "2026.semeval-1.446",
+    "title": "SemEval-2026 Task 12: Abductive Event Reasoning: Towards Real-World Event Causal Inference for Large Language Models",
+    "url": "https://aclanthology.org/2026.semeval-1.446/"
+  },
+  {
+    "id": "2026.semeval-1.447",
+    "title": "SemEval-2026 Task 8: MTRAGEval: Evaluating Multi-Turn RAG Conversations",
+    "url": "https://aclanthology.org/2026.semeval-1.447/"
+  },
+  {
+    "id": "2026.semeval-1.448",
+    "title": "SemEval-2026 Task 5: Rating Plausibility of Word Senses in Ambiguous Stories through Narrative Understanding",
+    "url": "https://aclanthology.org/2026.semeval-1.448/"
+  },
+  {
+    "id": "2026.semeval-1.449",
+    "title": "SemEval-2026 Task 6: CLARITY – Unmasking Political Question Evasions",
+    "url": "https://aclanthology.org/2026.semeval-1.449/"
+  },
+  {
+    "id": "2026.semeval-1.450",
+    "title": "SemEval-2026 Task 11: Disentangling Content and Formal Reasoning in Large Language Models",
+    "url": "https://aclanthology.org/2026.semeval-1.450/"
+  },
+  {
+    "id": "2026.semeval-1.451",
+    "title": "SemEval-2026 Task 2: Predicting Variation in Emotional Valence and Arousal over Time from Ecological Essays",
+    "url": "https://aclanthology.org/2026.semeval-1.451/"
+  },
+  {
+    "id": "2026.semeval-1.452",
+    "title": "SemEval-2026 Task 3: Dimensional Aspect-Based Sentiment Analysis (DimABSA)",
+    "url": "https://aclanthology.org/2026.semeval-1.452/"
+  },
+  {
+    "id": "2026.semeval-1.453",
+    "title": "SemEval-2026 Task 9: Detecting Multilingual, Multicultural and Multievent Online Polarization",
+    "url": "https://aclanthology.org/2026.semeval-1.453/"
+  },
+  {
+    "id": "2026.semeval-1.454",
+    "title": "SemEval-2026 Task 1: MWAHAHA, Models Write Automatic Humor And Humans Annotate",
+    "url": "https://aclanthology.org/2026.semeval-1.454/"
+  },
+  {
+    "id": "2026.semeval-1.455",
+    "title": "SemEval-2026 Task 7: Everyday Knowledge Across Diverse Languages and Cultures",
+    "url": "https://aclanthology.org/2026.semeval-1.455/"
+  },
+  {
+    "id": "2026.semeval-1.56",
+    "title": "NLPGroup8 at SemEval-2026 Task 2: Diverse Ensembles and Hierarchical Transformers for Emotional State Prediction",
+    "url": "https://aclanthology.org/2026.semeval-1.56/"
+  },
+  {
+    "id": "2026.semeval-1.6",
+    "title": "nchellwig at SemEval-2026 Task 3: Self-Consistent Structured Generation (SCSG) for Dimensional Aspect-Based Sentiment Analysis using Large Language Models",
+    "url": "https://aclanthology.org/2026.semeval-1.6/"
+  },
+  {
+    "id": "2026.semeval-1.64",
+    "title": "mdok-style at SemEval-2026 Task 10: Finetuning LLMs for Conspiracy Detection",
+    "url": "https://aclanthology.org/2026.semeval-1.64/"
+  },
+  {
+    "id": "2026.semeval-1.87",
+    "title": "UAlberta at SemEval-2026 Task 2: Temporal Fusion Models for Predicting Affect Over Time",
+    "url": "https://aclanthology.org/2026.semeval-1.87/"
+  }
+]

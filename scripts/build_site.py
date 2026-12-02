@@ -132,7 +132,8 @@ def readme_link(url):
     clean=url.split('#',1)[0]
     if clean.startswith('docs/'):
         return url[5:]
-    if clean=='content/semeval2024/README.md':return 'semeval2024/index.html'
+    match=re.fullmatch(r'content/semeval(202[456])/README.md',clean)
+    if match:return f'semeval{match[1]}/index.html'
     if clean=='content/cvv2/README.md' or clean=='content/nlpv2/README.md':return 'v2/index.html'
     for item in ITEMS:
         if clean==item['path']:return href(item)
@@ -148,8 +149,9 @@ readme_intro='<div class="readme-intro"><p><strong>Ôn tập</strong> · Nội d
 readme_toc='<aside class="page-toc"><div>TRONG README</div>'+readme_md.toc+'</aside>'
 (OUT/'index.html').write_text(layout('Ôn tập · README',readme_intro+'<article class="readme-index">'+readme_html+'</article>',toc=readme_toc))
 
-from build_semeval2024 import build as build_semeval2024
-build_semeval2024(ROOT)
+from build_semeval import build as build_semeval
+for edition_year in [2024,2025,2026]:
+    build_semeval(ROOT,edition_year)
 
 # Pages can publish either main:/ or main:/docs. Keep the advertised URLs
 # working in the repository-root configuration without duplicating the reader.
@@ -162,7 +164,8 @@ def root_entrypoint(target, destination, title):
 <body style="font-family:system-ui,sans-serif;max-width:720px;margin:10vh auto;padding:24px;line-height:1.8"><h1>{html.escape(title)}</h1><p><a href="{html.escape(destination,quote=True)}">Mở bài đọc đầy đủ →</a></p></body></html>''')
 
 root_entrypoint(ROOT/'index.html','docs/','Ôn tập Olympic AI')
-root_entrypoint(ROOT/'semeval2024/index.html','../docs/semeval2024/','SemEval 2024')
+for edition_year in [2024,2025,2026]:
+    root_entrypoint(ROOT/f'semeval{edition_year}/index.html',f'../docs/semeval{edition_year}/',f'SemEval {edition_year}')
 search=[]
 for i in ITEMS:
     text=(ROOT/i['path']).read_text()

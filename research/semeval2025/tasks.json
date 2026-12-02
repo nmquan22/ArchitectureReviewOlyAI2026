@@ -1,0 +1,629 @@
+[
+  {
+    "number": 1,
+    "short_title": "Multimodal idioms",
+    "focus": "CLIP · semantic fusion · bias correction",
+    "contract": "Câu chứa noun compound + các ảnh ứng viên → xếp hạng ảnh; Subtask B còn cần dự đoán ảnh kế tiếp và nghĩa literal/idiomatic.",
+    "example": "“spill the beans” trong ngữ cảnh tiết lộ bí mật: chọn ảnh đúng nghĩa của cả câu, không chọn chỉ vì có hạt đậu.",
+    "stages": [
+      [
+        "Random / text-only",
+        "từ khóa hoặc random rank",
+        "Định lượng bias vị trí và bias literal trước."
+      ],
+      [
+        "Bi-encoder",
+        "text vector × image vector → cosine",
+        "Trong luật scratch, train encoder nhỏ trên dữ liệu được phép; nếu cho pretrained, CLIP là đối chiếu riêng."
+      ],
+      [
+        "Candidate interaction",
+        "[text, image, difference, product] → MLP",
+        "Thêm tương tác sau khi embedding đã có tín hiệu."
+      ],
+      [
+        "Meaning-aware reranking",
+        "literal/idiomatic → captions → rerank/vote",
+        "Chỉ dùng VLM/API nếu luật và ngân sách cho phép."
+      ]
+    ],
+    "decisions": [
+      [
+        "Test nhỏ tăng, extended không tăng",
+        "Dừng tuning theo một leaderboard; đánh giá theo compound",
+        "Giữ split và ảnh candidate cố định."
+      ],
+      [
+        "Đoán idiomatic quá nhiều",
+        "Cân bằng literal; hard-negative và ví dụ literal",
+        "Không đổi nhãn do synonym/translation làm mất thành ngữ."
+      ],
+      [
+        "CoT tệ hơn zero-shot",
+        "Bỏ stage làm mất visual detail",
+        "So cùng backbone, cùng số lần gọi."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.161",
+      "2025.semeval-1.159"
+    ],
+    "overview_id": "2025.semeval-1.330",
+    "track": "A / English / text + images / official test",
+    "winner": "PALI-NLP: 0.93; DCG 3.52",
+    "runner": "dutir914: 0.93; DCG 3.46",
+    "ranking_caveat": "Hai đội hòa Top-1 nhưng DCG khác nhau. Extended evaluation là một tập khác: PALI 0.83, dutir914 0.79. Không dùng kết quả Portuguese để xếp English.",
+    "experiment_count": 3,
+    "code_title": "AdMIRe — nghĩa thành ngữ và alignment ảnh–text"
+  },
+  {
+    "number": 2,
+    "short_title": "Entity-aware translation",
+    "focus": "SQLite · entity constraints · translation",
+    "contract": "Câu nguồn chứa named entity → câu dịch giữ đúng tên đã bản địa hóa trong 10 ngôn ngữ.",
+    "example": "Tên sách The Witches phải được dịch bằng tên xuất bản ở ngôn ngữ đích, không chỉ dịch từng từ “các phù thủy”.",
+    "stages": [
+      [
+        "Seq2seq cơ bản",
+        "BPE → encoder–decoder → beam",
+        "Đo BLEU/COMET và entity exactness riêng."
+      ],
+      [
+        "Glossary retrieval",
+        "mention → aliases → target names",
+        "Ưu tiên recall của entity trước reranker."
+      ],
+      [
+        "Entity-aware decoding",
+        "source + entity annotations → constrained decode",
+        "So soft bias với phrase constraints; giữ cùng beam budget."
+      ],
+      [
+        "Rerank và adaptation",
+        "contextual entity ranker + task fine-tuning",
+        "Chỉ nâng khi candidate recall đủ và lỗi nằm ở lựa chọn entity."
+      ]
+    ],
+    "decisions": [
+      [
+        "Tên đúng không nằm trong top-k",
+        "Sửa alias/normalization/retrieval",
+        "Không tăng decoder để sửa lỗi coverage."
+      ],
+      [
+        "Thêm nhiều tên làm điểm giảm",
+        "Giảm k; rerank hoặc đánh dấu một entity rõ ràng",
+        "Theo dõi COMET cùng M-ETA."
+      ],
+      [
+        "Entity exactness tăng nhưng câu xấu hơn",
+        "Giảm strength constraints; kiểm tra token prefix",
+        "Không chọn checkpoint chỉ bằng entity score."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.117",
+      "2025.semeval-1.268"
+    ],
+    "overview_id": "2025.semeval-1.326",
+    "track": "Hai chế độ riêng: có gold entity information và end-to-end không gold",
+    "winner": "Gold: Pingan 91.8; no-gold: SALT Full 83.6",
+    "runner": "Gold: Pingan variant 91.7; no-gold: SALT MT 80.4",
+    "ranking_caveat": "Hai dòng đầu của mỗi chế độ có thể là hai hệ thống cùng một đội. Không dựng một runner-up khác đội: DeerLu đứng #3 gold (91.7), FII-UAIC-SAI #3 no-gold (78.2). SALT paper báo 84.22 cho một reranker experiment; overview official ghi 83.6 cho full pipeline.",
+    "experiment_count": 3,
+    "code_title": "EA-MT — entity retrieval có thể đáng tiền hơn model lớn"
+  },
+  {
+    "number": 3,
+    "short_title": "Hallucination spans",
+    "focus": "Evidence retrieval · verification · char offsets",
+    "contract": "Question + output LLM → các character spans hallucination và confidence trong 14 ngôn ngữ; metric IoU và Spearman.",
+    "example": "Nếu chỉ năm “2018” trong một câu sai, không mặc định đánh dấu toàn bộ câu hay toàn bộ câu trả lời.",
+    "stages": [
+      [
+        "Character baseline",
+        "mark-none / sentence flags → char mask",
+        "Kiểm tra scorer và convention empty spans."
+      ],
+      [
+        "Sequence tagger",
+        "BPE/char → BiLSTM → token head",
+        "Map subword scores về character offsets."
+      ],
+      [
+        "Evidence-conditioned",
+        "retrieve evidence → cross-encoder/tagger",
+        "Đo retrieval coverage trước khi blame tagger."
+      ],
+      [
+        "Verification ensemble",
+        "span candidates → independent checks → calibration",
+        "Mỗi verifier phải thêm thông tin, không chỉ lặp cùng prompt."
+      ]
+    ],
+    "decisions": [
+      [
+        "Corr tốt nhưng IoU kém",
+        "Tune threshold/offset alignment trên dev",
+        "Phân biệt ranking score với binary span selection."
+      ],
+      [
+        "Retrieval không giúp",
+        "Đọc evidence sai và question decomposition",
+        "Đừng tăng số web results mù quáng."
+      ],
+      [
+        "Fact verdict đúng nhưng span sai",
+        "Đổi fact-to-span sang extraction/alignment",
+        "Kiểm tra chuỗi gốc, half-open offsets, UTF-8 vs Python indices."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.131",
+      "2025.semeval-1.257"
+    ],
+    "overview_id": "2025.semeval-1.322",
+    "track": "Arabic / official IoU ranking",
+    "winner": "MSA: 0.6700",
+    "runner": "UCSC: 0.6594",
+    "ranking_caveat": "Bảng overview Table 9 theo IoU, không lấy thứ hạng Corr thay thế. UCSC là đội đối chiếu rất mạnh trên nhiều ngôn ngữ, nhưng không phải #1 Arabic. Các table trong system paper có thể làm tròn hoặc dùng run khác.",
+    "experiment_count": 3,
+    "code_title": "Mu-SHROOM — hallucination là bài span và offset"
+  },
+  {
+    "number": 4,
+    "short_title": "LLM unlearning",
+    "focus": "Forget chunks · retain sampling · model merging",
+    "contract": "Checkpoint đã học + forget/retain sets → checkpoint mới: giảm nhớ thông tin cần quên nhưng giữ tri thức và chống membership inference.",
+    "example": "Quên một biography tổng hợp không đồng nghĩa cho model mất khả năng trả lời các biography không thuộc forget set.",
+    "stages": [
+      [
+        "Đo trước khi sửa",
+        "original checkpoint → forget/retain/MIA scores",
+        "Đảm bảo model thực sự biết nội dung cần quên."
+      ],
+      [
+        "Gradient baseline",
+        "retain CE − λ forget CE",
+        "Kiểm tra collapse và tác động ngoài forget set."
+      ],
+      [
+        "Chunked adaptation",
+        "forget partitions + cyclic retain → PEFT",
+        "Giữ update budget để so lịch train."
+      ],
+      [
+        "Complementary merge",
+        "under-forget + over-forget → merge",
+        "Chỉ merge khi hai trajectory cho lỗi bổ sung."
+      ]
+    ],
+    "decisions": [
+      [
+        "Forget tốt, retain rơi mạnh",
+        "Giảm learning rate/λ; tăng retain ratio; dừng sớm",
+        "Đừng tối ưu riêng regurgitation."
+      ],
+      [
+        "MIA tốt nhưng vẫn trả lời đúng forget facts",
+        "Bổ sung QA probes và semantic checks",
+        "MIA không chứng nhận xóa tri thức."
+      ],
+      [
+        "Merge tăng dev nhưng bất ổn",
+        "So nhiều seed và layer/vector choices",
+        "Hai model phải cùng initialization/schema."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.184",
+      "2025.semeval-1.79"
+    ],
+    "overview_id": "2025.semeval-1.329",
+    "track": "7B model / official final score",
+    "winner": "AILS-NTUA: 0.706",
+    "runner": "ZJUKLAB: 0.487",
+    "ranking_caveat": "Task Aggregate riêng của ZJUKLAB là 0.944, cao hơn AILS 0.827, nhưng MIA score và final score thấp hơn. 1B là bảng khác: runner-up SHA256 0.652.",
+    "experiment_count": 3,
+    "code_title": "Unlearning — quên đúng phần mà vẫn giữ năng lực"
+  },
+  {
+    "number": 5,
+    "short_title": "Extreme subject tagging",
+    "focus": "XMTC · bilingual fusion · top-k retrieval",
+    "contract": "Bibliographic title/description tiếng Anh/Đức → top-k GND subject IDs trong vocabulary lớn.",
+    "example": "Một record về machine translation có thể đồng thời mang nhiều subject; các alias Anh/Đức phải về cùng GND ID.",
+    "stages": [
+      [
+        "Lexical retrieval",
+        "TF-IDF title/description → subject neighbors",
+        "Một baseline nhanh để phát hiện sai mapping ID."
+      ],
+      [
+        "Trainable bi-encoder",
+        "record encoder × label encoder",
+        "Sample negatives và theo dõi rare labels."
+      ],
+      [
+        "Rerank candidates",
+        "top-N IDs → cross-encoder / candidate head",
+        "Coverage là ceiling của reranker."
+      ],
+      [
+        "Bilingual fusion",
+        "German + English branches → calibrated union",
+        "Chỉ thêm synthetic records sau khi kiểm tra label noise."
+      ]
+    ],
+    "decisions": [
+      [
+        "Gold không có trong top-N",
+        "Tăng coverage/cải thiện label descriptions",
+        "Không chỉ thêm depth vào reranker."
+      ],
+      [
+        "Mô hình sinh label ngoài taxonomy",
+        "Constrain bằng IDs/candidate list",
+        "Giữ bảng alias–ID nhất quán."
+      ],
+      [
+        "Fusion kém single",
+        "Calibrate weights, kiểm tra missing branch",
+        "So precision ở k nhỏ với recall ở k lớn."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.315",
+      "2025.semeval-1.52"
+    ],
+    "overview_id": "2025.semeval-1.328",
+    "track": "Quantitative / all-subjects / overall recall@k",
+    "winner": "Annif: 0.63 (overview làm tròn)",
+    "runner": "DUTIR831: 0.60 (overview làm tròn)",
+    "ranking_caveat": "tib-core là bảng khác: RUC Team #1, Annif #2. Qualitative evaluation cũng khác: DNB-AI #1, Annif #4. Không gọi một đội thắng mọi tiêu chí.",
+    "experiment_count": 3,
+    "code_title": "Subject indexing — nhãn lớn cần retrieval và fusion có cấu trúc"
+  },
+  {
+    "number": 6,
+    "short_title": "Promise verification",
+    "focus": "Multi-task heads · augmentation quality · missing labels",
+    "contract": "Đoạn ESG → promise, evidence, clarity và verification timing; mỗi ngôn ngữ/split có label schema cần đọc riêng.",
+    "example": "“Chúng tôi hướng tới giảm phát thải” là lời hứa; một con số đã đạt không tự chứng minh lời hứa tương lai đã hoàn thành.",
+    "stages": [
+      [
+        "Lexical classifier",
+        "TF-IDF → SVM/LR, từng subtask",
+        "Đo bốn score riêng; baseline có thể rất sát top."
+      ],
+      [
+        "Shared BiLSTM",
+        "embedding → BiLSTM → 4 heads",
+        "Chia sẻ representation nhưng giữ label mapping riêng."
+      ],
+      [
+        "Targeted augmentation",
+        "minority errors → verified paraphrases",
+        "Audit một mẫu trước khi tăng số synthetic."
+      ],
+      [
+        "Consistency + ensemble",
+        "paired edits / 2 seeds → calibrated fusion",
+        "Chỉ thêm khi gain vượt seed/API variation."
+      ]
+    ],
+    "decisions": [
+      [
+        "Overall không tăng dù promise tốt",
+        "Đọc clarity/timing và label imbalance",
+        "Không chỉ nhìn một binary F1."
+      ],
+      [
+        "Paraphrase làm điểm giảm",
+        "Đọc tay các trường hợp đổi modality/time",
+        "Giảm noise trước khi tăng model."
+      ],
+      [
+        "Baseline ngang winner",
+        "Giữ baseline và chạy nhiều seed",
+        "Không gọi chênh 0.001 là tiến bộ chắc chắn."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.252",
+      "2025.semeval-1.225"
+    ],
+    "overview_id": "2025.semeval-1.321",
+    "track": "English / overall score recalculated in overview",
+    "winner": "CSCU: 0.678",
+    "runner": "Oath: 0.661",
+    "ranking_caveat": "Baseline official đạt 0.677, gần như winner. CYUT 0.649 theo bảng tổng hợp; không dùng tuyên bố #1 public English của system paper để thay thứ hạng recalculated. Đây là leaderboard các đội, không phải baseline bị loại khỏi so sánh chất lượng.",
+    "experiment_count": 3,
+    "code_title": "PromiseEval — augmentation có thể đổi cả nhãn"
+  },
+  {
+    "number": 7,
+    "short_title": "Fact-checked claim retrieval",
+    "focus": "Dense retrieval · hard negatives · RRF",
+    "contract": "Social-media post → top-10 fact-checked claim IDs; monolingual hoặc crosslingual, chấm success@10.",
+    "example": "Bài đăng tiếng Việt và fact-check tiếng Anh có thể nói cùng sự kiện nhưng dùng từ hoàn toàn khác.",
+    "stages": [
+      [
+        "BM25 / TF-IDF",
+        "query → lexical top-10",
+        "Chạy nhanh, đo exact/near-duplicate leakage."
+      ],
+      [
+        "Bi-encoder",
+        "shared encoder → normalized dot product",
+        "Train contrastive với positive pairs đúng."
+      ],
+      [
+        "Hard negatives",
+        "mine confusable claims → contrastive retrain",
+        "Không mine lại false negatives chưa gán nhãn."
+      ],
+      [
+        "Query fusion + rerank",
+        "lexical + dense + rewritten queries → RRF → rerank",
+        "Chỉ rerank sau khi candidate recall đủ cao."
+      ]
+    ],
+    "decisions": [
+      [
+        "Gold ngoài top-N",
+        "Sửa retriever/translation/negative sampling",
+        "Reranker chưa phải nút thắt."
+      ],
+      [
+        "Reranker làm S@10 giảm",
+        "So domain, language và candidate distributions",
+        "Đừng mặc định pretrained reranker luôn tốt hơn cosine."
+      ],
+      [
+        "LoRA r64 không hơn r16",
+        "Giữ rank nhỏ và tăng batch hợp lệ",
+        "So cùng updates, negatives và seed."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.299",
+      "2025.semeval-1.77"
+    ],
+    "overview_id": "2025.semeval-1.323",
+    "track": "Official average success@10",
+    "winner": "PINGAN AI: mono 0.9601; cross 0.85875",
+    "runner": "PALI: mono 0.9472; cross 0.82675",
+    "ranking_caveat": "Overview không có system-paper citation cho hai đội đầu trong bảng này. Không bịa kiến trúc của họ: phân tích kỹ thuật dưới đây dùng TIFIN India (#3 mono) và RACAI (#4 mono/#3 cross), là các hệ thống mạnh có paper công khai.",
+    "experiment_count": 3,
+    "code_title": "Claim retrieval — phải biết ceiling của top-k trước rerank"
+  },
+  {
+    "number": 8,
+    "short_title": "Question answering on tables",
+    "focus": "Schema linking · program execution · repair",
+    "contract": "Câu hỏi + bảng → boolean, number, category hoặc list đúng type; DataBench và DataBench Lite là hai subtask.",
+    "example": "“Giá vé nhỏ nhất?” cần min trên đúng cột; “những hành khách dưới 30 tuổi” cần lọc và trả list tên đúng kiểu.",
+    "stages": [
+      [
+        "Typed oracle tests",
+        "schema + vài câu rule-based → đáp án",
+        "Test boolean, NaN, list, empty selection và duplicate rows."
+      ],
+      [
+        "Schema linking",
+        "query + column descriptions → column scores",
+        "Đo recall cột liên quan."
+      ],
+      [
+        "Executable parser",
+        "question → constrained SQL/program → execute",
+        "Tách accuracy parser với execution correctness."
+      ],
+      [
+        "Feedback repair / vote",
+        "runtime observations → bounded retry",
+        "Đặt giới hạn số vòng và lưu execution traces."
+      ]
+    ],
+    "decisions": [
+      [
+        "Code chạy nhưng answer sai",
+        "Đọc cột, filter, aggregation và type",
+        "Runtime success không phải semantic correctness."
+      ],
+      [
+        "Bảng dài vượt context",
+        "Schema + column retrieval trước",
+        "Không nhét toàn bộ bảng vào prompt."
+      ],
+      [
+        "Retry tốn nhiều mà không tăng điểm",
+        "Phân loại semantic vs runtime errors",
+        "Chỉ repair khi feedback chứa thông tin mới."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.240",
+      "2025.semeval-1.188"
+    ],
+    "overview_id": "2025.semeval-1.324",
+    "track": "DataBench / official overall systems",
+    "winner": "TeleAI: 95.02",
+    "runner": "AILS-NTUA proprietary: 89.85",
+    "ranking_caveat": "Overview có phân nhóm open/proprietary/small-open; AILS thắng nhóm proprietary, không phải toàn bảng. TeleAI paper Table 3 báo 93.87 cho một cấu hình majority-voting, khác official winner 95.02.",
+    "experiment_count": 3,
+    "code_title": "Tabular QA — schema tốt và thực thi đúng hơn đoán đáp án"
+  },
+  {
+    "number": 9,
+    "short_title": "Food hazard detection",
+    "focus": "Long tail · multi-task · hierarchy",
+    "contract": "Food incident text → hazard/product categories ở ST1, fine hazard/product labels ở ST2.",
+    "example": "“Phô mai bị thu hồi do Salmonella” cần phân biệt tên sản phẩm cụ thể với product category và hazard category.",
+    "stages": [
+      [
+        "TF-IDF + linear",
+        "incident → coarse hazard/product",
+        "Một baseline nhanh cho imbalance và noise."
+      ],
+      [
+        "Shared BiLSTM",
+        "text → encoder → 4 heads",
+        "Tách loss theo head, mask missing labels."
+      ],
+      [
+        "Hierarchy / reweight",
+        "fine logits + soft parent prior",
+        "Ablate từng cơ chế; không bật cùng focal, weights, oversampling."
+      ],
+      [
+        "Targeted data + fusion",
+        "rare-class augmentation + complementary seeds",
+        "Chọn weights trên validation sạch."
+      ]
+    ],
+    "decisions": [
+      [
+        "Micro tốt, macro kém",
+        "Đọc rare classes và support buckets",
+        "Kiểm tra class mapping, không chỉ tăng epochs."
+      ],
+      [
+        "Augmentation tăng dev bất thường",
+        "Kiểm tra near-duplicates xuyên split",
+        "Group trước khi augmentation."
+      ],
+      [
+        "Hierarchy kéo điểm xuống",
+        "Giảm soft-prior strength / bỏ hard mask",
+        "Đọc coarse errors lan sang fine."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.20",
+      "2025.semeval-1.112"
+    ],
+    "overview_id": "2025.semeval-1.325",
+    "track": "Subtask 1 / official score",
+    "winner": "Anastasia: 0.8223",
+    "runner": "MyMy: 0.8112",
+    "ranking_caveat": "ST2 winner là SRCB 0.5473; MyMy #2 0.5278. Không lấy winner ST1 thay cho ST2. Coarse/fine và các nhánh hazard/product có metric riêng.",
+    "experiment_count": 3,
+    "code_title": "Food hazards — long tail, hierarchy và ensemble bổ sung"
+  },
+  {
+    "number": 10,
+    "short_title": "Narratives and entity framing",
+    "focus": "Entity span · context selection · hierarchical labels",
+    "contract": "News article + entity → role labels (ST1); ST2 là narrative classification, ST3 là narrative extraction.",
+    "example": "Cùng một entity có thể được mô tả như protagonist trong bài này và antagonist trong bài khác; entity name đơn lẻ không đủ.",
+    "stages": [
+      [
+        "Entity window",
+        "vài câu quanh entity → classifier",
+        "Kiểm tra entity offset trước và sau BPE."
+      ],
+      [
+        "Target-aware BiLSTM",
+        "entity pooled vector + context → roles",
+        "Dùng BCE cho multi-label, không ép softmax một nhãn."
+      ],
+      [
+        "Context retrieval",
+        "entity query → relevant paragraphs → cross-attention",
+        "Đo evidence recall và truncation rate."
+      ],
+      [
+        "Hierarchy + cross-lingual",
+        "coarse/fine roles + translation/multilingual train",
+        "Giữ evaluation tách theo language và target entity."
+      ]
+    ],
+    "decisions": [
+      [
+        "Model đoán theo tên entity",
+        "Entity-disjoint split; anonymization ablation",
+        "Kiểm tra shortcuts tên/ngôn ngữ."
+      ],
+      [
+        "Bài dài làm điểm giảm",
+        "Đổi sang entity-centered windows",
+        "Đo evidence coverage, không chỉ length."
+      ],
+      [
+        "micro-F1 tăng, EMR giảm",
+        "Tune thresholds/cardinality trên validation",
+        "Đọc false-positive labels."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.25",
+      "2025.semeval-1.276"
+    ],
+    "overview_id": "2025.semeval-1.331",
+    "track": "ST1 / English / official exact match ratio",
+    "winner": "DUTIR: 0.413",
+    "runner": "PATeam: 0.383",
+    "ranking_caveat": "DUTIR paper dùng phần trăm: 41.28 và 38.30. Overview làm tròn thành .413/.383. Các ngôn ngữ khác có winner khác; ST2/ST3 không cùng target.",
+    "experiment_count": 3,
+    "code_title": "Narratives — entity-centered context tốt hơn toàn bài dài"
+  },
+  {
+    "number": 11,
+    "short_title": "Multilingual emotions",
+    "focus": "Independent labels · intensity regression · calibration",
+    "contract": "Text → nhiều emotion labels ở Track A/C; emotion intensity ở Track B, nhiều ngôn ngữ low-resource.",
+    "example": "Một câu có thể vừa joy vừa surprise; cường độ của chúng là số liên tục, không phải chọn một cảm xúc duy nhất.",
+    "stages": [
+      [
+        "Lexical multi-label",
+        "TF-IDF → independent LR heads",
+        "Majority/zero-label baseline và per-class support."
+      ],
+      [
+        "BiLSTM + attention",
+        "scratch embeddings → BiLSTM → sigmoid / VA head",
+        "Presence và intensity dùng loss khác nhau."
+      ],
+      [
+        "Label calibration",
+        "per-label thresholds / bounded regression",
+        "Tune trên held-out labels đủ support."
+      ],
+      [
+        "Complementary ensemble",
+        "BiLSTM + small Transformer / 2 seeds",
+        "Đo tương quan lỗi trước khi thêm model thứ ba."
+      ]
+    ],
+    "decisions": [
+      [
+        "Luôn dự đoán nhãn phổ biến",
+        "Class-wise PR/F1, thresholds, balancing",
+        "Không chỉ nhìn accuracy trên multi-label."
+      ],
+      [
+        "Dev ensemble kém single",
+        "So variance, calibration và lỗi bổ sung",
+        "Không chọn weights trực tiếp trên test."
+      ],
+      [
+        "Intensity loss giảm, Pearson không tăng",
+        "Chọn checkpoint theo metric đúng",
+        "Đọc ranking, scale và saturation theo từng emotion."
+      ]
+    ],
+    "paper_ids": [
+      "2025.semeval-1.150",
+      "2025.semeval-1.149"
+    ],
+    "overview_id": "2025.semeval-1.327",
+    "track": "English / Track B emotion intensity",
+    "winner": "PAI: 0.840",
+    "runner": "NYCU-NLP: 0.837",
+    "ranking_caveat": "Theo overview Table 3 (làm tròn). Với Track A, NYCU báo English macro-F1 0.8225, là metric khác; không ghép thành một bảng accuracy chung.",
+    "experiment_count": 3,
+    "code_title": "Emotion — multi-label, intensity và ensemble không cùng head"
+  }
+]

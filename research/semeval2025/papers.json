@@ -1,0 +1,167 @@
+[
+  {
+    "id": "2025.semeval-1.112",
+    "title": "MyMy at SemEval-2025 Task 9: A Robust Knowledge-Augmented Data Approach for Reliable Food Hazard Detection",
+    "url": "https://aclanthology.org/2025.semeval-1.112/"
+  },
+  {
+    "id": "2025.semeval-1.117",
+    "title": "SALT at SemEval-2025 Task 2: A SQL-based Approach for LLM-Free Entity-Aware-Translation",
+    "url": "https://aclanthology.org/2025.semeval-1.117/"
+  },
+  {
+    "id": "2025.semeval-1.131",
+    "title": "MSA at SemEval-2025 Task 3: High Quality Weak Labeling and LLM Ensemble Verification for Multilingual Hallucination Detection",
+    "url": "https://aclanthology.org/2025.semeval-1.131/"
+  },
+  {
+    "id": "2025.semeval-1.149",
+    "title": "NYCU-NLP at SemEval-2025 Task 11: Assembling Small Language Models for Multilabel Emotion Detection and Intensity Prediction",
+    "url": "https://aclanthology.org/2025.semeval-1.149/"
+  },
+  {
+    "id": "2025.semeval-1.150",
+    "title": "PAI at SemEval-2025 Task 11: A Large Language Model Ensemble Strategy for Text-Based Emotion Detection",
+    "url": "https://aclanthology.org/2025.semeval-1.150/"
+  },
+  {
+    "id": "2025.semeval-1.159",
+    "title": "dutir914 at SemEval-2025 Task 1: An integrated approach for Multimodal Idiomaticity Representations",
+    "url": "https://aclanthology.org/2025.semeval-1.159/"
+  },
+  {
+    "id": "2025.semeval-1.161",
+    "title": "PALI-NLP at SemEval 2025 Task 1: Multimodal Idiom Recognition and Alignment",
+    "url": "https://aclanthology.org/2025.semeval-1.161/"
+  },
+  {
+    "id": "2025.semeval-1.184",
+    "title": "AILS-NTUA at SemEval-2025 Task 4: Parameter-Efficient Unlearning for Large Language Models using Data Chunking",
+    "url": "https://aclanthology.org/2025.semeval-1.184/"
+  },
+  {
+    "id": "2025.semeval-1.188",
+    "title": "AILS-NTUA at SemEval-2025 Task 8: Language-to-Code prompting and Error Fixing for Tabular Question Answering",
+    "url": "https://aclanthology.org/2025.semeval-1.188/"
+  },
+  {
+    "id": "2025.semeval-1.20",
+    "title": "Anastasia at SemEval-2025 Task 9: Subtask 1, Ensemble Learning with Data Augmentation and Focal Loss for Food Risk Classification.",
+    "url": "https://aclanthology.org/2025.semeval-1.20/"
+  },
+  {
+    "id": "2025.semeval-1.225",
+    "title": "Oath Breakers at SemEval-2025 Task 06: PromiseEval",
+    "url": "https://aclanthology.org/2025.semeval-1.225/"
+  },
+  {
+    "id": "2025.semeval-1.240",
+    "title": "TeleAI at SemEval-2025 Task 8: Advancing Table Reasoning Framework with Large Language Models",
+    "url": "https://aclanthology.org/2025.semeval-1.240/"
+  },
+  {
+    "id": "2025.semeval-1.25",
+    "title": "DUTIR at SemEval-2025 Task 10: A Large Language Model-based Approach for Entity Framing in Online News",
+    "url": "https://aclanthology.org/2025.semeval-1.25/"
+  },
+  {
+    "id": "2025.semeval-1.252",
+    "title": "CSCU at SemEval-2025 Task 6: Enhancing Promise Verification with Paraphrase and Synthesis Augmentation: Effects on Model Performance",
+    "url": "https://aclanthology.org/2025.semeval-1.252/"
+  },
+  {
+    "id": "2025.semeval-1.257",
+    "title": "UCSC at SemEval-2025 Task 3: Context, Models and Prompt Optimization for Automated Hallucination Detection in LLM Output",
+    "url": "https://aclanthology.org/2025.semeval-1.257/"
+  },
+  {
+    "id": "2025.semeval-1.268",
+    "title": "pingan-team at SemEval-2025 Task 2: LoRA-Augmented Qwen2.5 with Wikidata-Driven Entity Translation",
+    "url": "https://aclanthology.org/2025.semeval-1.268/"
+  },
+  {
+    "id": "2025.semeval-1.276",
+    "title": "PATeam at SemEval-2025 Task 10: Two-stage News Analytical Framework: Target-oriented Semantic Segmentation and Sequence Generation LLMs for Cross-Lingual Entity and Narrative Analysis",
+    "url": "https://aclanthology.org/2025.semeval-1.276/"
+  },
+  {
+    "id": "2025.semeval-1.299",
+    "title": "TIFIN India at SemEval-2025: Harnessing Translation to Overcome Multilingual IR Challenges in Fact-Checked Claim Retrieval",
+    "url": "https://aclanthology.org/2025.semeval-1.299/"
+  },
+  {
+    "id": "2025.semeval-1.315",
+    "title": "Annif at SemEval-2025 Task 5: Traditional XMTC augmented by LLMs",
+    "url": "https://aclanthology.org/2025.semeval-1.315/"
+  },
+  {
+    "id": "2025.semeval-1.321",
+    "title": "SemEval-2025 Task 6: Multinational, Multilingual, Multi-Industry Promise Verification",
+    "url": "https://aclanthology.org/2025.semeval-1.321/"
+  },
+  {
+    "id": "2025.semeval-1.322",
+    "title": "SemEval-2025 Task 3: Mu-SHROOM, the Multilingual Shared-task on Hallucinations and Related Observable Overgeneration Mistakes",
+    "url": "https://aclanthology.org/2025.semeval-1.322/"
+  },
+  {
+    "id": "2025.semeval-1.323",
+    "title": "SemEval-2025 Task 7: Multilingual and Crosslingual Fact-Checked Claim Retrieval",
+    "url": "https://aclanthology.org/2025.semeval-1.323/"
+  },
+  {
+    "id": "2025.semeval-1.324",
+    "title": "SemEval-2025 Task 8: Question Answering over Tabular Data",
+    "url": "https://aclanthology.org/2025.semeval-1.324/"
+  },
+  {
+    "id": "2025.semeval-1.325",
+    "title": "SemEval-2025 Task 9: The Food Hazard Detection Challenge",
+    "url": "https://aclanthology.org/2025.semeval-1.325/"
+  },
+  {
+    "id": "2025.semeval-1.326",
+    "title": "SemEval-2025 Task 2: Entity-Aware Machine Translation",
+    "url": "https://aclanthology.org/2025.semeval-1.326/"
+  },
+  {
+    "id": "2025.semeval-1.327",
+    "title": "SemEval-2025 Task 11: Bridging the Gap in Text-Based Emotion Detection",
+    "url": "https://aclanthology.org/2025.semeval-1.327/"
+  },
+  {
+    "id": "2025.semeval-1.328",
+    "title": "SemEval-2025 Task 5: LLMs4Subjects - LLM-based Automated Subject Tagging for a National Technical Library’s Open-Access Catalog",
+    "url": "https://aclanthology.org/2025.semeval-1.328/"
+  },
+  {
+    "id": "2025.semeval-1.329",
+    "title": "SemEval-2025 Task 4: Unlearning sensitive content from Large Language Models",
+    "url": "https://aclanthology.org/2025.semeval-1.329/"
+  },
+  {
+    "id": "2025.semeval-1.330",
+    "title": "SemEval-2025 Task 1: AdMIRe - Advancing Multimodal Idiomaticity Representation",
+    "url": "https://aclanthology.org/2025.semeval-1.330/"
+  },
+  {
+    "id": "2025.semeval-1.331",
+    "title": "SemEval 2025 Task 10: Multilingual Characterization and Extraction of Narratives from Online News",
+    "url": "https://aclanthology.org/2025.semeval-1.331/"
+  },
+  {
+    "id": "2025.semeval-1.52",
+    "title": "DUTIR831 at SemEval-2025 Task 5: A Multi-Stage LLM Approach to GND Subject Assignment for TIBKAT Records",
+    "url": "https://aclanthology.org/2025.semeval-1.52/"
+  },
+  {
+    "id": "2025.semeval-1.77",
+    "title": "RACAI at SemEval-2025 Task 7: Efficient adaptation of Large Language Models for Multilingual and Crosslingual Fact-Checked Claim Retrieval",
+    "url": "https://aclanthology.org/2025.semeval-1.77/"
+  },
+  {
+    "id": "2025.semeval-1.79",
+    "title": "ZJUKLAB at SemEval-2025 Task 4: Unlearning via Model Merging.",
+    "url": "https://aclanthology.org/2025.semeval-1.79/"
+  }
+]

@@ -1,0 +1,743 @@
+[
+  {
+    "number": 1,
+    "short_title": "Constrained humor generation",
+    "focus": "Pairwise preferences · audience shift · Elo uncertainty",
+    "contract": "Keyword pair/news headline hoặc GIF → joke/caption đúng constraints; người đánh giá so cặp để lập Elo ranking.",
+    "example": "Hai joke đều dùng đủ hai từ bắt buộc nhưng chỉ một câu tạo được bất ngờ; accuracy kiểm tra constraint không đo được mức hài.",
+    "stages": [
+      [
+        "Constraint checker",
+        "required words / length / language → pass/fail",
+        "Chạy trước human preference evaluation."
+      ],
+      [
+        "One generator + random pick",
+        "một prompt → N candidates",
+        "Baseline cùng số lượng candidates."
+      ],
+      [
+        "Pairwise selector",
+        "candidate features → preference score",
+        "Train trên so sánh cặp, group split theo prompt."
+      ],
+      [
+        "Diversity + calibrated ranking",
+        "style diversity → rank → audience validation",
+        "Tăng N chỉ khi selector vẫn tìm được chất lượng tăng thêm."
+      ]
+    ],
+    "decisions": [
+      [
+        "N tăng nhưng Elo đứng yên",
+        "Đo diversity và oracle candidate quality",
+        "Nút thắt có thể là selector."
+      ],
+      [
+        "Ranker CV tốt nhưng transfer kém",
+        "Đổi validation theo audience/source",
+        "Không trộn cùng prompt qua folds."
+      ],
+      [
+        "Point Elo hơn nhưng CI overlap",
+        "Giữ kết luận thận trọng; thêm comparisons",
+        "Không xếp thứ tự tuyệt đối từ một số lẻ."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.15",
+      "2026.semeval-1.110"
+    ],
+    "overview_id": "2026.semeval-1.454",
+    "track": "Subtask A / Chinese / official statistical ranks",
+    "winner": "lmfaoooo: rank 1, Elo 1081 [1031,1127]",
+    "runner": "BAHAHA: rank 2, Elo 988 [945,1033]",
+    "ranking_caveat": "Có nhiều đội cùng rank 1/rank 2. UIR_CIS có point Elo cao nhất 1120; Gemini baseline 1053 cũng rank 1. Không gọi lmfaoooo là độc nhất #1 hoặc BAHAHA là đội duy nhất #2.",
+    "experiment_count": 3,
+    "code_title": "MWAHAHA — generate nhiều chưa đủ, phải học chọn"
+  },
+  {
+    "number": 2,
+    "short_title": "Longitudinal affect",
+    "focus": "BiLSTM trajectories · user split · group differences",
+    "contract": "Chuỗi essays/feeling words theo người → VA hiện tại (ST1), state change (2a), disposition change giữa hai groups (2b).",
+    "example": "Hai người có cùng điểm cảm xúc hôm nay nhưng baseline cá nhân khác nhau; dự đoán “đang vui” khác dự đoán “vui hơn trước”.",
+    "stages": [
+      [
+        "Personal linear baseline",
+        "previous/group statistics → delta",
+        "Baseline linear(prev) có thể thắng nhiều neural models."
+      ],
+      [
+        "Per-entry encoder",
+        "text → BiLSTM/mean embeddings → VA",
+        "Đo static affect trước temporal modeling."
+      ],
+      [
+        "Group sequence model",
+        "entry vectors → packed BiLSTM → group VA",
+        "2b: so hai groups; không nhầm với 2a next-step forecasting."
+      ],
+      [
+        "Temporal fusion / ensemble",
+        "past covariates + user effects → forecast",
+        "Giữ user split và report seen/unseen users riêng."
+      ]
+    ],
+    "decisions": [
+      [
+        "Static VA tốt, delta kém",
+        "Đổi loss/target sang change và compare linear(prev)",
+        "Không chỉ tăng encoder depth."
+      ],
+      [
+        "Random row split đẹp bất thường",
+        "Split theo user, audit lịch sử tương lai",
+        "Các entry cùng người có thể lộ baseline cá nhân."
+      ],
+      [
+        "BiLSTM không hơn linear",
+        "Giữ linear, đọc feature variance và sample size",
+        "Kiểm tra valid lengths/packing trước tuning."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.87",
+      "2026.semeval-1.56"
+    ],
+    "overview_id": "2026.semeval-1.451",
+    "track": "Subtask 2b / V&A average Pearson / submitted teams",
+    "winner": "UAlberta: 0.503",
+    "runner": "NLPGroup8: 0.371",
+    "ranking_caveat": "linear(prev) baseline 0.509 cao hơn winner. UAlberta #1 trong các đội nộp, không phải mô hình có raw score cao nhất bảng. Subtask 1 dùng r_comp, không thay bằng Pearson thường.",
+    "experiment_count": 3,
+    "code_title": "Ecological essays — sequence bias chỉ có ích khi target đúng"
+  },
+  {
+    "number": 3,
+    "short_title": "DimABSA / dimensional sentiment",
+    "focus": "Aspect VA · cF1 · retrieval demos · consensus",
+    "contract": "Track A: (1) aspect cho sẵn → VA, chấm RMSE; (2) trích aspect–opinion + VA; (3) thêm category vào quadruplet, chấm cF1. Track B là DimStance.",
+    "example": "“The pasta is delicious but the service is slow”: hai aspect có VA khác nhau; một vector sentiment cho cả câu không đủ.",
+    "stages": [
+      [
+        "Mean / lexicon VA",
+        "global/aspect prior → two scores",
+        "Báo RMSE V và A, cả in-domain và rare aspects."
+      ],
+      [
+        "Aspect-aware BiLSTM",
+        "BPE → packed BiLSTM → aspect attention → VA",
+        "Given-aspect regression là một baseline độc lập."
+      ],
+      [
+        "Structured extraction",
+        "span candidates → aspect/opinion pairs → VA",
+        "Đo extraction coverage riêng với VA error trên gold tuples."
+      ],
+      [
+        "Consensus + error correction",
+        "align tuples → vote → aggregate VA",
+        "Ngưỡng vote tune trên dev; kiểm tra recall khi tăng consensus."
+      ]
+    ],
+    "decisions": [
+      [
+        "VA head tốt trên gold spans, cF1 thấp",
+        "Đổi sang span/tuple error analysis",
+        "Nút thắt có thể là extraction, không phải regression."
+      ],
+      [
+        "Vote tăng precision nhưng recall giảm",
+        "Giảm agreement threshold, theo dõi cPre/cRec",
+        "Không chỉ nhìn cF1 tổng."
+      ],
+      [
+        "Lỗi nhiều ở ranh giới BPE",
+        "Sửa word/subword/character mapping",
+        "Không normalize text sau khi đã gán spans."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.219",
+      "2026.semeval-1.6"
+    ],
+    "overview_id": "2026.semeval-1.452",
+    "track": "Track A / Subtask 2 DimASTE / English restaurant",
+    "winner": "Takoyaki: 0.7021",
+    "runner": "nchellwig: 0.6985",
+    "ranking_caveat": "Theo overview Table 7. Không gộp 8 language–domain subsets thành một winner chung. English restaurant regression (Subtask 1) là bài RMSE riêng; cF1 không phải F1 nhị phân equivalent/different.",
+    "experiment_count": 3,
+    "code_title": "DimABSA — tách extraction khỏi regression và voting"
+  },
+  {
+    "number": 4,
+    "short_title": "Narrative similarity",
+    "focus": "Vote margins · component decomposition · routing",
+    "contract": "Track A: anchor story + B/C → chọn chuyện giống hơn; Track B học narrative representation phục vụ ranking.",
+    "example": "Hai chuyện có từ ngữ khác nhau nhưng cùng course of action có thể giống hơn hai chuyện cùng chủ đề nhưng kết cục và hành động khác.",
+    "stages": [
+      [
+        "Lexical triplet",
+        "similarity(anchor,B) > similarity(anchor,C)",
+        "Làm test swap B/C để phát hiện position bias."
+      ],
+      [
+        "Shared BiLSTM / bi-encoder",
+        "stories → embeddings → pairwise margin",
+        "So cùng embedding dimension và update budget."
+      ],
+      [
+        "Component representations",
+        "theme / actions / outcomes → weighted comparison",
+        "Ablate từng component, đặc biệt course of action."
+      ],
+      [
+        "Selective expensive route",
+        "vote margin thấp → component scoring",
+        "Giữ một baseline không routing và báo calls/example."
+      ]
+    ],
+    "decisions": [
+      [
+        "Decomposition chỉ giúp nhóm khó",
+        "Dùng routing theo disagreement",
+        "Định nghĩa nhóm bằng dev, không bằng gold test."
+      ],
+      [
+        "Swap B/C đổi câu trả lời vô lý",
+        "Average hai order hoặc sửa positional bias",
+        "Giữ target mapping tương ứng."
+      ],
+      [
+        "Dev rất cao nhưng test tụt",
+        "Group split theo story/source",
+        "Đọc domain shift trước capacity."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.290",
+      "2026.semeval-1.147"
+    ],
+    "overview_id": "2026.semeval-1.429",
+    "track": "Track A / official test",
+    "winner": "COGNAC: 78.00%",
+    "runner": "FactUEP: 75.75%",
+    "ranking_caveat": "Theo overview Table 4. Track B có ranking khác; không dùng Track A accuracy để kết luận embedding model thắng.",
+    "experiment_count": 3,
+    "code_title": "Narrative similarity — chỉ dùng reasoning đắt ở ca khó"
+  },
+  {
+    "number": 5,
+    "short_title": "Word-sense plausibility",
+    "focus": "Joint regression–generation · annotator variance",
+    "contract": "Story + ambiguous sentence + một word sense → plausibility rating 1–5; đánh giá accuracy within annotator SD và Spearman.",
+    "example": "“bugs” có thể chỉ côn trùng hoặc lỗi máy tính; phần ending đổi mức plausibility của từng sense, không bắt buộc chỉ một nghĩa hợp lý.",
+    "stages": [
+      [
+        "Mean-rating prior",
+        "constant / sense frequency → rating",
+        "Đo scorer accuracy-within-SD thật chính xác."
+      ],
+      [
+        "Story–sense cross-encoder",
+        "[story; sense] → BiLSTM/Transformer → scalar",
+        "Giữ ending và sense description trong context."
+      ],
+      [
+        "Ordinal / distributional head",
+        "rating bins → expected score",
+        "Giữ continuous predictions khi chấm Spearman."
+      ],
+      [
+        "Multi-objective supervision",
+        "regression + explanation/generation loss",
+        "Ablate weights và kiểm tra gradient conflict."
+      ]
+    ],
+    "decisions": [
+      [
+        "MSE giảm nhưng Spearman không tăng",
+        "Chọn checkpoint theo ranking metric",
+        "Kiểm tra score saturation và ties."
+      ],
+      [
+        "Explanation loss kéo regression xuống",
+        "Giảm auxiliary weight hoặc separate warmup",
+        "So cùng number of updates."
+      ],
+      [
+        "Điểm cao nhờ case mơ hồ",
+        "Báo lỗi theo annotator SD bins",
+        "Không chỉ nhìn tổng accuracy-within-SD."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.246",
+      "2026.semeval-1.340"
+    ],
+    "overview_id": "2026.semeval-1.448",
+    "track": "Official final average of accuracy-within-SD and Spearman",
+    "winner": "SRCB: 0.895 (overview làm tròn)",
+    "runner": "UAlberta: 0.882",
+    "ranking_caveat": "SRCB paper báo official 89.45%, CV 90.15%. Không gộp CV vào official. Human performance ở overview là 0.864 theo quy trình đánh giá tương ứng, không phải mọi human annotator đều có một trần cố định.",
+    "experiment_count": 3,
+    "code_title": "Ambiguous stories — dự đoán phân bố, không chỉ một nghĩa đúng"
+  },
+  {
+    "number": 6,
+    "short_title": "Political evasion detection",
+    "focus": "Coarse/fine taxonomy · asymmetric verification · gating",
+    "contract": "Question–answer chính trị → clarity level (3 lớp) và evasion strategy (9 lớp) theo taxonomy hai tầng.",
+    "example": "Một câu trả lời liên quan chủ đề chưa chắc trả lời câu hỏi; phải phân biệt ambiguous với clear reply, không chỉ overlap từ.",
+    "stages": [
+      [
+        "Pair classifier",
+        "[question; answer] → TF-IDF/BiLSTM → 3 labels",
+        "Macro-F1 và confusion theo class."
+      ],
+      [
+        "Fine labels + mapping",
+        "9-way classifier → fixed coarse mapping",
+        "Kiểm tra schema và consistency."
+      ],
+      [
+        "Boundary examples",
+        "mine clear/ambiguous confusions → verified data",
+        "Tập trung vào boundary có nhiều lỗi."
+      ],
+      [
+        "Selective verification",
+        "confidence + error type → limited extra pass",
+        "Báo route counts, false accepts và calls/example."
+      ]
+    ],
+    "decisions": [
+      [
+        "Fine label tốt, coarse mâu thuẫn",
+        "Sửa mapping taxonomy",
+        "Một source of truth cho hierarchy."
+      ],
+      [
+        "Gate chốt sai nhiều",
+        "Giảm acceptance / thêm verification đúng loại lỗi",
+        "Không chỉ tăng độ dài CoT."
+      ],
+      [
+        "Reasoning đắt mà gain nhỏ",
+        "Plot cost–F1 và route coverage",
+        "So unconditional với selective cùng backbone."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.206",
+      "2026.semeval-1.202"
+    ],
+    "overview_id": "2026.semeval-1.449",
+    "track": "Subtask 1 clarity / official hidden test",
+    "winner": "TeleAI: 0.89",
+    "runner": "AsymVerify: 0.85",
+    "ranking_caveat": "CSE-UOI cũng 0.85 sau làm tròn nhưng #3 trong bảng. Subtask 2 winner TeleAI 0.68; runner-up moswisarut 0.61. Không lấy giải best system paper của CSE-UOI thay thứ hạng leaderboard.",
+    "experiment_count": 3,
+    "code_title": "CLARITY — hierarchy và confidence gate để tiết kiệm reasoning"
+  },
+  {
+    "number": 7,
+    "short_title": "Cross-cultural everyday knowledge",
+    "focus": "Culture-aware QA · answer-text consensus · caching",
+    "contract": "Country/culture-specific question → short answer hoặc multiple-choice answer. Benchmark strictly evaluation-only, không dùng để train/few-shot/model modification.",
+    "example": "“Người ở Iran thường ăn món đường phố nào?” phải giữ qualifier Iran; không vote đáp án theo mọi quốc gia có câu hỏi na ná.",
+    "stages": [
+      [
+        "Protocol + normalization",
+        "đọc constraints → canonical question/answer",
+        "Xác minh legal data use trước lựa chọn model."
+      ],
+      [
+        "Single-pass QA",
+        "question + country + options → answer",
+        "Đo cultural slices, không chỉ mean."
+      ],
+      [
+        "Duplicate-aware cache",
+        "same stem + option texts → reuse",
+        "Không reuse letter A/B theo thứ tự cũ."
+      ],
+      [
+        "Allowed consistency checks",
+        "same qualified question → consensus → selective debate",
+        "Không xem mọi variant độc lập rồi báo số API không đúng."
+      ]
+    ],
+    "decisions": [
+      [
+        "Cache nhanh nhưng accuracy giảm",
+        "Kiểm tra option-text mapping và qualifiers",
+        "Không cache chỉ theo stem rút gọn."
+      ],
+      [
+        "Model mạnh English, yếu culture cụ thể",
+        "Báo per-culture gap; kiểm tra nguồn knowledge",
+        "Không train trên evaluation-only benchmark."
+      ],
+      [
+        "Debate sửa đúng rồi sửa sai",
+        "Tách coverage của trigger và precision của corrections",
+        "Giữ baseline nếu correction không ổn định."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.438",
+      "2026.semeval-1.399"
+    ],
+    "overview_id": "2026.semeval-1.455",
+    "track": "MCQ / new BLEnD language-region pairs / official table",
+    "winner": "GUIR: 94.81",
+    "runner": "uir-cis-7: 94.28",
+    "ranking_caveat": "GUIR paper còn báo 97.47% trên bộ setting tổng thể riêng. Bảng ở đây theo overview Table 2 new BLEnD; không trộn versions hoặc unranked entries.",
+    "experiment_count": 3,
+    "code_title": "BLEnD — tri thức văn hóa, cache và test-only protocol"
+  },
+  {
+    "number": 8,
+    "short_title": "Multi-turn RAG evaluation",
+    "focus": "Answerability · candidate judges · query diversity",
+    "contract": "A retrieve; B generate với reference passages; C retrieve+generate. Hội thoại có unanswerable, underspecified, non-standalone và unclear turns.",
+    "example": "“Còn cái đó thì sao?” cần resolve lịch sử; nếu corpus không có bằng chứng, câu trả lời hợp lý nhất có thể là không đủ thông tin.",
+    "stages": [
+      [
+        "Retrieve + extract",
+        "BM25 + history-resolved query → evidence sentences",
+        "Đo recall và answerability labels."
+      ],
+      [
+        "Gold-passage generator",
+        "reference evidence → answer/abstain",
+        "Ceiling của generation độc lập retrieval."
+      ],
+      [
+        "Multi-query retrieval",
+        "standalone rewrites → RRF → candidates",
+        "Giữ query gốc và kiểm tra drift."
+      ],
+      [
+        "Diverse answer selection",
+        "candidates → groundedness judge → selected answer",
+        "Tính cả generation và judging calls trong budget."
+      ]
+    ],
+    "decisions": [
+      [
+        "B tốt nhưng C kém",
+        "Sửa recall/history rewriting",
+        "Không đổi LLM generator trước."
+      ],
+      [
+        "B cũng kém",
+        "Đọc evidence và answerability",
+        "Phân biệt thiếu evidence với instruction-following."
+      ],
+      [
+        "Judge thích câu dài nhưng bịa",
+        "Thêm faithfulness audit, giảm style bias",
+        "Không coi score judge là gold."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.216",
+      "2026.semeval-1.175"
+    ],
+    "overview_id": "2026.semeval-1.447",
+    "track": "Subtask B / generation with reference passages",
+    "winner": "RaguTeam: 0.783",
+    "runner": "AILS-NTUA: 0.770",
+    "ranking_caveat": "B có gold/reference passages nên không đánh giá retriever. AILS #1 retrieval Task A, #2 generation Task B. Bảng paper Ragu báo chi tiết 0.7827 và baseline 0.6390.",
+    "experiment_count": 3,
+    "code_title": "MTRAGEval — tách lỗi retrieval khỏi lỗi trả lời"
+  },
+  {
+    "number": 9,
+    "short_title": "Multilingual polarization",
+    "focus": "SFP vocabulary head · sigmoid · taxonomy",
+    "contract": "ST1 polarization presence; ST2 polarization types; ST3 manifestations, trên 22 ngôn ngữ. Multi-label không tương đương softmax một class.",
+    "example": "Một bài đăng vừa political vừa racial polarization phải giữ cả hai nhãn; “none” là reference khi từng nhãn vắng mặt.",
+    "stages": [
+      [
+        "Independent linear heads",
+        "TF-IDF → C binary logits",
+        "Đo rare type và none-class behavior."
+      ],
+      [
+        "BiLSTM multi-label",
+        "scratch embeddings → pooled encoder → sigmoid",
+        "BCE, không softmax across types."
+      ],
+      [
+        "Hierarchy consistency",
+        "presence ↔ type ↔ manifestation constraints",
+        "Đọc task schema và tune thresholds riêng."
+      ],
+      [
+        "Efficient LM adaptation",
+        "single-position vocabulary logits → BCE",
+        "Chỉ dùng SFP khi phù hợp causal-LM setting."
+      ]
+    ],
+    "decisions": [
+      [
+        "Chỉ ra được một type mỗi câu",
+        "Đổi softmax/argmax sang independent sigmoid",
+        "Kiểm tra nhãn multi-hot thật."
+      ],
+      [
+        "SFP labels bất thường",
+        "Audit token IDs và zero reference",
+        "Một token label không phải một chuỗi token bất kỳ."
+      ],
+      [
+        "Mean tăng nhưng một language tụt",
+        "Calibrate per-language và đọc support",
+        "Giữ báo cáo từng language/subtask."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.211",
+      "2026.semeval-1.120"
+    ],
+    "overview_id": "2026.semeval-1.453",
+    "track": "Subtask 1 / English / official table",
+    "winner": "UTokyo Tsuruoka Lab: 0.825",
+    "runner": "PolDeck: 0.819",
+    "ranking_caveat": "PSK #3 English ST1 0.818. Hình SFP và code bên dưới thuộc ST2 multi-label, không gán điểm .825 của ST1 cho cơ chế SFP. Winner khác nhau theo ngôn ngữ/subtask.",
+    "experiment_count": 3,
+    "code_title": "POLAR — multi-label trong một forward pass"
+  },
+  {
+    "number": 10,
+    "short_title": "Conspiracy markers and detection",
+    "focus": "Retrieval examples · negative gates · encoder–LLM fusion",
+    "contract": "ST1 trích Actor/Action/Effect/Victim spans; ST2 phát hiện conspiracy endorsement. Hai target và metrics khác nhau.",
+    "example": "Một bản tin nhắc lại một conspiracy để phản bác không tự động là tác giả tán thành conspiracy đó.",
+    "stages": [
+      [
+        "Lexical / short encoder",
+        "text → binary classifier",
+        "Counterexamples: quotation, denial, debunking."
+      ],
+      [
+        "BiLSTM + CharCNN",
+        "word/subword + character cues → detection",
+        "Dùng char cues để bền trước spelling noise."
+      ],
+      [
+        "Retrieval-assisted",
+        "query embedding → train examples → classifier/prompt",
+        "Đo neighbor label purity và duplicate leakage."
+      ],
+      [
+        "Careful fusion / gating",
+        "encoder score + independent verifier → calibrated mix",
+        "Ưu tiên gate recall trước cost savings."
+      ]
+    ],
+    "decisions": [
+      [
+        "Keywords làm nhiều false positives",
+        "Thêm denial/quotation hard negatives",
+        "Không augment mù đổi stance."
+      ],
+      [
+        "Gate bỏ positive",
+        "Giảm negative acceptance, thêm uncertain path",
+        "Theo dõi gate recall tách final F1."
+      ],
+      [
+        "Few-shot prompt đẹp nhưng test kém",
+        "Audit retrieval sources và near-duplicate groups",
+        "Giữ cùng example count khi ablate."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.128",
+      "2026.semeval-1.64"
+    ],
+    "overview_id": "2026.semeval-1.444",
+    "track": "Subtask 2 / conspiracy detection",
+    "winner": "NJUST_KMG: ~0.89 (paper 0.8874)",
+    "runner": "mdok-style: ~0.78",
+    "ranking_caveat": "Overview Table 5 làm tròn; paper NJUST có mô tả metric dùng từ macro/weighted chưa nhất quán. Khi báo kết quả dùng scorer và định nghĩa official; không thay ST2 score bằng span F1 ST1.",
+    "experiment_count": 3,
+    "code_title": "PsyCoMark — negative filter có thể khóa lỗi"
+  },
+  {
+    "number": 11,
+    "short_title": "Content versus formal logic",
+    "focus": "Content effects · synthetic structure · symbolic checks",
+    "contract": "Syllogisms → validity; có English/multilingual và noisy premises. Đánh giá accuracy cùng total content effect (TCE), gộp thành combined score.",
+    "example": "“Mọi A là B; mọi B là C” phải giữ cùng kết luận dù A/B/C là chim, đá hay tên vô nghĩa.",
+    "stages": [
+      [
+        "Formal rules",
+        "A/E/I/O symbolic forms → validity",
+        "Một baseline CPU có thể rất mạnh nếu input đã parse."
+      ],
+      [
+        "Scratch structure parser",
+        "BiLSTM tags → quantifiers/terms/premises",
+        "Train từ synthetic forms hợp luật."
+      ],
+      [
+        "Counterfactual consistency",
+        "rename content / inject distractors → invariant validity",
+        "Group split theo logical structure để tránh memorization."
+      ],
+      [
+        "Verifier + repair",
+        "parse → solver → inspect inconsistent/unknown cases",
+        "Log parser error và solver error riêng."
+      ]
+    ],
+    "decisions": [
+      [
+        "English accuracy đã 100",
+        "Đánh giá noisy/multilingual/TCE",
+        "Không tốn epochs để tối ưu metric bão hòa."
+      ],
+      [
+        "Model đúng theo commonsense nhưng sai logic",
+        "Sinh content-incongruent examples",
+        "Giữ logical form cố định."
+      ],
+      [
+        "Verifier trả toàn valid",
+        "Check premise contradictions và vacuous truth",
+        "Đối chiếu existential conventions của dataset."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.139",
+      "2026.semeval-1.40"
+    ],
+    "overview_id": "2026.semeval-1.450",
+    "track": "Subtask 1 English / official combined score",
+    "winner": "HABIB_TAZ: 100 / TCE 0 (đồng dẫn đầu)",
+    "runner": "YNU-HPCC: 100 / TCE 0 (đồng dẫn đầu)",
+    "ranking_caveat": "Overview Table 3 có nhiều đội đạt 100. Hai đội này là đồng dẫn đầu để đối chiếu, không dựng một runner-up #2 giả. Multilingual/noisy có thứ hạng khác; perfect English không chứng minh hết content effect.",
+    "experiment_count": 3,
+    "code_title": "Formal reasoning — đừng để nội dung lấn logic"
+  },
+  {
+    "number": 12,
+    "short_title": "Evidence-grounded causal reasoning",
+    "focus": "Graph retrieval · option surprisal · precise set decoding",
+    "contract": "Target event + documents + 4 candidate causes → một tập options đúng, có thể nhiều đáp án. Exact set=1; nonempty proper subset gold=.5; có false positive=0.",
+    "example": "Mưa lớn và đê vỡ đều có thể là direct causes; thêm “chính sách giao thông” chỉ vì cùng bài báo có thể làm cả instance được 0 điểm.",
+    "stages": [
+      [
+        "Lexical evidence + option scores",
+        "BM25 documents → score each cause",
+        "Đo evidence recall và một/multiple-answer slices."
+      ],
+      [
+        "Option-conditioned encoder",
+        "[event; option; evidence] → independent sigmoid",
+        "Không softmax across mutually nonexclusive causes."
+      ],
+      [
+        "Graph / distractor filtering",
+        "entity/event links → evidence subgraph",
+        "Kiểm tra direct cause versus background correlation."
+      ],
+      [
+        "Conservative set decoding",
+        "threshold + duplicate/exclusion consistency",
+        "Tune theo partial-credit scorer, không per-label accuracy."
+      ]
+    ],
+    "decisions": [
+      [
+        "Thêm option làm điểm giảm",
+        "Đổi threshold theo false-positive cost",
+        "Đọc official partial-credit formula trước loss design."
+      ],
+      [
+        "Model chọn cause ngoài evidence",
+        "Tách retrieval coverage và prior-induced errors",
+        "Không tăng reasoning context bằng docs nhiễu."
+      ],
+      [
+        "Post-hoc giúp nhưng không biết vì sao",
+        "Apply từng heuristic lên raw predictions cố định",
+        "Không retune toàn pipeline cùng lúc."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.252",
+      "2026.semeval-1.228"
+    ],
+    "overview_id": "2026.semeval-1.446",
+    "track": "Official instance-based partial-credit score",
+    "winner": "AILS-NTUA: 0.95",
+    "runner": "d-itlab: 0.91",
+    "ranking_caveat": "Theo official overview Table 5. d-itlab system paper có snapshot public leaderboard xếp #3, khác qualified final bảng overview. HCMUS_RepeatedGames #3 final 0.90; không phải hai bảng mâu thuẫn về cùng tập đội.",
+    "experiment_count": 3,
+    "code_title": "Abductive events — thêm một option sai mất toàn bộ điểm"
+  },
+  {
+    "number": 13,
+    "short_title": "Machine-generated code",
+    "focus": "Sliding-window MIL · stacking · domain shift",
+    "contract": "ST1/A: human–machine detection; B: generator attribution; C: fine-grained Human/AI/Hybrid/Adversarial classes.",
+    "example": "Một file có vài đoạn được AI sửa có thể bị bỏ qua nếu chỉ nhìn 512 token đầu; length và language shortcuts cũng có thể đánh lừa classifier.",
+    "stages": [
+      [
+        "Lexical/code-style baseline",
+        "char n-grams + length/style → linear/GBDT",
+        "Đánh giá domain and length shift."
+      ],
+      [
+        "Short sequence encoder",
+        "tokens → small Transformer/BiLSTM → classes",
+        "Một baseline head-only để đo truncation loss."
+      ],
+      [
+        "Sliding-window MIL",
+        "chunks → shared encoder → per-chunk logits → pool",
+        "Ablate max/mean/logsumexp ở cùng token budget."
+      ],
+      [
+        "OOF stacking",
+        "neural + lexical + metadata → meta-head",
+        "Chia folds theo problem/repository, calibration trên dev."
+      ]
+    ],
+    "decisions": [
+      [
+        "Sai nhiều ở file dài",
+        "Đổi head-only sang head+tail/sliding windows",
+        "Audit coverage tail và valid-chunk mask."
+      ],
+      [
+        "Dev cao, generator mới tụt",
+        "Group/domain split và held-out-generator checks",
+        "Đừng chỉ tăng epochs."
+      ],
+      [
+        "Stacking đẹp bất thường",
+        "Kiểm tra predictions có thật sự OOF",
+        "Meta-head không được thấy in-sample labels gián tiếp."
+      ]
+    ],
+    "paper_ids": [
+      "2026.semeval-1.137",
+      "2026.semeval-1.38"
+    ],
+    "overview_id": "2026.semeval-1.445",
+    "track": "Subtask C / official macro-F1",
+    "winner": "YoungDSMLKZ: 0.78546",
+    "runner": "TeleAI: 0.73332",
+    "ranking_caveat": "A/B có bảng khác. Paper winner làm tròn 0.7855; không dùng một dev F1 rất cao để thay score official C.",
+    "experiment_count": 3,
+    "code_title": "AI code detection — xử lý file dài trước khi thêm model"
+  }
+]

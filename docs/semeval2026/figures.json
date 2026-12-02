@@ -1,0 +1,223 @@
+[
+  {
+    "task": 1,
+    "name": "task-01.png",
+    "file": "research/semeval2026/figures/task-01.png",
+    "paper_id": "2026.semeval-1.15",
+    "page": 4,
+    "crop": [
+      300,
+      60,
+      532,
+      189
+    ],
+    "caption": "Table 1: pointwise, NoBasis và pairwise preference models",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.15.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.15/",
+    "sha256": "1ac49bdd6847d800e93749357f84993d141f59dfffda31c755790c08423b3032"
+  },
+  {
+    "task": 2,
+    "name": "task-02.png",
+    "file": "research/semeval2026/figures/task-02.png",
+    "paper_id": "2026.semeval-1.87",
+    "page": 4,
+    "crop": [
+      65,
+      60,
+      532,
+      219
+    ],
+    "caption": "Tables 1–2: kết quả chính thức và độ ổn định 5 lần chạy",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.87.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.87/",
+    "sha256": "0c6624ac734642139ac59f5a5ad99bf92cca5c9ff28d4175948f0c68a8eeb9b7"
+  },
+  {
+    "task": 3,
+    "name": "task-03.png",
+    "file": "research/semeval2026/figures/task-03.png",
+    "paper_id": "2026.semeval-1.219",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      233
+    ],
+    "caption": "Figure 1: demonstration retrieval, agreement ensemble và sửa lỗi",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.219.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.219/",
+    "sha256": "70ec9f40cc4c452cc00e7df6ee4cd64feed60b45a2a4d602f6bb445436725819"
+  },
+  {
+    "task": 4,
+    "name": "task-04.png",
+    "file": "research/semeval2026/figures/task-04.png",
+    "paper_id": "2026.semeval-1.290",
+    "page": 3,
+    "crop": [
+      300,
+      60,
+      532,
+      262
+    ],
+    "caption": "Figure 1: accuracy theo vote margin, cơ sở cho routing",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.290.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.290/",
+    "sha256": "9019f8179641260c1aebe84fda5f393e7d2b3660f5df0d1bc5de4dca873aca11"
+  },
+  {
+    "task": 5,
+    "name": "task-05.png",
+    "file": "research/semeval2026/figures/task-05.png",
+    "paper_id": "2026.semeval-1.246",
+    "page": 2,
+    "crop": [
+      65,
+      60,
+      532,
+      246
+    ],
+    "caption": "Figure 1: joint regression và text generation",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.246.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.246/",
+    "sha256": "d13c61e478e601b4f3592c621b2dcaaa0e1c2c8481bc818fd345d4db02dc8ac7"
+  },
+  {
+    "task": 6,
+    "name": "task-06.png",
+    "file": "research/semeval2026/figures/task-06.png",
+    "paper_id": "2026.semeval-1.206",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      349
+    ],
+    "caption": "Figure 1: confidence gate và ba nhánh reasoning",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.206.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.206/",
+    "sha256": "9d4d6bbc664690d1de96f8bbfb3081aca9f722cf94e2962297e59fe39232792f"
+  },
+  {
+    "task": 7,
+    "name": "task-07.png",
+    "file": "research/semeval2026/figures/task-07.png",
+    "paper_id": "2026.semeval-1.438",
+    "page": 4,
+    "crop": [
+      65,
+      105,
+      295,
+      253
+    ],
+    "caption": "Figure 2: pseudocode majority voting giữa các locale",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.438.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.438/",
+    "sha256": "3bc2dc43339c05355abe6b3cbb18165d90a54546453eae149d5ad4d55ab0661a"
+  },
+  {
+    "task": 8,
+    "name": "task-08.png",
+    "file": "research/semeval2026/figures/task-08.png",
+    "paper_id": "2026.semeval-1.216",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      337
+    ],
+    "caption": "Figure 1: candidate ensemble và judge selection",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.216.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.216/",
+    "sha256": "4294decae1c987debf1c24e75475590ecddc4713c672c717bfa2b83293db67b5"
+  },
+  {
+    "task": 9,
+    "name": "task-09.png",
+    "file": "research/semeval2026/figures/task-09.png",
+    "paper_id": "2026.semeval-1.211",
+    "page": 1,
+    "crop": [
+      300,
+      215,
+      532,
+      535
+    ],
+    "caption": "Figure 1: SFP dự đoán nhiều nhãn ở một vị trí answer",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.211.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.211/",
+    "sha256": "b1f38fa27f485437f52d24b3a6ef86207d4c82ff7ec23497fd0628682d0a9aff"
+  },
+  {
+    "task": 10,
+    "name": "task-10.png",
+    "file": "research/semeval2026/figures/task-10.png",
+    "paper_id": "2026.semeval-1.128",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      450
+    ],
+    "caption": "Figure 2: retrieval, LLM và encoder cho conspiracy detection",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.128.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.128/",
+    "sha256": "3b90d9410d86d0a8e23c41d58de95efa3f87957cdba0dec171039553a8058b83"
+  },
+  {
+    "task": 11,
+    "name": "task-11.png",
+    "file": "research/semeval2026/figures/task-11.png",
+    "paper_id": "2026.semeval-1.139",
+    "page": 5,
+    "crop": [
+      65,
+      60,
+      532,
+      487
+    ],
+    "caption": "Table 2: cấu hình loss, accuracy, content effect và combined score",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.139.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.139/",
+    "sha256": "885462ea4160c2a15371f8480ffacca9282f78c79f7d65122c5836b9744bb928"
+  },
+  {
+    "task": 12,
+    "name": "task-12.png",
+    "file": "research/semeval2026/figures/task-12.png",
+    "paper_id": "2026.semeval-1.252",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      218
+    ],
+    "caption": "Figure 1: graph retrieval, abductive reasoning và consistency",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.252.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.252/",
+    "sha256": "57eee97924a7e0f88e156cf9edf7382664fba60084408411727a3d61888dbf81"
+  },
+  {
+    "task": 13,
+    "name": "task-13.png",
+    "file": "research/semeval2026/figures/task-13.png",
+    "paper_id": "2026.semeval-1.137",
+    "page": 2,
+    "crop": [
+      65,
+      60,
+      532,
+      315
+    ],
+    "caption": "Figure 1: MIL encoder, handcrafted features và stacking",
+    "source_pdf": "https://aclanthology.org/2026.semeval-1.137.pdf",
+    "url": "https://aclanthology.org/2026.semeval-1.137/",
+    "sha256": "6210456b3e778edf4c0f86b35a066e1b1b60a7c39cd6421d33d15341b75b3048"
+  }
+]

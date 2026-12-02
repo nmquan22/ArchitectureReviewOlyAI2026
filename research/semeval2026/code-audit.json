@@ -1,0 +1,54 @@
+[
+  {
+    "year": 2026,
+    "repo": "UAlberta-NLP/SemEval2026-EmoVA",
+    "path": "distilBERT_BiLSTM.py",
+    "line": 223,
+    "lesson": "ModelSubtask1 trả per-time-step logits; ModelSubtask2B ở dòng 258 lấy hai last hidden states ghép lại. Không thể đổi target sequence→group mà giữ nguyên output interpretation.",
+    "mechanism": "Tensor contract và cách đọc hidden state quan trọng hơn nhãn 'hybrid Transformer–BiLSTM'.",
+    "tree_sha": "efbe9a32257ee148cb5a50a9513a3b7399de430b",
+    "blob_sha": "f53599da2e4f24b8e901cfea0ca2769b2d1e7dfb",
+    "url": "https://github.com/UAlberta-NLP/SemEval2026-EmoVA/blob/efbe9a32257ee148cb5a50a9513a3b7399de430b/distilBERT_BiLSTM.py#L223",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "efbe9a32257ee148cb5a50a9513a3b7399de430b"
+  },
+  {
+    "year": 2026,
+    "repo": "ther7777/semeval-2026-task6-camsr-cot",
+    "path": "src/camsr_cot/pipeline.py",
+    "line": 261,
+    "lesson": "Gate phân direct_ids/step2_ids/step3_ids theo label và confidence High. Code còn cache/resume JSONL theo sample ID; đây là phần tiết kiệm chi phí và giúp audit route.",
+    "mechanism": "Selective computation: đọc false accepts và số calls của từng nhánh.",
+    "tree_sha": "9cd862020c9f4a98819da9cc2bce2525db0571ed",
+    "blob_sha": "8617095c2245599e25ef0e1885f6602381d3acdc",
+    "url": "https://github.com/ther7777/semeval-2026-task6-camsr-cot/blob/9cd862020c9f4a98819da9cc2bce2525db0571ed/src/camsr_cot/pipeline.py#L261",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "9cd862020c9f4a98819da9cc2bce2525db0571ed"
+  },
+  {
+    "year": 2026,
+    "repo": "howarudo/semeval-2026-task-9-utokyo-tsuruoka-lab",
+    "path": "src/subtask_2_train_SFP.py",
+    "line": 56,
+    "lesson": "shift_logits_with_zero_reference lấy logits các label tokens trừ token 0. SFPTrainer.compute_loss dòng 135 dùng BCE ở answer position, không softmax một nhãn hay sinh JSON từng token.",
+    "mechanism": "Một causal LM có thể được huấn luyện như multi-label classifier bằng vocabulary projection.",
+    "tree_sha": "6fdbaa60f43994f2497213aef8831ba5ac07d731",
+    "blob_sha": "34da3ea71bc2c20d976fb8207ff993c93bc6bf82",
+    "url": "https://github.com/howarudo/semeval-2026-task-9-utokyo-tsuruoka-lab/blob/6fdbaa60f43994f2497213aef8831ba5ac07d731/src/subtask_2_train_SFP.py#L56",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "6fdbaa60f43994f2497213aef8831ba5ac07d731"
+  },
+  {
+    "year": 2026,
+    "repo": "YoungDSMLKZ/YoungDSMLKZ-SemEval-13-c-solution",
+    "path": "notebooks/mil_model.py",
+    "line": 52,
+    "lesson": "MilUnixCoder.forward tạo windows bằng unfold, giới hạn chunks bằng head+tail, phân loại từng CLS rồi max trên logits. Audit phần tail không khớp stride và padding trước khi dùng lại.",
+    "mechanism": "MIL ở cấp logit khác mean-pool feature; không bỏ mất coverage của file dài.",
+    "tree_sha": "92c1c6d7fecfb4a5e5489f4e61a377b061270fd7",
+    "blob_sha": "1e35e9ea1fddbe158c1741d29d96933d57803162",
+    "url": "https://github.com/YoungDSMLKZ/YoungDSMLKZ-SemEval-13-c-solution/blob/92c1c6d7fecfb4a5e5489f4e61a377b061270fd7/notebooks/mil_model.py#L52",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "92c1c6d7fecfb4a5e5489f4e61a377b061270fd7"
+  }
+]

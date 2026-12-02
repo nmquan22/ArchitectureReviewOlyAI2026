@@ -1,0 +1,189 @@
+[
+  {
+    "task": 1,
+    "name": "task-01.png",
+    "file": "research/semeval2025/figures/task-01.png",
+    "paper_id": "2025.semeval-1.161",
+    "page": 2,
+    "crop": [
+      65,
+      60,
+      296,
+      253
+    ],
+    "caption": "Figure 1: sentence-type interpolation để giảm thiên lệch nghĩa thành ngữ",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.161.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.161/",
+    "sha256": "4183112e420d9467a6221ce26a0d75751a23cb9e7501b1f2dfd6798fab6905f8"
+  },
+  {
+    "task": 2,
+    "name": "task-02.png",
+    "file": "research/semeval2025/figures/task-02.png",
+    "paper_id": "2025.semeval-1.117",
+    "page": 5,
+    "crop": [
+      300,
+      310,
+      532,
+      479
+    ],
+    "caption": "Figure 1: tác động của top-k entity constraints",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.117.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.117/",
+    "sha256": "26168e90d2b1ff9785579c5cb812ddf58f6d1b01e98915f8041380b18c617e6f"
+  },
+  {
+    "task": 3,
+    "name": "task-03.png",
+    "file": "research/semeval2025/figures/task-03.png",
+    "paper_id": "2025.semeval-1.131",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      204
+    ],
+    "caption": "Figure 1: extractor, ensemble verification và span refinement",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.131.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.131/",
+    "sha256": "b5c129dd6bb5eac3b6d5bdcfe5d9c84e988f9a1d2fbae6ec10bced22c09df166"
+  },
+  {
+    "task": 4,
+    "name": "task-04.png",
+    "file": "research/semeval2025/figures/task-04.png",
+    "paper_id": "2025.semeval-1.184",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      295,
+      244
+    ],
+    "caption": "Figure 1: chia forget chunks và lấy mẫu retain theo vòng",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.184.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.184/",
+    "sha256": "53933d3d4b28796adfc466ead8248c74b5694415e35c2b79e06030a1ddf41c78"
+  },
+  {
+    "task": 5,
+    "name": "task-05.png",
+    "file": "research/semeval2025/figures/task-05.png",
+    "paper_id": "2025.semeval-1.315",
+    "page": 2,
+    "crop": [
+      300,
+      400,
+      532,
+      545
+    ],
+    "caption": "Figure 1: dịch metadata và tổng hợp dữ liệu cho Annif",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.315.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.315/",
+    "sha256": "c1f2a5b6c8a80efd742163017cef582b68a1a019d51cdc361f796661bf881de8"
+  },
+  {
+    "task": 6,
+    "name": "task-06.png",
+    "file": "research/semeval2025/figures/task-06.png",
+    "paper_id": "2025.semeval-1.252",
+    "page": 4,
+    "crop": [
+      65,
+      60,
+      532,
+      328
+    ],
+    "caption": "Table 1: ablation augmentation, mô hình và độ lệch chuẩn",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.252.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.252/",
+    "sha256": "789052e5b3e97e7783f390eb2e1153872e62b1dcc3693312efebb679f0b59ed3"
+  },
+  {
+    "task": 7,
+    "name": "task-07.png",
+    "file": "research/semeval2025/figures/task-07.png",
+    "paper_id": "2025.semeval-1.77",
+    "page": 3,
+    "crop": [
+      300,
+      583,
+      532,
+      778
+    ],
+    "caption": "Figure 1: soft prompt cho query encoder",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.77.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.77/",
+    "sha256": "e1be8f53430dc23f59601156418b13dd60622ecef901327290d8159706fff508"
+  },
+  {
+    "task": 8,
+    "name": "task-08.png",
+    "file": "research/semeval2025/figures/task-08.png",
+    "paper_id": "2025.semeval-1.240",
+    "page": 3,
+    "crop": [
+      65,
+      60,
+      532,
+      297
+    ],
+    "caption": "Figure 1: TableReasoner, schema linking và thực thi chương trình",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.240.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.240/",
+    "sha256": "4ac999e9de2a79734f7737e4db7e1a0ca63f85a8a6132fcf9033fa6f6f3cf4f9"
+  },
+  {
+    "task": 9,
+    "name": "task-09.png",
+    "file": "research/semeval2025/figures/task-09.png",
+    "paper_id": "2025.semeval-1.20",
+    "page": 2,
+    "crop": [
+      300,
+      60,
+      532,
+      317
+    ],
+    "caption": "Figure 1: weighted voting cho các encoder food hazard",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.20.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.20/",
+    "sha256": "db42ea53392144c1fa8fc1c600d32fe38c48d0108628a919dbdf3b6b90d27413"
+  },
+  {
+    "task": 10,
+    "name": "task-10.png",
+    "file": "research/semeval2025/figures/task-10.png",
+    "paper_id": "2025.semeval-1.25",
+    "page": 2,
+    "crop": [
+      65,
+      60,
+      532,
+      325
+    ],
+    "caption": "Figure 1: dịch/augmentation, fine-tuning và ensemble correction",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.25.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.25/",
+    "sha256": "074ad6f48635c40510ee9e62c31b99d86dff24728e51fa1111083aa12279b67c"
+  },
+  {
+    "task": 11,
+    "name": "task-11.png",
+    "file": "research/semeval2025/figures/task-11.png",
+    "paper_id": "2025.semeval-1.150",
+    "page": 4,
+    "crop": [
+      300,
+      65,
+      532,
+      557
+    ],
+    "caption": "Tables 1–2: so sánh single model và fusion trên dev",
+    "source_pdf": "https://aclanthology.org/2025.semeval-1.150.pdf",
+    "url": "https://aclanthology.org/2025.semeval-1.150/",
+    "sha256": "a6655e8fe85155f9eaad76c4fc74f594d3438f1428aab6462ee344c7c76dcd38"
+  }
+]

@@ -1,0 +1,54 @@
+[
+  {
+    "year": 2025,
+    "repo": "xinyuem1/mira",
+    "path": "models/multi_step_pipeline.py",
+    "line": 5,
+    "lesson": "Các hàm cross_modal_refinement, latent_meaning_inference và relation_scoring là wrappers gọi inference engine. File rất ngắn, không đủ để coi repo là reproduction hoàn chỉnh; kiểm tra backend, imports, API và parsing trước khi chạy.",
+    "mechanism": "Tách caption refinement, latent meaning và scoring thành module; không gộp toàn bộ vào một similarity head.",
+    "tree_sha": "9f07275339745b3588a2317b8e3c730d39833cce",
+    "blob_sha": "ae955568572c4dd0283a250bbd618b6d84622e1c",
+    "url": "https://github.com/xinyuem1/mira/blob/9f07275339745b3588a2317b8e3c730d39833cce/models/multi_step_pipeline.py#L5",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "9f07275339745b3588a2317b8e3c730d39833cce"
+  },
+  {
+    "year": 2025,
+    "repo": "LSX-UniWue/Semeval-2025-Task-2",
+    "path": "src/utils/entity_retrieval.py",
+    "line": 24,
+    "lesson": "retrieve_entities chuẩn hóa tên và truy vấn SQL để lấy candidates. Đọc schema và language filtering trước decoder; một tên tiếng Anh có thể trỏ nhiều entity IDs.",
+    "mechanism": "Entity retrieval là module độc lập và cần recall@k riêng.",
+    "tree_sha": "320cfb641da5e18871efc0c8f4533ced0d0a55db",
+    "blob_sha": "7d69c6652297a69d353c7e22284c122e6379977c",
+    "url": "https://github.com/LSX-UniWue/Semeval-2025-Task-2/blob/320cfb641da5e18871efc0c8f4533ced0d0a55db/src/utils/entity_retrieval.py#L24",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "320cfb641da5e18871efc0c8f4533ced0d0a55db"
+  },
+  {
+    "year": 2025,
+    "repo": "NatLibFi/Annif-LLMs4Subjects",
+    "path": "projects.toml",
+    "line": 42,
+    "lesson": "backend ensemble và sources cấu hình weighted fusion rõ ràng. Nhánh English BM đặt Bonsai 0.8377, MLLM 0.1623; BMX bổ sung XTransformer.",
+    "mechanism": "Đọc config cũng là đọc architecture: base models, weights, vocabulary và language routes.",
+    "tree_sha": "6112d8a131b066196803beb75952a71d0295c871",
+    "blob_sha": "23a6553dff4ab8f328feaa906e927f2d20af7ab7",
+    "url": "https://github.com/NatLibFi/Annif-LLMs4Subjects/blob/6112d8a131b066196803beb75952a71d0295c871/projects.toml#L42",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "6112d8a131b066196803beb75952a71d0295c871"
+  },
+  {
+    "year": 2025,
+    "repo": "ccx06/TableReasoner",
+    "path": "table_agent.py",
+    "line": 82,
+    "lesson": "act_pipeline tổ chức schema/query/program steps; execute_qa ở dòng 195 và simple_voting ở dòng 305 là hai block cần đọc tiếp. Đây là pipeline thực thi có feedback, không chỉ answer bằng prose.",
+    "mechanism": "Tách schema linking, program generation, execution feedback và output typing để ablate từng lỗi.",
+    "tree_sha": "e953f724442f5b8554eb21c54ddd5b2414299747",
+    "blob_sha": "21b947341f5ebcb8367f424860723e94cc9fd574",
+    "url": "https://github.com/ccx06/TableReasoner/blob/e953f724442f5b8554eb21c54ddd5b2414299747/table_agent.py#L82",
+    "reviewed_on": "2026-12-03",
+    "commit_sha": "e953f724442f5b8554eb21c54ddd5b2414299747"
+  }
+]
