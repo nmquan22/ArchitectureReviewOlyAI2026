@@ -1,0 +1,493 @@
+{
+  "order": 5,
+  "name": "LoResMT · Low-resource Translation",
+  "short": "LoResMT",
+  "cover": "LoResMT",
+  "year": "2024 → 2026",
+  "subtitle": "Dữ liệu, transfer và giới hạn của synthetic supervision",
+  "color": "#557C41",
+  "filename": "05_LoResMT_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "5 track 2026",
+    "4 mục đọc sâu",
+    "Translation & data"
+  ],
+  "sources": {
+    "W": [
+      "LoResMT 2026 proceedings",
+      "https://aclanthology.org/volumes/2026.loresmt-1/"
+    ],
+    "T": [
+      "Turkic challenge: official tracks, rules and chrF++",
+      "https://ods.ai/tracks/turkic-lores-mt"
+    ],
+    "K": [
+      "Russian-Kyrgyz winning system: curriculum and filtering",
+      "https://aclanthology.org/2026.loresmt-1.22/"
+    ],
+    "S": [
+      "Script Correction and Synthetic Pivoting 2026",
+      "https://aclanthology.org/2026.loresmt-1.20/"
+    ],
+    "E": [
+      "English-Tatar winning submission 2026",
+      "https://aclanthology.org/2026.loresmt-1.21/"
+    ],
+    "N": [
+      "No One-Size-Fits-All: five tracks 2026",
+      "https://aclanthology.org/2026.loresmt-1.17/"
+    ],
+    "V": [
+      "Consensus ensembles Russian-Kyrgyz 2026",
+      "https://aclanthology.org/2026.loresmt-1.24/"
+    ],
+    "B": [
+      "Rule-based, neural and LLM back-translation for Ladin",
+      "https://aclanthology.org/2024.loresmt-1.13/"
+    ],
+    "D": [
+      "Encoder-aware sequence-level KD, LoResMT 2025",
+      "https://aclanthology.org/2025.loresmt-1.15/"
+    ],
+    "CODE": [
+      "Script correction/pivoting notebooks",
+      "https://github.com/defdet/low-resource-langs-mt-adapt"
+    ],
+    "MODEL": [
+      "Russian-Kyrgyz winning model and linked resources",
+      "https://huggingface.co/Novokshanov/ru-ky-mt0-loresmt2026"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "TRACK MAP",
+      "title": "Low-resource không đồng nghĩa cấm pretrain",
+      "items": [
+        [
+          "p",
+          "LoResMT 2026 có challenge dịch sang 5 ngôn ngữ Turkic. Nguồn official cho phép open-weight models và dữ liệu ngoài, kể cả dữ liệu tổng hợp; hệ thương mại được tham gia nhưng không nhận giải. Không chuyển nguyên rules này sang Olympic scratch. [T]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Track",
+              "Câu hỏi kiến trúc/data nên học"
+            ],
+            [
+              "Russian → Kyrgyz",
+              "Curriculum, lọc parallel và synthetic"
+            ],
+            [
+              "Russian → Kazakh/Bashkir",
+              "Hệ chữ đúng và coverage của backbone"
+            ],
+            [
+              "English → Chuvash",
+              "Synthetic pivot hay ghép dữ liệu nhiều hướng"
+            ],
+            [
+              "English → Tatar",
+              "Độ phủ ngôn ngữ và tài nguyên pretrained"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Một winner không đại diện toàn workshop. Paper Kyrgyz [K] báo first place với chrF++ 49.1 trên combined official test; paper Tatar [E] báo Gemini first place 56.71. Đây là khác track và khác regime, không so trực tiếp hai con số."
+        ],
+        [
+          "p",
+          "Review thêm Ladin back-translation 2024 và encoder-aware KD 2025 để học supervision. Không có đủ bảng official đóng băng để chốt runner-up mọi track; sách chỉ ghi rank/score ở phạm vi nguồn xác minh được."
+        ]
+      ]
+    },
+    {
+      "tag": "TRANSLATION CONTRACT",
+      "title": "Loss nhỏ chưa chắc bản dịch đúng",
+      "items": [
+        [
+          "p",
+          "Source sentence → target sentence. Train teacher-forcing CE trên target, bỏ PAD. Inference autoregressive từ BOS/language token tới EOS; không được dùng target prefix gold. Detokenize đúng trước corpus-level scorer."
+        ],
+        [
+          "table",
+          [
+            [
+              "Đo gì?",
+              "Cần ghi lại"
+            ],
+            [
+              "chrF++",
+              "Character + word n-grams; dùng SacreBLEU config đúng task"
+            ],
+            [
+              "BLEU",
+              "Tokenizer/signature; corpus score, không mean sentence BLEU"
+            ],
+            [
+              "COMET/xCOMET",
+              "Pretrained evaluator và scale, không thay scorer chính"
+            ],
+            [
+              "Semantic slices",
+              "Names, numbers, negation, target language/script"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Split theo document/source cluster; deduplicate trước khi split. Tokenizer chỉ fit train. Synthetic target không được tạo từ reference dev/test; cùng câu qua pivot vẫn là leakage nếu đã xuất hiện bên kia split."
+        ],
+        [
+          "p",
+          "Scratch baseline hợp lý: phrase/nearest-neighbor lookup để kiểm corpus, sau đó encoder-decoder nhỏ BPE hoặc char-aware. Shared vocabulary chỉ khi alphabet/overlap có lợi; log UNK, tokens/word và độ dài target."
+        ],
+        [
+          "small",
+          "Beam 1/4/8 + length penalty là tuning search, không tạo thêm kiến thức ngôn ngữ. So latency và n-best oracle quality trước khi dành thời gian cho ensemble."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / SHARED TASK 2026",
+      "title": "Curriculum: nhiều dữ liệu rồi dữ liệu sạch",
+      "meta": "Russian-Kyrgyz · winner theo system paper",
+      "io": "Russian → Kyrgyz. Primary metric chrF++; [K] final 49.1 trên combined public/private official test. FLORES-200 là benchmark khác.",
+      "why": "Ở low-resource, nhiễu alignment/language và domain có thể lấn át lợi ích tăng data. Dữ liệu chất lượng cao ở cuối train có thể chỉnh lại hướng mà corpus lớn đã làm lệch.",
+      "evidence_table": [
+        [
+          "[K] FLORES devtest chrF++",
+          "Score"
+        ],
+        [
+          "Stage 1: multilingual standard quality",
+          "32.2"
+        ],
+        [
+          "Stage 2: high quality",
+          "43.0"
+        ],
+        [
+          "Stage 3: open-source synthetic",
+          "44.8"
+        ],
+        [
+          "Stage 4: synthetic dialogue",
+          "44.9"
+        ]
+      ],
+      "left_label": "Hệ gốc",
+      "left": "mT0-large pretrained, prune vocab để còn khoảng 800M parameters. OPUS multilingual + filtering script/lang/quality; FineWeb-2 synthetic và dialogue dịch bằng GPT-4o. [K]",
+      "right_label": "Điều phải tách",
+      "right": "Auxiliary-language test dùng mT0-small, không phải ablation trực tiếp final model. Stage scores nối tiếp nên không chứng minh độc lập từng nguồn data là causal gain.",
+      "lesson": "Data quality và stage schedule là hai biến riêng. Scratch adaptation cần so cùng số target tokens/update, kiểm subset sạch có quá nhỏ làm model quên domain khác không.",
+      "evidence_note": "Không gọi đây là train scratch. 49.1 official test khác 44.9 FLORES; không trộn bảng hai benchmark hoặc dùng xCOMET làm chrF++.",
+      "lab_title": "Thực hành: Curriculum: nhiều dữ liệu rồi dữ liệu sạch",
+      "spec": [
+        [
+          "Data",
+          "Dedup, language/script checks, length ratio và domain tags; giữ raw audit trail."
+        ],
+        [
+          "Model",
+          "Small encoder-decoder random init; auxiliary language ID nếu có."
+        ],
+        [
+          "Loss",
+          "CE + label smoothing; clean/noisy sampling ratio là biến kiểm soát."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Clean baseline",
+          "Train chỉ parallel được cấp; tự kiểm 50 mẫu alignment và scripts."
+        ],
+        [
+          "A1 · Data selection",
+          "Lọc hoặc reweight train theo heuristic, giữ compute. Report số mẫu bị loại và lỗi entity/number."
+        ],
+        [
+          "A2 · Curriculum",
+          "Noisy→clean vs mixed sampling trên cùng dữ liệu; cùng updates. Nếu có monolingual hợp lệ, thêm synthetic theo một tỷ lệ nhỏ."
+        ]
+      ],
+      "fail": [
+        "Classifier lọc nhầm tên riêng hoặc ngôn ngữ cực ít dữ liệu.",
+        "Quality filter pretrained trái rules scratch.",
+        "Curriculum cải một domain nhưng catastrophic forgetting domain khác."
+      ],
+      "budget": "Trong 5 giờ, heuristic filtering và mixed sampling rẻ hơn dựng toàn pipeline synthetic hàng triệu câu. Chỉ thêm nguồn ngoài khi đề cho phép.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/05_lores_curriculum.png",
+      "caption": "Bảng gốc: [K], Table 3, trang PDF 4: FLORES-200 devtest. Đây là bảng kết quả, không sơ đồ kiến trúc.",
+      "maxh": 145
+    },
+    {
+      "tag": "02 / SYSTEM PAPER 2026",
+      "title": "Script mismatch và synthetic pivot",
+      "meta": "Kazakh/Bashkir/Chuvash · public-score system report",
+      "io": "Source Russian/English → target đúng ngôn ngữ và hệ chữ. LoRA sửa default output script; Chuvash dùng synthetic pivot data. [S]",
+      "why": "Một model hiểu ngôn ngữ nhưng xuất sai script có thể nhận điểm thấp; prompt language name chưa chắc đủ. Dịch qua pivot lúc inference còn gây tích lũy lỗi.",
+      "evidence_table": [
+        [
+          "Public test chrF++ trong [S]",
+          "Baseline → adapted"
+        ],
+        [
+          "Russian-Kazakh",
+          "16.0 → 48.0"
+        ],
+        [
+          "Russian-Bashkir",
+          "28.0 → 52.0"
+        ],
+        [
+          "English-Chuvash",
+          "23.0 → 35.8"
+        ]
+      ],
+      "left_label": "Hệ gốc",
+      "left": "HY-MT1.5-7B + LoRA; parallel data sửa Arabic-script default sang Cyrillic. Với Chuvash, tạo English source offline từ Russian–Chuvash để train direct English→Chuvash. [S][CODE]",
+      "right_label": "Phân biệt",
+      "right": "Synthetic pivot: tạo dữ liệu trung gian offline, final inference một bước. Cascade: source→pivot→target lúc test, chạy hai model và truyền lỗi giữa bước.",
+      "lesson": "Không phải mọi “sửa output” đều là transliteration hợp lệ. Ngôn ngữ sai hoặc từ sai cần translation supervision; rule đổi chữ chỉ xử lý được hệ chữ.",
+      "evidence_note": "Các số là public test từ system paper, không official final rank. Không thể kết luận LoRA thắng model scratch vì khác pretraining và scale.",
+      "lab_title": "Thực hành: Script mismatch và synthetic pivot",
+      "spec": [
+        [
+          "Data",
+          "Label language + script audit; synthetic nguồn nào, target nào phải ghi rõ."
+        ],
+        [
+          "Model",
+          "Direct small seq2seq; optional shared encoder với language-specific decoder head."
+        ],
+        [
+          "Loss",
+          "Translation CE; language-ID auxiliary loss chỉ khi có nhãn train."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Audit",
+          "Đo target script rate, copy-source rate và chrF++; xác định sai script hay sai nghĩa."
+        ],
+        [
+          "A1 · Direct",
+          "Train direct pair; so char/BPE theo vocab coverage trên train."
+        ],
+        [
+          "A2 · Pivot data",
+          "Nếu có parallel phụ hợp lệ, tạo synthetic source rồi train direct; đối chứng cascade cùng inference budget."
+        ]
+      ],
+      "fail": [
+        "Script đúng nhưng ngôn ngữ họ hàng sai.",
+        "Synthetic source làm mất negation/name trong khi target giữ nguyên.",
+        "Domain của cặp pivot khác hẳn cặp direct."
+      ],
+      "budget": "Với bài Bana→Việt có điều kiện, route head và translator là hai nhiệm vụ; chỉ joint khi chứng minh shared encoder có ích bằng route-aware metric, không vì tiết kiệm một model.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "03 / PAPER 2024",
+      "title": "Back-translation: teacher mạnh chưa đủ",
+      "meta": "Ladin Val Badia · so RBMT/NMT/LLM",
+      "io": "Target-language monolingual y → reverse model tạo x-hat → train forward x-hat→y; đánh giá bản dịch trên data thật. [B]",
+      "why": "BT bổ sung target fluency với source synthetic. Nhưng teacher tốt trên benchmark khác không đảm bảo data tổng hợp hợp variant/domain đang học.",
+      "evidence_table": [
+        [
+          "So sánh trong [B]",
+          "Điều kiện cần hiểu"
+        ],
+        [
+          "Rule-based / neural / LLM reverse systems",
+          "Khác prior, coverage và cost"
+        ],
+        [
+          "Ladin variant-specific data",
+          "Không đồng nhất mọi Ladin dialect"
+        ],
+        [
+          "Kết quả tác giả",
+          "Các mô hình cuối có xu hướng hội tụ chất lượng gần nhau trong setting khảo sát"
+        ]
+      ],
+      "left_label": "Điểm phương pháp",
+      "left": "Tác giả fine-tune multilingual NMT với dữ liệu tạo bởi ba loại reverse system; không khẳng định mọi low-resource task không cần teacher mạnh.",
+      "right_label": "Adaptation scratch",
+      "right": "Reverse model train chỉ parallel được phép. Nếu reverse quá yếu, BT bơm noise; có thể thử copy/noisy-copy monolingual làm control để biết gain thực từ đâu.",
+      "lesson": "Cần giữ gold target monolingual, lọc source synthetic có lặp/nhầm ngôn ngữ và cân bằng real/synthetic. Đừng gọi dịch forward tạo target giả là back-translation.",
+      "evidence_note": "Không có leaderboard chung của paper này. Đây là nghiên cứu so data generation, không winner LoResMT 2024. Dùng nguyên corpus ngoài có thể trái luật thi.",
+      "lab_title": "Thực hành: Back-translation: teacher mạnh chưa đủ",
+      "spec": [
+        [
+          "Data",
+          "Real parallel + target monolingual; split document trước mọi synthesis."
+        ],
+        [
+          "Model",
+          "Reverse và forward seq2seq; cache synthetic source có version/checkpoint ID."
+        ],
+        [
+          "Loss",
+          "CE forward; weight real/synthetic riêng; không mặc định mọi pseudo pair như gold."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Real only",
+          "Baseline đủ convergence; ghi nguồn lỗi thiếu từ/fluency."
+        ],
+        [
+          "A1 · One-pass BT",
+          "Một reverse model, một lượng synthetic nhỏ; so cùng forward compute."
+        ],
+        [
+          "A2 · Filter/weight",
+          "Threshold theo quality proxy train-only; đối chứng random subset cùng size và noisy-copy."
+        ]
+      ],
+      "fail": [
+        "Reverse hallucination tạo alignment sai hàng loạt.",
+        "Monolingual variant khác khiến target distribution lệch.",
+        "Synthetic nhiều áp đảo gold nhỏ, validation loss đẹp nhưng chrF++ giảm."
+      ],
+      "budget": "5 giờ có thể không đủ train cả reverse lẫn forward. Đo throughput trước; BT chỉ đáng làm khi target monolingual và reverse quality đủ tốt.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "04 / PAPER 2025",
+      "title": "Distill cả encoder, không chỉ câu output",
+      "meta": "Encoder-aware sequence-level KD · nghiên cứu, không shared task",
+      "io": "Teacher tạo distilled translations; student học translation targets và cosine alignment giữa mean-pooled encoder vectors. [D]",
+      "why": "Sequence-level KD truyền cách sinh target nhưng có thể bỏ qua representation của source. Alignment đặt thêm supervision lên phần encoder.",
+      "evidence_table": [
+        [
+          "Khối trong [D]",
+          "Cơ chế"
+        ],
+        [
+          "Teacher",
+          "Frozen; train mixed-domain trước"
+        ],
+        [
+          "Student",
+          "Nhỏ hơn; train trên distilled mixed dataset"
+        ],
+        [
+          "Encoder loss L1",
+          "Cosine embedding trên pooled source representation"
+        ],
+        [
+          "Total objective",
+          "alpha·L1 + L2 translation NLL/KD"
+        ]
+      ],
+      "left_label": "Điểm kiến trúc",
+      "left": "Mean-pool encoder final states cho teacher/student trên cùng source, rồi cosine loss; decoder tiếp tục học target. Padding phải mask; dimension mismatch cần projection nếu triển khai khác.",
+      "right_label": "Đối chứng",
+      "right": "Vanilla sequence-level KD vs encoder-aware KD; thêm no-alignment control và các trọng số alpha. Paper khảo sát low-resource/domain adaptation, gồm English–Sinhala. [D]",
+      "lesson": "Một auxiliary loss có thể giúp nếu teacher representation tốt, nhưng ép alignment quá mạnh hạn chế student. Đo translation metric, không chỉ cosine similarity.",
+      "evidence_note": "50K sentences là setting nghiên cứu của paper, không mốc bảo đảm chạy 5 giờ. Nếu luật cấm checkpoint, teacher cũng phải train từ dữ liệu hợp lệ hoặc bỏ KD.",
+      "lab_title": "Thực hành: Distill cả encoder, không chỉ câu output",
+      "spec": [
+        [
+          "Data",
+          "Gold + teacher-generated target, provenance rõ; teacher không nhìn dev/test labels."
+        ],
+        [
+          "Model",
+          "Larger teacher / small student; freeze teacher, detach activations."
+        ],
+        [
+          "Loss",
+          "CE/KD + lambda(1−cos); mask PAD; projection khi cần."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Student gold",
+          "Model nhỏ train gold, đo trần thực dụng."
+        ],
+        [
+          "A1 · Sequence KD",
+          "Student học teacher output; so gold-only cùng update và data mix."
+        ],
+        [
+          "A2 · Encoder alignment",
+          "Thêm cosine loss, thử 2 mức lambda; đo OOD và speed student so teacher."
+        ]
+      ],
+      "fail": [
+        "Teacher yếu truyền bias và hallucination.",
+        "Quên detach teacher khiến compute/memory tăng ngoài dự kiến.",
+        "Cosine đẹp nhưng target adequacy giảm; scale loss lấn CE."
+      ],
+      "budget": "Trong thi scratch, KD chỉ hợp khi có teacher đã train hợp lệ và còn budget. Có thể dùng snapshot teacher/self-distillation, nhưng đó là đề xuất mới chưa tái lập paper.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/05_lores_kd.png",
+      "caption": "Hình gốc: [D], Figure 1, trang PDF 4: teacher frozen, student trainable và encoder cosine loss.",
+      "maxh": 160
+    }
+  ],
+  "extra": [
+    {
+      "tag": "SEARCH & ROUTING",
+      "title": "Ensemble và luồng dịch có điều kiện",
+      "items": [
+        [
+          "p",
+          "Paper ensemble Kyrgyz [V] chọn candidate bằng consensus chrF++ giữa outputs. Tác giả báo +1.37 ở public so best single, nhưng final private khác public. Đó là candidate selection, khác average logits ở từng bước decode; không thể cộng chênh lệch vào winner [K]."
+        ],
+        [
+          "table",
+          [
+            [
+              "Bài luyện",
+              "Cách đánh giá đúng"
+            ],
+            [
+              "Chỉ dịch khi input là Bana",
+              "Score routing và translation trên đúng subset; đo false-route riêng"
+            ],
+            [
+              "Separate LID + translator",
+              "Đơn giản debug; hai model có lỗi nối tiếp"
+            ],
+            [
+              "Shared encoder + LID head",
+              "Auxiliary BCE/CE + translation CE chỉ trên mẫu cần dịch"
+            ],
+            [
+              "Joint so separate",
+              "Cùng data/compute; không encode nhãn route từ test"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Ví dụ thiết kế riêng: L = L_route + lambda·1[needs_translation]·L_translation. Mẫu không cần dịch có thể copy bằng bypass. Không buộc decoder học target giả cho mọi input chỉ để làm tensor đồng kích thước."
+        ],
+        [
+          "p",
+          "Điều ưu tiên ôn: tokenizer/contract → tiny seq2seq → lọc dữ liệu → decode tuning → một upgrade theo lỗi. Synthetic, pivot và KD là lựa chọn có điều kiện; không checklist phải làm hết."
+        ],
+        [
+          "small",
+          "Nguồn 2026 [T][K][S][E][N][V], nghiên cứu BT 2024 [B], KD 2025 [D]. Các A0–A2 chưa được train/nộp; điểm trong sách thuộc hệ nguồn và benchmark được ghi riêng."
+        ]
+      ]
+    }
+  ]
+}

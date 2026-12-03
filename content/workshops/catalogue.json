@@ -90,5 +90,14 @@
     "pdf": "04_FEVER_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 12
+  },
+  {
+    "slug": "loresmt",
+    "label": "LoResMT",
+    "title": "LoResMT · Low-resource Translation",
+    "topics": 4,
+    "pdf": "05_LoResMT_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 14
   }
 ]
