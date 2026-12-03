@@ -1,4 +1,4 @@
-"""Chromium regression checks for all editions and responsive five-tab navigation."""
+"""Chromium regression checks for all editions and narrow four-tab navigation."""
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -9,12 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'outputs/site-qa';OUT.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args): pass
-server=None
-base=os.environ.get('PREVIEW_BASE_URL')
-if not base:
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    base=f'http://127.0.0.1:{server.server_port}/'
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+base=f'http://127.0.0.1:{server.server_port}/'
 checks=[]
 try:
     with sync_playwright() as pw:
@@ -32,7 +29,7 @@ try:
             assert page.locator('.architecture-stage').count()==4*count
             assert page.locator('.copy-code').count()==count+1
             nav=page.get_by_role('navigation',name='Chuyên mục')
-            assert nav.get_by_role('link').count()==5
+            assert nav.get_by_role('link').count()==4
             assert nav.locator('[aria-current="page"]').inner_text()==f'SemEval {year}'
             imgs=page.locator('article figure img')
             imgs.evaluate_all("els=>els.forEach(i=>i.loading='eager')")
@@ -54,7 +51,7 @@ try:
             checks.append(f'{year}: root alias, {count} tasks/crops, copy, zoom and search')
         for width in [360,390,768,1440]:
             page.set_viewport_size({'width':width,'height':950})
-            for path in ['docs/index.html','docs/semeval2024/index.html','docs/semeval2025/index.html','docs/semeval2026/index.html','docs/workshops2026/index.html','docs/v2/index.html','docs/projects/index.html']:
+            for path in ['docs/index.html','docs/semeval2024/index.html','docs/semeval2025/index.html','docs/semeval2026/index.html','docs/v2/index.html','docs/projects/index.html']:
                 page.goto(base+path,wait_until='networkidle')
                 nav=page.get_by_role('navigation',name='Chuyên mục')
                 for link in nav.get_by_role('link').all():
@@ -69,18 +66,17 @@ try:
                 assert page.locator('#menu-toggle').get_attribute('aria-expanded')=='false'
                 page.wait_for_timeout(250)
             page.screenshot(path=str(OUT/f'semeval-editions-{width}.png'))
-            checks.append(f'{width}px: all five tabs visible; study/SemEval/workshops/V2/projects fit')
+            checks.append(f'{width}px: all four tabs visible; study/2024/2025/2026/V2/projects fit')
         # Follow the top bar, rather than merely checking href strings.
-        for label in ['SemEval 2025','SemEval 2024','SemEval 2026','Workshops NLP 2026','Ôn tập']:
+        for label in ['SemEval 2025','SemEval 2024','SemEval 2026','Ôn tập']:
             page.get_by_role('navigation',name='Chuyên mục').get_by_role('link',name=label,exact=True).click()
             page.wait_for_load_state('networkidle')
             assert page.locator('.section-navigation [aria-current="page"]').inner_text()==label
-        checks.append('Five-way tab navigation, preserving the README study view')
+        checks.append('Four-way tab navigation, preserving the README study view')
         assert not errors,errors
         browser.close()
     report={'passed':True,'checks':checks,'page_errors':errors,'scope':'Reader UI and public-route behavior; no model training or leaderboard reproduction.'}
     (OUT/'editions-browser-qa.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
 finally:
-    if server:
-        server.shutdown();server.server_close()
+    server.shutdown();server.server_close()

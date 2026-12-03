@@ -19,9 +19,8 @@ jobs:
       - run: python scripts/validate_repo.py
       - run: python scripts/validate_semeval2024.py
       - run: python scripts/validate_semeval_editions.py
-      - run: python scripts/validate_workshops2026.py
       - run: python tests/semeval_mechanisms.py
-      - run: git diff --exit-code -- docs SOURCES.md index.html semeval2024 semeval2025 semeval2026 workshops2026
+      - run: git diff --exit-code -- docs SOURCES.md index.html semeval2024 semeval2025 semeval2026
   examples:
     runs-on: ubuntu-latest
     strategy:
@@ -37,8 +36,6 @@ jobs:
       - run: pip install torch==2.6.0 torchvision==0.21.0 --index-url https://download.pytorch.org/whl/cpu
       - run: pip install -r requirements.txt
       - run: python scripts/run_examples.py --track ${{ matrix.track }} --report outputs/${{ matrix.track }}-report.json
-      - if: matrix.track == 'nlp'
-        run: python tests/workshops_mechanisms.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:

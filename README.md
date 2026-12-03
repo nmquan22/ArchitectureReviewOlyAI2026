@@ -4,13 +4,11 @@ Bộ ôn Vision và NLP bằng tiếng Việt cho Nguyễn Minh Quân: **64 chư
 
 [Đọc website](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [Nguồn nghiên cứu](SOURCES.md) · [Kết quả kiểm tra](VALIDATION.md)
 
-**GitHub Pages:** [Ôn tập — README hiện tại](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [SemEval 2024](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2024/) · [SemEval 2025](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2025/) · [SemEval 2026](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2026/) · [Workshops NLP 2026](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops2026/)
+**GitHub Pages:** [Ôn tập — README hiện tại](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/) · [SemEval 2024](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2024/) · [SemEval 2025](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2025/) · [SemEval 2026](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/semeval2026/)
 
 Bản **SemEval 2024** có 10 task, winner/runner-up theo đúng track, 13 hình từ paper có thể phóng to, kiến trúc nâng từng bước, các experiment đã báo cáo, code từng block và bảng quyết định khi nào đổi hướng. [Nguồn Markdown](content/semeval2024/README.md). Điểm paper và ablation tự đề xuất được ghi riêng.
 
 Thanh điều hướng đã thêm **SemEval 2025** và **SemEval 2026**: đọc đủ 11 và 13 task, đối chiếu 48 system papers, 24 hình/bảng gốc, 24 block cơ chế và 96 bậc kiến trúc tự đề xuất. Mỗi task có experiments, điều kiện đổi hướng và nguồn chính thức; best-paper awards, leaderboard, các đội đồng hạng và trường hợp thiếu system paper được phân biệt rõ. [Nguồn 2025](content/semeval2025/README.md) · [Nguồn 2026](content/semeval2026/README.md).
-
-**Mới: [Workshops NLP 2026](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops2026/)** — BEA (độ khó từ), W-NUT (chuẩn hóa văn bản, có dữ liệu VI) và VarDial (phương ngữ). Có **14 bước nâng cấp ghi tên và nội dung cụ thể**, 6 hình/bảng paper, 3 sơ đồ scratch, code từng cell, review implementation pin commit và lịch ablation 5 giờ. Mỗi bước nêu lỗi kích hoạt, module/tensor/loss thay đổi, đối chứng và khi nào giữ/bỏ. Ưu tiên Ridge/SVM, CharCNN, BiLSTM và Transformer ký tự nhỏ; kết quả paper/pretrained được phân biệt với thực hành từ đầu. [Bài đầy đủ dạng Markdown](content/workshops2026/README.md) · [Kiểm tra kỹ thuật và giới hạn dữ liệu](research/workshops2026/VALIDATION.md).
 
 Mỗi chương: bài toán và tensor contract → baseline → điểm yếu → động cơ nâng cấp → kiến trúc → loss/decoding/metric → code → ablation5h → failure modes → câu tự kiểm tra → nguồn chính thức.
 

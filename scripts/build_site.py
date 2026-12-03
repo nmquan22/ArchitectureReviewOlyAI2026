@@ -152,8 +152,6 @@ readme_toc='<aside class="page-toc"><div>TRONG README</div>'+readme_md.toc+'</as
 from build_semeval import build as build_semeval
 for edition_year in [2024,2025,2026]:
     build_semeval(ROOT,edition_year)
-from build_workshops import build as build_workshops
-build_workshops(ROOT)
 
 # Pages can publish either main:/ or main:/docs. Keep the advertised URLs
 # working in the repository-root configuration without duplicating the reader.
@@ -168,7 +166,6 @@ def root_entrypoint(target, destination, title):
 root_entrypoint(ROOT/'index.html','docs/','Ôn tập Olympic AI')
 for edition_year in [2024,2025,2026]:
     root_entrypoint(ROOT/f'semeval{edition_year}/index.html',f'../docs/semeval{edition_year}/',f'SemEval {edition_year}')
-root_entrypoint(ROOT/'workshops2026/index.html','../docs/workshops2026/','NLP Workshops 2026')
 search=[]
 for i in ITEMS:
     text=(ROOT/i['path']).read_text()

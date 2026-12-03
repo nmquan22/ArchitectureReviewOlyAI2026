@@ -9,12 +9,9 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'outputs/site-qa';OUT.mkdir(parents=True,exist_ok=True)
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
-server=None
-root_base=os.environ.get('PREVIEW_BASE_URL')
-if not root_base:
-    server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
-    threading.Thread(target=server.serve_forever,daemon=True).start()
-    root_base=f'http://127.0.0.1:{server.server_port}/'
+server=ThreadingHTTPServer(('127.0.0.1',0),partial(Quiet,directory=str(ROOT)))
+threading.Thread(target=server.serve_forever,daemon=True).start()
+root_base=f'http://127.0.0.1:{server.server_port}/'
 base=root_base+'docs/'
 checks=[]
 try:
@@ -113,6 +110,4 @@ try:
     report={'passed':True,'browser':'Chromium','checks':checks,'page_errors':errors,'scope':'Reader/navigation/layout only; no model training or paper-score reproduction.'}
     (OUT/'browser-qa.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n')
     print(json.dumps(report,ensure_ascii=False))
-finally:
-    if server:
-        server.shutdown();server.server_close()
+finally:server.shutdown();server.server_close()
