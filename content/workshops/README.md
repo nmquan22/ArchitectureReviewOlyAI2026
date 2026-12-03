@@ -3,6 +3,7 @@
 Nội dung đầy đủ, PDF và mục thực hành cho từng workshop. Nguồn biên soạn nằm trong review.json của từng workshop; Markdown và website được dựng offline bằng `python scripts/build_site.py`.
 
 - [Image Matching 2026](image-matching/README.md) · 4 mục
+- [NTIRE 2024](ntire2024/README.md) · 8 mục
 - [NTIRE 2026 Extended](ntire2026/README.md) · 8 mục
 - [VAND 2025–2026](vand/README.md) · 4 mục
 - [FGVC13 2026](fgvc13/README.md) · 4 mục

@@ -1,0 +1,119 @@
+[
+  {
+    "file": "figures/esr_span.png",
+    "source": "ESR",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Ren_The_Ninth_NTIRE_2024_Efficient_Super-Resolution_Challenge_Report_CVPRW_2024_paper.pdf",
+    "pdf_page": 7,
+    "crop_points": [
+      45,
+      35,
+      550,
+      344
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/sr_ssformer.png",
+    "source": "SR",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Chen_NTIRE_2024_Challenge_on_Image_Super-Resolution_x4_Methods_and_Results_CVPRW_2024_paper.pdf",
+    "pdf_page": 4,
+    "crop_points": [
+      300,
+      40,
+      550,
+      205
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/lle_esdnet.png",
+    "source": "LLE",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Liu_NTIRE_2024_Challenge_on_Low_Light_Image_Enhancement_Methods_and_CVPRW_2024_paper.pdf",
+    "pdf_page": 3,
+    "crop_points": [
+      300,
+      516,
+      550,
+      612
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/lle_retinexformer.png",
+    "source": "LLE",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Liu_NTIRE_2024_Challenge_on_Low_Light_Image_Enhancement_Methods_and_CVPRW_2024_paper.pdf",
+    "pdf_page": 5,
+    "crop_points": [
+      45,
+      35,
+      550,
+      361
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/shadow_hirformer.png",
+    "source": "SHADOW",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Vasluianu_NTIRE_2024_Image_Shadow_Removal_Challenge_Report_CVPRW_2024_paper.pdf",
+    "pdf_page": 6,
+    "crop_points": [
+      45,
+      35,
+      550,
+      458
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/compressed_promptcir.png",
+    "source": "COMPRESSED",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Yang_NTIRE_2024_Challenge_on_Blind_Enhancement_of_Compressed_Image_Methods_CVPRW_2024_paper.pdf",
+    "pdf_page": 3,
+    "crop_points": [
+      45,
+      36,
+      293,
+      196
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/dehaze_dual_branch.png",
+    "source": "DEHAZE",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Ancuti_NTIRE_2024_Dense_and_Non-Homogeneous_Dehazing_Challenge_Report_CVPRW_2024_paper.pdf",
+    "pdf_page": 4,
+    "crop_points": [
+      45,
+      35,
+      550,
+      230
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/stereo_swinfirssr.png",
+    "source": "STEREO",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Wang_NTIRE_2024_Challenge_on_Stereo_Image_Super-Resolution_Methods_and_Results_CVPRW_2024_paper.pdf",
+    "pdf_page": 5,
+    "crop_points": [
+      45,
+      35,
+      550,
+      379
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  },
+  {
+    "file": "figures/iqa_prompt.png",
+    "source": "IQA",
+    "url": "https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Liu_NTIRE_2024_Quality_Assessment_of_AI-Generated_Content_Challenge_CVPRW_2024_paper.pdf",
+    "pdf_page": 7,
+    "crop_points": [
+      45,
+      35,
+      550,
+      228
+    ],
+    "attribution": "Hình thuộc tác giả paper gốc; trích cho mục đích học tập, không sửa nội dung hình."
+  }
+]

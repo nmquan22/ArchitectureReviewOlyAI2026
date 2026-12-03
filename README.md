@@ -10,13 +10,14 @@ Bản **SemEval 2024** có 10 task, winner/runner-up theo đúng track, 13 hình
 
 Thanh điều hướng đã thêm **SemEval 2025** và **SemEval 2026**: đọc đủ 11 và 13 task, đối chiếu 48 system papers, 24 hình/bảng gốc, 24 block cơ chế và 96 bậc kiến trúc tự đề xuất. Mỗi task có experiments, điều kiện đổi hướng và nguồn chính thức; best-paper awards, leaderboard, các đội đồng hạng và trường hợp thiếu system paper được phân biệt rõ. [Nguồn 2025](content/semeval2025/README.md) · [Nguồn 2026](content/semeval2026/README.md).
 
-## 8 workshop Vision
+## 9 workshop Vision
 
-Đọc trọn **38 mục phân tích sâu**, có motivation, architecture, hình từ paper gốc, kết quả và giới hạn bằng chứng, failure modes và lộ trình A0–A2 chưa chạy. Mỗi workshop có tab riêng ở trên cùng: **một hàng cuộn ngang**, nút trái/phải, kéo bằng chuột hoặc vuốt và danh sách mở/thu gọn; dùng chung cho Ôn tập, SemEval, v2 và Projects.
+Đọc trọn **46 mục phân tích sâu**, có motivation, architecture, hình từ paper gốc, kết quả và giới hạn bằng chứng, failure modes và lộ trình A0–A2 chưa chạy. Mỗi workshop có tab riêng ở trên cùng: **một hàng cuộn ngang**, nút trái/phải, kéo bằng chuột hoặc vuốt và danh sách mở/thu gọn; dùng chung cho Ôn tập, SemEval, v2 và Projects.
 
 | Workshop | Đọc sâu | Website |
 | --- | ---: | --- |
 | Image Matching 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/image-matching/) |
+| NTIRE 2024 | 8 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/ntire2024/) |
 | NTIRE 2026 mở rộng | 8 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/ntire2026/) |
 | VAND 2025–2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/vand/) |
 | FGVC13 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/fgvc13/) |

@@ -7,6 +7,14 @@
     "pdf": "01_Image_Matching_2026_Review_VI.pdf"
   },
   {
+    "slug": "ntire2024",
+    "label": "NTIRE 2024",
+    "title": "NTIRE 2024",
+    "topics": 8,
+    "pdf": "NTIRE2024_Review_VI.pdf",
+    "track": "Vision"
+  },
+  {
     "slug": "ntire2026",
     "label": "NTIRE 2026",
     "title": "NTIRE 2026 Extended",

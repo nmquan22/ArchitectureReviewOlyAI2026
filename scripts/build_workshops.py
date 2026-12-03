@@ -15,6 +15,8 @@ def build(root=ROOT):
   slug=item['slug'];d=json.loads((base/slug/'review.json').read_text());dest=out/slug;dest.mkdir(exist_ok=True)
   shutil.copytree(base/slug/'figures',dest/'figures',dirs_exist_ok=True)
   shutil.copyfile(base/slug/d['filename'],dest/d['filename'])
+  for filename,label in d.get('downloads',[]):
+   shutil.copyfile(base/slug/filename,dest/filename)
   def fmt(value):
    s=html.escape(str(value),quote=False)
    for tag in ['b','i','br','br/','/b','/i']:
@@ -38,7 +40,10 @@ def build(root=ROOT):
    return body+'</section>'
   body='<h1>'+fmt(d['name'])+'</h1><p class="workshop-deck">'+fmt(d['subtitle'])+'</p>'
   body+='<div class="workshop-stats">'+''.join('<span>'+fmt(s)+'</span>' for s in d['stats'])+'</div>'
-  body+='<div class="workshop-downloads"><a href="'+d['filename']+'" download>Tải bản PDF ↓</a><a href="../index.html">Tất cả workshop</a><a href="../Vision_8_Workshops_Complete_Review_VI.pdf">PDF gộp Vision · 133 trang</a></div>'
+  collection='<a href="../Vision_8_Workshops_Complete_Review_VI.pdf">PDF gộp Vision · 133 trang</a>' if d.get('include_original_collection',True) else ''
+  body+='<div class="workshop-downloads"><a href="'+d['filename']+'" download>Tải bản PDF ↓</a><a href="../index.html">Tất cả workshop</a>'+collection+'</div>'
+  if d.get('downloads'):
+   body+='<div class="workshop-downloads">'+''.join('<a href="'+html.escape(filename,quote=True)+'" download>'+html.escape(label)+'</a>' for filename,label in d['downloads'])+'</div>'
   body+='<blockquote>Nguồn đối chiếu đến '+d.get('review_date','03/12/2026')+'. Kết quả từ nguồn và đề xuất A0–A2 được ghi riêng; chưa train tái lập winner. Bản gốc có pretrained systems, các lab gợi ý cách rút nhỏ theo rules của kỳ thi.</blockquote>'
   for n,pg in enumerate(d['intro'],1):body+=generic(pg,f'intro-{n}')
   nav='';toc='<a href="#main">Tổng quan &amp; phạm vi</a>'
@@ -49,6 +54,7 @@ def build(root=ROOT):
    body+='<div class="workshop-contract"><strong>Input → Output</strong><p>'+fmt(t['io'])+'</p></div><h3>Motivation</h3><p>'+fmt(t['why'])+'</p>'+table(t['evidence_table'])
    body+='<div class="workshop-methods"><div><h3>'+fmt(t['left_label'])+'</h3><p>'+fmt(t['left'])+'</p></div><div><h3>'+fmt(t['right_label'])+'</h3><p>'+fmt(t['right'])+'</p></div></div>'
    if t.get('figure'):body+=figure(t['figure'],t['caption'])
+   for path,caption in t.get('figures',[]):body+=figure(path,caption)
    body+='<h3>Điều đáng học</h3><p>'+fmt(t['lesson'])+'</p><div class="decision-note"><strong>Giới hạn bằng chứng.</strong> '+fmt(t['evidence_note'])+'</div>'
    body+='<h3>'+fmt(t['lab_title'])+'</h3><p class="workshop-proposal">A0–A2 · Đề xuất thực hành chưa chạy</p>'+table([['Khối','Dữ liệu / model / loss']]+t['spec'])
    body+='<div class="architecture-ladder">'+''.join('<div class="architecture-stage"><span class="stage-id">'+html.escape(a.split(' · ')[0])+'</span><h4>'+fmt(a)+'</h4><p>'+fmt(b)+'</p></div>' for a,b in t['steps'])+'</div>'

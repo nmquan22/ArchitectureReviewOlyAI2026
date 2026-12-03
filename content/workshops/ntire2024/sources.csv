@@ -1,0 +1,20 @@
+key,title,url
+OFFICIAL,NTIRE 2024 - trang workshop và danh sách challenge,https://cvlai.net/ntire/2024/
+ESR,The Ninth NTIRE 2024 Efficient Super-Resolution Challenge Report,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Ren_The_Ninth_NTIRE_2024_Efficient_Super-Resolution_Challenge_Report_CVPRW_2024_paper.pdf
+SR,NTIRE 2024 Challenge on Image Super-Resolution (x4): Methods and Results,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Chen_NTIRE_2024_Challenge_on_Image_Super-Resolution_x4_Methods_and_Results_CVPRW_2024_paper.pdf
+LLE,NTIRE 2024 Challenge on Low Light Image Enhancement: Methods and Results,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Liu_NTIRE_2024_Challenge_on_Low_Light_Image_Enhancement_Methods_and_CVPRW_2024_paper.pdf
+SHADOW,NTIRE 2024 Image Shadow Removal Challenge Report,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Vasluianu_NTIRE_2024_Image_Shadow_Removal_Challenge_Report_CVPRW_2024_paper.pdf
+COMPRESSED,NTIRE 2024 Challenge on Blind Enhancement of Compressed Image: Methods and Results,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Yang_NTIRE_2024_Challenge_on_Blind_Enhancement_of_Compressed_Image_Methods_CVPRW_2024_paper.pdf
+DEHAZE,NTIRE 2024 Dense and Non-Homogeneous Dehazing Challenge Report,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Ancuti_NTIRE_2024_Dense_and_Non-Homogeneous_Dehazing_Challenge_Report_CVPRW_2024_paper.pdf
+STEREO,NTIRE 2024 Challenge on Stereo Image Super-Resolution: Methods and Results,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Wang_NTIRE_2024_Challenge_on_Stereo_Image_Super-Resolution_Methods_and_Results_CVPRW_2024_paper.pdf
+IQA,NTIRE 2024 Quality Assessment of AI-Generated Content Challenge,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Liu_NTIRE_2024_Quality_Assessment_of_AI-Generated_Content_Challenge_CVPRW_2024_paper.pdf
+SPAN,Swift Parameter-free Attention Network for Efficient Super-Resolution,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Wan_Swift_Parameter-free_Attention_Network_for_Efficient_Super-Resolution_CVPRW_2024_paper.pdf
+PROMPT,PromptCIR: Blind Compressed Image Restoration with Prompt Learning,https://openaccess.thecvf.com/content/CVPR2024W/NTIRE/papers/Li_PromptCIR_Blind_Compressed_Image_Restoration_with_Prompt_Learning_CVPRW_2024_paper.pdf
+ESR-CODE,Official NTIRE 2024 Efficient SR implementations,https://github.com/Amazingren/NTIRE2024_ESR
+SPAN-CODE,SPAN - implementation tác giả,https://github.com/hongyuanyu/span
+SR-CODE,Official NTIRE 2024 Image SR x4 implementations,https://github.com/zhengchen1999/NTIRE2024_ImageSR_x4
+LLE-CODE,Official NTIRE 2024 Low Light Enhancement,https://github.com/AVC2-UESTC/NTIRE24-LLE
+RETINEX-CODE,Retinexformer - implementation tác giả,https://github.com/caiyuanhao1998/Retinexformer
+PROMPT-CODE,PromptCIR - winning solution,https://github.com/lbc12345/PromptCIR-NTIRE24
+PIXEL-CODE,PixelArtAI - runner-up compressed image enhancement,https://github.com/zdyshine/BasicSR-NTIRE2024-Compressed-Image
+WSRD,WSRD - tác giả dataset shadow removal,https://github.com/fvasluianu97/WSRD-DNSR
