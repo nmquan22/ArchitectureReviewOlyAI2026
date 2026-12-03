@@ -18,7 +18,7 @@ try:
    slug=item['slug'];page.goto(base+f'workshops/{slug}/?review=1#task-2',wait_until='networkidle')
    page.wait_for_url(f'**/docs/workshops/{slug}/?review=1#task-2')
    assert page.locator('.task-review').count()==item['topics']
-   assert page.locator('.section-navigation a').count()==12
+   assert page.locator('.section-navigation a').count()==4+len(cat)
    assert page.locator('.section-navigation [aria-current]').inner_text()==item['label']
    images=page.locator('article figure img');images.evaluate_all("els=>els.forEach(i=>i.loading='eager')")
    page.wait_for_function("[...document.querySelectorAll('article figure img')].every(i=>i.complete&&i.naturalWidth>0)")
@@ -37,16 +37,16 @@ try:
     assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(path,width,'body overflow')
     active=nav.locator('[aria-current]');r=active.bounding_box();assert r and r['x']>=box['x']-1 and r['x']+r['width']<=box['x']+box['width']+1,(path,width,'active tab clipped')
     if width<=768:assert nav.evaluate('e=>e.scrollWidth>e.clientWidth'),(path,width,'expected overflow')
-   checks.append(f'{width}px: twelve tabs on one row, active tab revealed, no page overflow across all readers')
+   checks.append(f'{width}px: all tabs on one row, active tab revealed, no page overflow across all readers')
   page.set_viewport_size({'width':390,'height':960});page.goto(base+'docs/index.html',wait_until='networkidle');nav=page.locator('.section-navigation')
   page.get_by_role('button',name='Cuộn chuyên mục sang phải').click();page.wait_for_function("document.querySelector('.section-navigation').scrollLeft>40")
   page.get_by_role('button',name='Mở danh sách chuyên mục').click();assert page.locator('#section-nav-menu').is_visible()
   page.keyboard.press('Escape');assert not page.locator('#section-nav-menu').is_visible()
-  page.get_by_role('button',name='Mở danh sách chuyên mục').click();page.locator('#section-nav-menu').get_by_role('link',name='DataCV 2026',exact=True).click();page.wait_for_load_state('networkidle')
-  assert '/datacv2026/' in page.url
+  page.get_by_role('button',name='Mở danh sách chuyên mục').click();page.locator('#section-nav-menu').get_by_role('link',name=cat[-1]['label'],exact=True).click();page.wait_for_load_state('networkidle')
+  assert '/'+cat[-1]['slug']+'/' in page.url
   page.screenshot(path=str(OUT/'mobile-datacv.png'))
   nav=page.locator('.section-navigation');nav.locator('[aria-current]').focus();page.keyboard.press('Home');assert page.evaluate('document.activeElement.textContent')=='Ôn tập'
-  page.keyboard.press('End');assert page.evaluate('document.activeElement.textContent')=='DataCV 2026'
+  page.keyboard.press('End');assert page.evaluate('document.activeElement.textContent')==cat[-1]['label']
   page.get_by_role('button',name='Mở danh sách chuyên mục').click();page.screenshot(path=str(OUT/'mobile-menu.png'));page.keyboard.press('Escape')
   checks.append('Arrow scrolling, expandable/collapsible list, cross-workshop click and Home/End keyboard navigation')
   page.set_viewport_size({'width':1440,'height':960});page.goto(base+'docs/workshops/fgvc13/#task-1',wait_until='networkidle')

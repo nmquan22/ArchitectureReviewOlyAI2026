@@ -1,6 +1,6 @@
-# 8 workshop Vision
+# Workshop Vision và NLP
 
-129 trang review, 38 mục đọc sâu. Nguồn biên soạn nằm trong review.json của từng workshop; Markdown và website được dựng offline bằng `python scripts/build_site.py`.
+Nội dung đầy đủ, PDF và mục thực hành cho từng workshop. Nguồn biên soạn nằm trong review.json của từng workshop; Markdown và website được dựng offline bằng `python scripts/build_site.py`.
 
 - [Image Matching 2026](image-matching/README.md) · 4 mục
 - [NTIRE 2026 Extended](ntire2026/README.md) · 8 mục
@@ -10,6 +10,7 @@
 - [PBVS 2026](pbvs2026/README.md) · 6 mục
 - [XAI4CV 2026](xai4cv/README.md) · 4 mục
 - [DataCV 2026](datacv2026/README.md) · 4 mục
+- [W-NUT · Noisy Text](wnut/README.md) · 4 mục
 
 [PDF gộp](Vision_8_Workshops_Complete_Review_VI.pdf) · [Bản đồ đọc](00_Vision_Workshops_Reading_Map_VI.pdf) · [Nguồn CSV](Vision_8_Workshops_Sources.csv)
 

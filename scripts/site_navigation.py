@@ -1,6 +1,6 @@
 """Shared section navigation for all deterministic GitHub Pages readers."""
 from pathlib import Path
-import shutil
+import shutil,json
 
 WORKSHOPS = [
     ('image-matching', 'Image Matching', 'Image Matching 2026'),
@@ -17,7 +17,8 @@ SECTIONS = [('study', 'Ôn tập', 'index.html'),
             ('semeval2024', 'SemEval 2024', 'semeval2024/index.html'),
             ('semeval2025', 'SemEval 2025', 'semeval2025/index.html'),
             ('semeval2026', 'SemEval 2026', 'semeval2026/index.html')]
-SECTIONS += [(key, label, f'workshops/{key}/index.html') for key, label, _ in WORKSHOPS]
+CATALOGUE = json.loads((Path(__file__).resolve().parents[1]/'content/workshops/catalogue.json').read_text())
+SECTIONS += [(x['slug'], x['label'], f"workshops/{x['slug']}/index.html") for x in CATALOGUE]
 
 
 def section_navigation(prefix='', current='study'):

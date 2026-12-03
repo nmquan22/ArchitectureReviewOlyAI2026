@@ -15,7 +15,8 @@ class Page(HTMLParser):
   if 'id' in a:self.ids.append(a['id'])
  def handle_data(self,s):self.text.append(s)
 base=ROOT/'content/workshops';catalogue=json.loads((base/'catalogue.json').read_text());total=0;figures=0
-check(len(catalogue)==8,'Expected eight workshops')
+check(len(catalogue)>=8,'Original eight Vision workshops must remain')
+check(len({x['slug'] for x in catalogue})==len(catalogue),'Duplicate workshop slug')
 for item in catalogue:
  slug=item['slug'];d=json.loads((base/slug/'review.json').read_text());path=ROOT/f'docs/workshops/{slug}/index.html';page=Page(path.read_text());total+=len(d['topics'])
  check(len(page.ids)==len(set(page.ids)),slug+': duplicate IDs')
@@ -54,6 +55,6 @@ for path in (ROOT/'docs').rglob('*.html'):
  links=[a['href'] for t,a in page.tags if t=='a' and a.get('href')]
  for key,label,url in SECTIONS:check(any(h.endswith(url) for h in links),str(path.relative_to(ROOT))+': missing '+key)
  check(any(t=='script' and a.get('src','').endswith('section-navigation.js') for t,a in page.tags),str(path)+': missing navigation behavior')
-check(total==38,'Expected 38 detailed sections')
+check(total==sum(x['topics'] for x in catalogue),'Catalogue topic counts disagree')
 if errors:print('\n'.join(errors));sys.exit(1)
-print(f'PASS: 8 workshops, {total} sections, {figures} attributed figures; complete prose, downloads, deep links and twelve-tab navigation across all readers.')
+print(f'PASS: {len(catalogue)} workshops, {total} sections, {figures} attributed figures; complete prose, downloads, deep links and shared navigation across all readers.')

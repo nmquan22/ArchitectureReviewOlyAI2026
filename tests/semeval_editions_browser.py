@@ -29,7 +29,7 @@ try:
             assert page.locator('.architecture-stage').count()==4*count
             assert page.locator('.copy-code').count()==count+1
             nav=page.get_by_role('navigation',name='Chuyên mục')
-            assert nav.get_by_role('link').count()==12
+            assert nav.get_by_role('link').count()==4+len(json.loads((ROOT/'content/workshops/catalogue.json').read_text()))
             assert nav.locator('[aria-current="page"]').inner_text()==f'SemEval {year}'
             imgs=page.locator('article figure img')
             imgs.evaluate_all("els=>els.forEach(i=>i.loading='eager')")

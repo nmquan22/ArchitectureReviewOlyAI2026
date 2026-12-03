@@ -54,5 +54,14 @@
     "title": "DataCV 2026",
     "topics": 4,
     "pdf": "08_DataCV_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "wnut",
+    "label": "W-NUT",
+    "title": "W-NUT · Noisy Text",
+    "topics": 4,
+    "pdf": "01_WNUT_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 14
   }
 ]

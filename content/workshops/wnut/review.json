@@ -1,0 +1,490 @@
+{
+  "order": 1,
+  "name": "W-NUT · Noisy Text",
+  "short": "W-NUT",
+  "cover": "W-NUT",
+  "year": "2021 → 2026",
+  "subtitle": "Chuẩn hóa nhiễu, code-switching và giới hạn của biểu diễn",
+  "color": "#087F8C",
+  "filename": "01_WNUT_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "Task + 3 paper",
+    "4 mục đọc sâu",
+    "Scratch & robustness"
+  ],
+  "sources": {
+    "W": [
+      "W-NUT 2026: official program",
+      "https://noisy-text.github.io/2026/"
+    ],
+    "T": [
+      "MultiLexNorm 2026: official task, data, ERR",
+      "https://noisy-text.github.io/2026/multi-lexnorm.html"
+    ],
+    "C": [
+      "MultiLexNorm2026: code and scoring",
+      "https://github.com/WeerayutBu/MultiLexNorm2026"
+    ],
+    "O": [
+      "MultiLexNorm 2021 overview; Table 4 ranking",
+      "https://aclanthology.org/2021.wnut-1.55/"
+    ],
+    "U": [
+      "ÚFAL at MultiLexNorm 2021: ByT5 normalization",
+      "https://aclanthology.org/2021.wnut-1.54/"
+    ],
+    "R": [
+      "The Curse of Multilinguality in Lexical Normalization",
+      "https://aclanthology.org/2026.wnut-1.22/"
+    ],
+    "N": [
+      "TurEngMix: Turkish-English LID and NER",
+      "https://aclanthology.org/2026.wnut-1.24/"
+    ],
+    "F": [
+      "LLMs are Easily Startled: Lookalike Character Noise",
+      "https://aclanthology.org/2026.wnut-1.12/"
+    ],
+    "V": [
+      "ViLexNorm: Vietnamese lexical normalization",
+      "https://aclanthology.org/2024.eacl-long.85/"
+    ],
+    "P": [
+      "MultiLexNorm++: Asian languages benchmark preprint",
+      "https://arxiv.org/abs/2601.16623"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "BẢN ĐỒ ĐỌC",
+      "title": "W-NUT không chỉ là sửa chính tả",
+      "items": [
+        [
+          "p",
+          "W-NUT nghiên cứu văn bản người dùng: slang, viết tắt, code-switching và dạng chữ không chuẩn. Bản 2026 có MultiLexNorm và 26 paper trong chương trình. Hai nhãn Best Paper thuộc nghiên cứu multilinguality và Unicode fragility; đó không phải danh hiệu winner của shared task. [W]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Mảng",
+              "Chọn đọc",
+              "Bài học"
+            ],
+            [
+              "Normalization",
+              "MultiLexNorm 2026 + ÚFAL 2021",
+              "Copy đúng, split/merge, dùng ngữ cảnh"
+            ],
+            [
+              "Data efficiency",
+              "Curse of Multilinguality 2026",
+              "Kiểm soát dung lượng và ngân sách dữ liệu"
+            ],
+            [
+              "Sequence labeling",
+              "TurEngMix 2026",
+              "Nhận diện ngôn ngữ, entity, hậu tố"
+            ],
+            [
+              "Robustness",
+              "Lookalike noise 2026",
+              "Tokenizer coverage khác năng lực suy luận"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Chưa có nguồn bảng xếp hạng MultiLexNorm 2026 đủ rõ để xác nhận winner/runner-up. Ranking trong sách ghi rõ là 2021. Các paper 2026 được đọc như nghiên cứu, không gán thành solution thi."
+        ],
+        [
+          "p",
+          "Trong kỳ thi train từ đầu, ưu tiên MFR/copy baseline, char encoder-decoder nhỏ và char-aware tagging. ByT5 pretrained được đọc để hiểu cách biểu diễn input/output, không dùng làm checkpoint nếu luật cấm."
+        ]
+      ]
+    },
+    {
+      "tag": "TASK CONTRACT",
+      "title": "MultiLexNorm: đúng chuỗi và đúng alignment",
+      "items": [
+        [
+          "p",
+          "Input là token đã tách, output chuẩn hóa theo từng đơn vị alignment. Không chỉ sửa từng token 1–1: có thể tách 1–n hoặc gộp n–1; một số ngôn ngữ chấm cả hoa/thường. Bản mở rộng có 17 setting, bao gồm các cặp code-switched, thêm Indonesian, Japanese, Korean, Thai và Vietnamese. [T][P]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Tình huống",
+              "Ý nghĩa trong ERR"
+            ],
+            [
+              "Gold cần sửa, hệ sửa đúng",
+              "TP"
+            ],
+            [
+              "Gold giữ nguyên, hệ tự sửa",
+              "FP"
+            ],
+            [
+              "Gold cần sửa, hệ giữ hoặc sửa sai",
+              "FN; sửa sai không đếm thêm FP"
+            ],
+            [
+              "Gold giữ nguyên, hệ giữ nguyên",
+              "TN"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "ERR = (TP − FP)/(TP + FN), tương đương (accuracy − LAI)/(1 − LAI). Ví dụ tự tạo: 20 chỗ cần sửa, sửa đúng 12 và làm hỏng 3 chỗ đúng → ERR = 45%. Copy-all có ERR = 0 dù accuracy có thể cao."
+        ],
+        [
+          "p",
+          "Trang task mô tả trọng số overall: 50% trung bình ERR nhóm ngôn ngữ mới + 50% nhóm gốc. Ví dụ data dùng load_dataset(\"weerayut/multilexnorm2026-pub\"); kiểm tra split/quyền truy cập trước khi chạy. Kho chính thức chứa scorer và demo. [T][C]"
+        ],
+        [
+          "small",
+          "Nguồn chính thức có chỗ không khớp giữa bảng và mô tả MFR cho Korean. Không suy ra ranking từ các số baseline rời rạc. Việt ngữ: đọc thêm ViLexNorm để hiểu nhãn, lỗi bỏ dấu và tiếng lóng. [V]"
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / SOLUTION 2021",
+      "title": "Copy có ngữ cảnh: ÚFAL và ByT5",
+      "meta": "MultiLexNorm 2021 · rank chính thức; pretrained",
+      "io": "Câu nhiễu + marker bao quanh token đích → chuỗi chuẩn hóa của token đó; có thể sinh nhiều từ. Metric: macro ERR.",
+      "why": "Sinh lại cả câu dễ mất alignment và vô tình sửa phần đã đúng. Đánh dấu một token rồi chỉ sinh phần thay thế giữ ngữ cảnh trong encoder, giảm gánh nặng decoder. [U]",
+      "evidence_table": [
+        [
+          "Hệ / nguồn",
+          "Macro ERR (%)"
+        ],
+        [
+          "ÚFAL-2 / Table 4 [O]",
+          "67.3"
+        ],
+        [
+          "ÚFAL-1 / cùng đội",
+          "66.2"
+        ],
+        [
+          "HEL-LJU-2 / đội khác, có organizer",
+          "53.6"
+        ],
+        [
+          "MFR baseline",
+          "38.4"
+        ]
+      ],
+      "left_label": "ÚFAL",
+      "left": "ByT5 byte encoder-decoder; đầu vào có sentinel X/Y đánh dấu token. Pretraining mC4, thêm synthetic noise trên Wikipedia, fine-tune; run 2 ensemble 4 mô hình. [U]",
+      "right_label": "Đối chiếu",
+      "right": "HEL-LJU là đội đứng sau trong bảng, không phải ÚFAL-1. Không dùng chênh lệch điểm để kết luận riêng byte tokenization tạo ra toàn bộ lợi ích. [O]",
+      "lesson": "Output contract là một inductive bias: giữ alignment ngay từ thiết kế bài toán. Byte-level tránh UNK ký tự nhưng chuỗi dài hơn; lợi ích pretrained và synthetic data phải tách khỏi kiến trúc.",
+      "evidence_note": "Ranking 2021, không phải 2026. Hệ dùng nguồn ngoài/pretraining; A0–A2 dưới đây là bài tập mới, chưa tái lập điểm.",
+      "lab_title": "Thực hành: Copy có ngữ cảnh: ÚFAL và ByT5",
+      "spec": [
+        [
+          "Data",
+          "Split theo câu/post; marker không được chứa gold."
+        ],
+        [
+          "Model",
+          "Char BiLSTM-attention hoặc Transformer 3/3 nhỏ; target token có EOS."
+        ],
+        [
+          "Loss",
+          "Teacher-forcing CE, bỏ PAD; chấm chuỗi exact sau decoding."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Copy + MFR",
+          "Từ điển raw→dạng gold phổ biến nhất chỉ trên train; từ chưa thấy giữ nguyên."
+        ],
+        [
+          "A1 · Contextual generation",
+          "Char encoder-decoder đọc cả cửa sổ quanh marker. So sánh token-only ở cùng ngân sách update."
+        ],
+        [
+          "A2 · Edit gate",
+          "Một head dự đoán cần sửa; chỉ decode khi confidence vượt ngưỡng chọn bằng dev ERR. Đo cả lỗi gate bỏ sót."
+        ]
+      ],
+      "fail": [
+        "Từ hợp lệ nhưng hiếm bị sửa thành từ phổ biến.",
+        "Tách/gộp sai khiến scorer alignment sai dù câu đọc có vẻ đúng.",
+        "Gate và beam giúp dev nhưng hạ precision trên tên riêng."
+      ],
+      "budget": "Chạy A0 trước để có mốc đáng tin. Với 5 giờ, chọn một model nhỏ và một đối chứng ngữ cảnh; chưa có thời gian đo nên không cam kết số epoch.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/01_wnut_ufal.png",
+      "caption": "Hình gốc: [U], Figure 1, trang PDF 2. Marker token và output; không phải sơ đồ toàn bộ mạng.",
+      "maxh": 145
+    },
+    {
+      "tag": "02 / PAPER 2026",
+      "title": "Khi nhiều ngôn ngữ làm model yếu đi",
+      "meta": "Curse of Multilinguality · model scratch 1.49M",
+      "io": "Raw token → normalized token; quét số ngôn ngữ cùng train k = 1…12, giữ kích thước model. Chấm ERR theo ngôn ngữ. [R]",
+      "why": "Gộp dữ liệu làm tăng số mẫu nhưng cũng tăng cạnh tranh dung lượng. Muốn biết transfer có ích hay không, cần kiểm soát cả model và tổng lượng train.",
+      "evidence_table": [
+        [
+          "Điều kiện / [R]",
+          "Kết quả tác giả báo cáo"
+        ],
+        [
+          "Char Transformer 3/3, width 128, 4 heads",
+          "1.49M tham số; scratch"
+        ],
+        [
+          "Trung bình trên 10 setting còn lại",
+          "ERR 0.316 tại k=2; 0.191 tại k=12"
+        ],
+        [
+          "Spanish và Italian",
+          "ERR âm mọi k; loại khỏi mean frontier chính"
+        ]
+      ],
+      "left_label": "Thiết kế",
+      "left": "Quét các subset có coverage, 3 seeds, 390 lượt train; early stopping trên dev. Test frontier được ước lượng trên tối đa 2,000 token cố định mỗi setting.",
+      "right_label": "Đối chứng",
+      "right": "Lặp lại với tổng token train cố định. Quan hệ typological distance với k tối ưu không vững; không có quy tắc đơn giản chọn bạn ngôn ngữ. [R]",
+      "lesson": "Đây là bằng chứng cho model nhỏ và protocol cụ thể. Khi thêm ngôn ngữ, cần báo cáo từng ngôn ngữ và micro/macro; mean có thể che một ngôn ngữ sụp hoàn toàn.",
+      "evidence_note": "Sụt khoảng 40% là tương đối từ 0.316 xuống 0.191 ở mean 10 setting, không phải 40 điểm accuracy. Không ngoại suy sang mọi multilingual foundation model.",
+      "lab_title": "Thực hành: Khi nhiều ngôn ngữ làm model yếu đi",
+      "spec": [
+        [
+          "Data",
+          "Giữ cùng split; vocab train-only; theo dõi số token mỗi ngôn ngữ."
+        ],
+        [
+          "Model",
+          "Cùng width/layers ở mono và joint; language ID nếu dùng phải có đối chứng."
+        ],
+        [
+          "Loss",
+          "CE; sampling cân bằng hoặc temperature sampling là biến thí nghiệm."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Mono",
+          "Train một ngôn ngữ; đo ERR và copy precision trên dev."
+        ],
+        [
+          "A1 · Joint",
+          "Ghép 2 ngôn ngữ rồi toàn bộ; so sánh cùng tổng update và cùng tổng token target."
+        ],
+        [
+          "A2 · Capacity test",
+          "Tăng width hoặc thêm adapter riêng ngôn ngữ. Báo cáo thêm thời gian/parameters để tránh so sánh lệch."
+        ]
+      ],
+      "fail": [
+        "Tăng dữ liệu đồng thời tăng update nên tưởng transfer tốt.",
+        "Vocab train chung chứa ký tự không xuất hiện ở mono; cần ghi rõ.",
+        "Chọn subset theo test vô tình biến nghiên cứu thành test tuning."
+      ],
+      "budget": "Trong 5 giờ, thử mono vs joint-2 trước. Quét 390 run là protocol paper, không phải kế hoạch thi.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/01_wnut_curse.png",
+      "caption": "Hình gốc: [R], Figure 1, trang PDF 5: frontier mean ERR. Chỉ giữ vùng biểu đồ.",
+      "maxh": 135
+    },
+    {
+      "tag": "03 / PAPER 2026",
+      "title": "Code-switching: entity không chỉ là từ",
+      "meta": "TurEngMix · LID + NER · benchmark, không shared-task ranking",
+      "io": "Post Turkish-English → nhãn ngôn ngữ từng token hoặc BIO entity. Corpus 5,549 post / 486,974 token; benchmark gán nhãn 15,012 token. [N]",
+      "why": "Thân từ tiếng Anh có thể mang hậu tố Turkish. Một tokenizer hoặc từ điển đơn ngữ dễ hiểu nhầm thành từ lạ, bỏ entity hoặc mất biên.",
+      "evidence_table": [
+        [
+          "Chỉ số tác giả / [N]",
+          "Giá trị và phạm vi"
+        ],
+        [
+          "GPT-4o three-shot NER",
+          "BIO-level macro F1 0.6140"
+        ],
+        [
+          "GPT-4o three-shot binary entity",
+          "NE F1 0.80"
+        ],
+        [
+          "Non-entity chiếm khoảng",
+          "93% token"
+        ]
+      ],
+      "left_label": "Biểu diễn",
+      "left": "Encoder pretrained fine-tuned và decoder LLM prompting được đánh giá với protocol khác nhau. Paper ghi decoder trên full dataset, encoder trên test split; không xem như bảng thi ngang điều kiện.",
+      "right_label": "Design scratch",
+      "right": "CharCNN/char BiLSTM cho mỗi token + contextual BiLSTM; hai head LID/BIO hoặc thêm CRF. Nhãn LID có MIXED và AMBIGUOUS, không ép mọi token vào đúng một ngôn ngữ.",
+      "lesson": "Tách ba lỗi: không tìm thấy entity, tìm thấy nhưng nhầm type, và sai BIO boundary. Nhãn phụ LID chỉ có ích nếu không tạo xung đột với entity representation.",
+      "evidence_note": "BIO-level macro F1 trong paper không phải entity-span exact F1 phổ biến ở NER. Đừng chép con số sang scorer khác; giữ riêng token, span, NE-vs-O.",
+      "lab_title": "Thực hành: Code-switching: entity không chỉ là từ",
+      "spec": [
+        [
+          "Data",
+          "Post-level split; giữ raw string và offset trước tokenization."
+        ],
+        [
+          "Model",
+          "Word embedding random + CharCNN + BiLSTM + BIO head; optional LID head."
+        ],
+        [
+          "Loss",
+          "NER CE/CRF + lambda LID CE; chọn lambda trên dev."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Tagging",
+          "Word-only BiLSTM; đo O dominance và F1 entity."
+        ],
+        [
+          "A1 · Character",
+          "Thêm CharCNN, giữ encoder còn lại. Slice theo hậu tố, OOV và entity mới."
+        ],
+        [
+          "A2 · Auxiliary LID",
+          "Thêm head LID; so với tăng width cùng budget. Kiểm tra negative transfer trên MIXED."
+        ]
+      ],
+      "fail": [
+        "Cắt hậu tố làm thay đổi offset nhưng không cập nhật BIO.",
+        "Micro accuracy cao do O chiếm đa số.",
+        "Cùng post/topic rơi cả train và dev làm entity memorization."
+      ],
+      "budget": "Có thể mô phỏng code-switch Việt-Anh từ dữ liệu thi được phép. Không lấy nhãn LID bằng API nếu rules cấm nguồn ngoài; đây là adaptation, không dữ liệu TurEngMix Việt hóa.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "04 / PAPER 2026",
+      "title": "Unicode nhìn giống nhau, model hiểu khác nhau",
+      "meta": "Fragility benchmark · tokenizer và năng lực xử lý ký tự",
+      "io": "Text sạch → thay ký tự bằng Unicode lookalike → nhận dạng chữ/số, trích số điện thoại hoặc trả lời MMLU. Chấm hiệu năng theo từng mức nhiễu. [F]",
+      "why": "Người đọc nhận ra chữ gần giống nhau nhưng tokenizer có thể tách khác hoàn toàn. Dù tokenizer phủ ký tự, model vẫn có thể chưa học cách dùng chúng.",
+      "evidence_table": [
+        [
+          "Kiểm tra",
+          "Vì sao cần tách"
+        ],
+        [
+          "Tokenizer coverage / fragmentation",
+          "Mô tả encoding, không đo task correctness"
+        ],
+        [
+          "Character recognition / extraction",
+          "Đo phục hồi thông tin cục bộ"
+        ],
+        [
+          "MMLU với noise",
+          "Đo tác động lan truyền đến suy luận"
+        ]
+      ],
+      "left_label": "Paper",
+      "left": "Khảo sát nhiều model/tokenizer và mức thay thế; kết luận tokenization không phải nút thắt duy nhất, model lớn hơn cũng không đảm bảo hết fragility. Có code scorer công khai. [F]",
+      "right_label": "Ứng dụng",
+      "right": "Dùng normalize Unicode có kiểm soát hoặc noise augmentation, nhưng cần danh sách phép biến đổi hợp lệ. Chuẩn hóa quá mạnh có thể phá mã định danh hoặc chữ khác ngôn ngữ.",
+      "lesson": "Robustness phải chấm trên clean và noisy song song. Không chỉ báo cáo relative drop: model sạch yếu có thể có drop nhỏ nhưng vẫn dùng không tốt.",
+      "evidence_note": "Không có winner/runner-up cho bài phân tích này. Không gán cải thiện giả định của augmentation thành kết quả paper; bài tập dưới là đề xuất.",
+      "lab_title": "Thực hành: Unicode nhìn giống nhau, model hiểu khác nhau",
+      "spec": [
+        [
+          "Data",
+          "Giữ cặp clean/noisy cùng ID; sinh noise sau split để tránh leakage."
+        ],
+        [
+          "Model",
+          "Word/subword baseline vs char-aware model cùng task head."
+        ],
+        [
+          "Loss",
+          "Task CE; optional consistency KL trên hai view, không dùng nhãn test."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Stress test",
+          "Đóng băng checkpoint baseline; tạo các mức 0/5/10/20% ký tự nhiễu trên dev."
+        ],
+        [
+          "A1 · Noise training",
+          "Chỉ augment train; giữ một họ Unicode unseen để đo transfer."
+        ],
+        [
+          "A2 · Selective normalization",
+          "Chuẩn hóa tập ký tự cho phép; so sánh với consistency training, giữ chi phí train cố định."
+        ]
+      ],
+      "fail": [
+        "NFKC không ánh xạ mọi homoglyph về cùng chữ.",
+        "Thay ký tự làm đổi nhãn thật như tên người/mã sản phẩm.",
+        "Học đúng bảng ánh xạ đã dùng sinh noise nhưng không robust ngoài bảng."
+      ],
+      "budget": "Trong bài thi, stress test rẻ thường cho tín hiệu rõ trước khi đổi backbone. Quyết định thêm normalizer bằng gain downstream và tỷ lệ làm hỏng clean.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/01_wnut_fragility.png",
+      "caption": "Hình gốc: [F], Figure 1, trang PDF 3: nhóm tác vụ fragility. Xem nguồn khi cần đầy đủ định nghĩa scorer.",
+      "maxh": 145
+    }
+  ],
+  "extra": [
+    {
+      "tag": "CLINIC VIỆT NGỮ",
+      "title": "Sửa đầu vào có giúp task phía sau?",
+      "items": [
+        [
+          "p",
+          "Ví dụ tự tạo: “mik ko bít hnay có học k” có thể chuẩn hóa thành “mình không biết hôm nay có học không”. Nhưng “Apple”, tên người, mã máy hay tiếng dân tộc không được sửa chỉ vì hiếm. Với tiếng Việt, tách âm tiết khác tách từ; giữ chính xác unit mà scorer yêu cầu. [V]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Thí nghiệm",
+              "Đóng băng để so sánh công bằng"
+            ],
+            [
+              "Raw → downstream",
+              "Một model downstream, split cố định"
+            ],
+            [
+              "Normalize → cùng downstream",
+              "Đo trực tiếp lỗi do normalizer"
+            ],
+            [
+              "Train downstream trên normalized train",
+              "Phân biệt domain adaptation với normalization inference"
+            ],
+            [
+              "Raw + normalized hai view",
+              "Đề xuất fusion; chỉ làm khi còn thời gian"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Log tối thiểu: ERR, edit precision/recall, clean-token corruption, OOV slice, downstream metric, decode latency. Nếu ERR tăng mà downstream giảm, kiểm tra entity bị sửa, offset mất alignment hoặc train/inference khác phân phối."
+        ],
+        [
+          "p",
+          "Checklist dữ liệu: train/dev/test theo post; MFR chỉ học train; thống kê noise không dùng test label; đánh giá split/merge bằng scorer chính thức. Chọn ngưỡng edit trên dev rồi khóa trước khi nộp."
+        ],
+        [
+          "small",
+          "Lộ trình đọc: [T] contract → [U] input/output design → [R] đối chứng scratch → [N] sequence labeling → [F] robustness. ViLexNorm [V] là điểm bắt đầu cho bài tập Việt ngữ, không đại diện mọi dạng văn bản Việt."
+        ]
+      ]
+    }
+  ]
+}
