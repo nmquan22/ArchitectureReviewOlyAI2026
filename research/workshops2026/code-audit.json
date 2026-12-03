@@ -1,0 +1,38 @@
+[
+  {
+    "name": "BEA evaluator",
+    "repository": "britishcouncil/bea2026st",
+    "commit_sha": "71010c7209f6b00ff29017a810fade9d78fe9578",
+    "path": "evaluate.py",
+    "blob_sha": "6daf29d2693485a51b87ee66e8ac00f67ad63ab6",
+    "url": "https://github.com/britishcouncil/bea2026st/blob/71010c7209f6b00ff29017a810fade9d78fe9578/evaluate.py",
+    "review": "run_evaluate: join theo item_id; kiểm tra uniqueness trước merge vì evaluator không ép one-to-one."
+  },
+  {
+    "name": "W-NUT demo",
+    "repository": "WeerayutBu/MultiLexNorm2026",
+    "commit_sha": "2d88de20829824675ccbdfc1edd4a90d40e19274",
+    "path": "utils.py",
+    "blob_sha": "8b3b66056f5337ee2e7d7ba657b7e586bb339a83",
+    "url": "https://github.com/WeerayutBu/MultiLexNorm2026/blob/2d88de20829824675ccbdfc1edd4a90d40e19274/utils.py",
+    "review": "counting/mfr và evaluate: giữ alignment; lỗi số câu/token phải raise rõ ràng, tránh zip cắt ngầm."
+  },
+  {
+    "name": "VarDial SVM",
+    "repository": "DEFI-COLaF/OcWikiDialects",
+    "commit_sha": "aa43a1efe3c33e6ae257559a3f3a03d43de53116",
+    "path": "ocdi/svm/preprocessing.py",
+    "blob_sha": "f824780e7b305888a064ba7b634cdadd9f33206f",
+    "url": "https://github.com/DEFI-COLaF/OcWikiDialects/blob/aa43a1efe3c33e6ae257559a3f3a03d43de53116/ocdi/svm/preprocessing.py",
+    "review": "make_preprocess_pipeline: word/char vectorizer và các công tắc làm sạch phải được ablate riêng."
+  },
+  {
+    "name": "VarDial split",
+    "repository": "DEFI-COLaF/OcWikiDialects",
+    "commit_sha": "aa43a1efe3c33e6ae257559a3f3a03d43de53116",
+    "path": "ocdi_scripts/ocdi_data_prep/split_ocwikidialects.py",
+    "blob_sha": "a2808015cd063078dbfc581839b680e1d4b5550d",
+    "url": "https://github.com/DEFI-COLaF/OcWikiDialects/blob/aa43a1efe3c33e6ae257559a3f3a03d43de53116/ocdi_scripts/ocdi_data_prep/split_ocwikidialects.py",
+    "review": "Chọn article trước khi mở thành paragraph, không random paragraph xuyên train/dev/test."
+  }
+]

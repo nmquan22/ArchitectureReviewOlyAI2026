@@ -1,0 +1,104 @@
+[
+  {
+    "name": "bea-system.png",
+    "file": "research/workshops2026/figures/bea-system.png",
+    "paper_id": "2026.bea-1.77",
+    "page": 4,
+    "crop": [
+      70,
+      75,
+      525,
+      438
+    ],
+    "caption": "Glite — sơ đồ tổng thể cả closed và open; các nhánh LLM chỉ để đối chiếu, không nằm trong bài thực hành.",
+    "source_pdf": "https://aclanthology.org/2026.bea-1.77.pdf",
+    "url": "https://aclanthology.org/2026.bea-1.77/",
+    "sha256": "a18f59dd01cd26d5faf99954ad4a029ff757b075a977a062566f9cd52a8356d9",
+    "source_pdf_sha256": "7827493a10d61d03fe38efb1dbc7fa4d10fe01bc9703abd4b09f0048cac54c18"
+  },
+  {
+    "name": "bea-selection.png",
+    "file": "research/workshops2026/figures/bea-selection.png",
+    "paper_id": "2026.bea-1.77",
+    "page": 12,
+    "crop": [
+      124,
+      318,
+      475,
+      396
+    ],
+    "caption": "Glite — Table 5: so sánh các lựa chọn feature của closed track, K-fold RMSE.",
+    "source_pdf": "https://aclanthology.org/2026.bea-1.77.pdf",
+    "url": "https://aclanthology.org/2026.bea-1.77/",
+    "sha256": "6ddb516421fc61ce1d7f35c4ca5d606e322206e56328156d597c5d6bad911639",
+    "source_pdf_sha256": "7827493a10d61d03fe38efb1dbc7fa4d10fe01bc9703abd4b09f0048cac54c18"
+  },
+  {
+    "name": "wnut-frontier.png",
+    "file": "research/workshops2026/figures/wnut-frontier.png",
+    "paper_id": "2026.wnut-1.22",
+    "page": 5,
+    "crop": [
+      70,
+      65,
+      526,
+      237
+    ],
+    "caption": "Curse of Multilinguality — Figures 1–2: ERR theo số ngôn ngữ, hai giao thức dữ liệu và từng ngôn ngữ.",
+    "source_pdf": "https://aclanthology.org/2026.wnut-1.22.pdf",
+    "url": "https://aclanthology.org/2026.wnut-1.22/",
+    "sha256": "3076d23e1d5f85f3b0f3d14e709dafd627dcb75533dc166f39d83bdf3f413807",
+    "source_pdf_sha256": "1753bc345c4247e18c195d527cb4cd554d23cac493c2b25441c1cb0f08937b6d"
+  },
+  {
+    "name": "wnut-settings.png",
+    "file": "research/workshops2026/figures/wnut-settings.png",
+    "paper_id": "2026.wnut-1.22",
+    "page": 3,
+    "crop": [
+      78,
+      278,
+      282,
+      416
+    ],
+    "caption": "Curse of Multilinguality — Table 2: cấu hình mô hình ký tự train từ đầu.",
+    "source_pdf": "https://aclanthology.org/2026.wnut-1.22.pdf",
+    "url": "https://aclanthology.org/2026.wnut-1.22/",
+    "sha256": "00c5d38a49d62fc2aebf9e2e43a3421e0b073a34f5da9e136502a9c9b9b35fe2",
+    "source_pdf_sha256": "1753bc345c4247e18c195d527cb4cd554d23cac493c2b25441c1cb0f08937b6d"
+  },
+  {
+    "name": "vardial-results.png",
+    "file": "research/workshops2026/figures/vardial-results.png",
+    "paper_id": "2026.vardial-1.4",
+    "page": 6,
+    "crop": [
+      305,
+      68,
+      526,
+      132
+    ],
+    "caption": "OcWikiDialects — Table 6: macro-F1, accuracy và thời gian suy luận trên CONCAT-test.",
+    "source_pdf": "https://aclanthology.org/2026.vardial-1.4.pdf",
+    "url": "https://aclanthology.org/2026.vardial-1.4/",
+    "sha256": "b5333279ed1b2fe21927fb827632fa36b432f17eb66facbaa78b4917e9bb51ed",
+    "source_pdf_sha256": "9d9d82e3d216c069d927cae307bb85ea429300365f70d1261b9f596a82299e10"
+  },
+  {
+    "name": "vardial-errors.png",
+    "file": "research/workshops2026/figures/vardial-errors.png",
+    "paper_id": "2026.vardial-1.4",
+    "page": 8,
+    "crop": [
+      76,
+      65,
+      287,
+      455
+    ],
+    "caption": "OcWikiDialects — Figure 4: confusion matrix khi có và không có WIKI trong train.",
+    "source_pdf": "https://aclanthology.org/2026.vardial-1.4.pdf",
+    "url": "https://aclanthology.org/2026.vardial-1.4/",
+    "sha256": "02f839a4faf8c7f455e605e0a18f93a0abaf30952f167e4516b354c1e56e0764",
+    "source_pdf_sha256": "9d9d82e3d216c069d927cae307bb85ea429300365f70d1261b9f596a82299e10"
+  }
+]
