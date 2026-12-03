@@ -99,5 +99,14 @@
     "pdf": "05_LoResMT_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 14
+  },
+  {
+    "slug": "mwe",
+    "label": "MWE",
+    "title": "MWE · Multiword Expressions",
+    "topics": 3,
+    "pdf": "06_MWE_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 12
   }
 ]

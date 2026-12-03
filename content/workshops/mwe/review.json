@@ -1,0 +1,415 @@
+{
+  "order": 6,
+  "name": "MWE · Multiword Expressions",
+  "short": "MWE",
+  "cover": "MWE",
+  "year": "2026",
+  "subtitle": "Nhận diện cụm từ, diễn giải thành ngữ và grounding",
+  "color": "#9D4C5C",
+  "filename": "06_MWE_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "2 shared tasks",
+    "3 mục đọc sâu",
+    "Compositionality"
+  ],
+  "sources": {
+    "W": [
+      "MWE 2026 official program",
+      "https://multiword.org/mwe2026/"
+    ],
+    "P": [
+      "PARSEME 2.0 official overview, ranking and metrics",
+      "https://aclanthology.org/2026.mwe-1.33/"
+    ],
+    "D": [
+      "PARSEME shared-task data 2.0",
+      "https://gitlab.com/parseme/sharedtask-data/-/tree/master/2.0"
+    ],
+    "S": [
+      "Sahara Tokenizers: POS, dual head and structured decoding",
+      "https://aclanthology.org/2026.mwe-1.20/"
+    ],
+    "A": [
+      "Archaeology: encoder identification + LLM paraphrasing",
+      "https://aclanthology.org/2026.mwe-1.31/"
+    ],
+    "U": [
+      "UniBO MISP: cross-lingual paraphrasing",
+      "https://aclanthology.org/2026.mwe-1.28/"
+    ],
+    "M": [
+      "AdMIRe 2 task overview and final rankings",
+      "https://aclanthology.org/2026.mwe-1.34/"
+    ],
+    "I": [
+      "ITUNLP: winning image-ranking pipeline",
+      "https://aclanthology.org/2026.mwe-1.30/"
+    ],
+    "T": [
+      "AdMIRe 2 official data/task entry",
+      "https://risehnhew.github.io/Admire-2.0/"
+    ],
+    "C": [
+      "ITUNLP system code",
+      "https://github.com/oguzaliarslan/idiom-nlp"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "TASK MAP",
+      "title": "Nghĩa cả cụm không bằng tổng nghĩa từng từ",
+      "items": [
+        [
+          "p",
+          "MWE 2026 có hai shared task: PARSEME 2.0 (identification + paraphrasing) và AdMIRe 2 (multimodal idiomaticity). Review tập trung ba subtask, mỗi phần có contract, metric, system comparison và bài thực hành. [W]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Subtask",
+              "Input → output",
+              "Metric chính"
+            ],
+            [
+              "PARSEME identification",
+              "Sentence → token groups + category",
+              "Global MWE-based F1"
+            ],
+            [
+              "PARSEME paraphrasing",
+              "Sentence + idiom target → paraphrase",
+              "Masked BERT-score; manual evaluation"
+            ],
+            [
+              "AdMIRe 2",
+              "Context + PIE + 5 candidates → type/ranking",
+              "Top-1; nDCG để phân giải hòa"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Ví dụ tự tạo: “anh ấy ném tiền qua cửa sổ” có thể là hành động thật hoặc chỉ việc tiêu hoang. Cần cả ngữ cảnh. MWE không chỉ là thành ngữ: còn light-verb constructions và các nhóm chức năng, danh từ, tính từ, trạng từ."
+        ],
+        [
+          "p",
+          "PARSEME 2.0 mở rộng các loại cú pháp trong 17 ngôn ngữ; paraphrase dataset 14 ngôn ngữ. Số ngôn ngữ tham gia của mỗi hệ khác nhau nên global macro rank phải đọc cùng coverage. [P]"
+        ]
+      ]
+    },
+    {
+      "tag": "ANNOTATION",
+      "title": "Một nhãn BIO chưa mô tả hết cấu trúc",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Hiện tượng",
+              "Vấn đề đầu ra"
+            ],
+            [
+              "Cụm liên tục",
+              "BIO/CRF làm baseline tự nhiên"
+            ],
+            [
+              "Cụm ngắt quãng",
+              "Các token cùng expression ID có thể cách xa nhau"
+            ],
+            [
+              "Overlap/nesting",
+              "Một token có thể liên quan nhiều expression; một chuỗi BIO đơn hạn chế"
+            ],
+            [
+              "Nghĩa đen/nghĩa bóng",
+              "Cùng surface phrase có nhãn khác theo context"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Đọc CUPT như extension CoNLL-U: giữ token ID, expression ID và category. Chuyển sang span liên tục để tiện code có thể làm mất gold. Nếu làm BIO baseline, phải báo cáo những cấu trúc không biểu diễn được. [D][P]"
+        ],
+        [
+          "box",
+          "Strict MWE F1 đòi đúng toàn bộ tập token và category theo scorer; token-based score cho partial credit. Token score tăng không chứng minh đã nối đúng cụm, đặc biệt khi có nhiều expression trong câu."
+        ],
+        [
+          "p",
+          "Thiết kế split cần phrase/type-held-out để đo generalization. Random sentence split dễ cho model nhớ danh sách thành ngữ. Thêm seen/unseen MWE, discontinuity và category slices thay vì chỉ một global score."
+        ],
+        [
+          "small",
+          "Không gọi PMI/collocation score là idiomaticity score: từ đi cùng thường xuyên vẫn có thể hoàn toàn compositional. Các lab scratch dưới là adaptation chưa được chạy."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / PARSEME 2.0",
+      "title": "Identification: cấu trúc và category cùng quan trọng",
+      "meta": "Shared task 2026 · 17 languages; exact-expression metric",
+      "io": "Sentence → sets of token IDs kèm MWE category. Macro MWE-based F1 trên toàn 17 ngôn ngữ; ngôn ngữ không nộp nhận 0 trong global mean. [P]",
+      "why": "Chỉ tìm token “có vẻ thành ngữ” chưa đủ: cần nối đúng thành phần và loại cụm. Ngữ pháp/POS có thể giúp nhưng phải có dữ liệu cú pháp hợp lệ.",
+      "evidence_table": [
+        [
+          "Global ranking [P]",
+          "MWE F1 / token F1"
+        ],
+        [
+          "MTLB-STRUCT",
+          "57.29 / 61.65"
+        ],
+        [
+          "Sahara-Tokenizers",
+          "48.39 / 59.24"
+        ],
+        [
+          "IPN",
+          "28.40 / 35.94"
+        ]
+      ],
+      "left_label": "MTLB-STRUCT",
+      "left": "Theo overview dùng mBERT contextual representation và BIO-style tagging, không auxiliary parsing task trong edition này. Hệ encoder chuyên task vẫn vượt các generative baselines. [P]",
+      "right_label": "Sahara",
+      "right": "mBERT + POS embeddings, hai head BIO identification và category; thử CRF, focal loss và ensemble. Head category và sequence constraints giải các loại lỗi khác nhau. [S]",
+      "lesson": "Scratch: thay mBERT bằng random-init BiLSTM/Transformer + character features; giữ dual supervision. Nếu POS không được cung cấp, không lấy pretrained tagger trái rules.",
+      "evidence_note": "Khoảng cách leaderboard không phải ablation chứng minh auxiliary head tốt/xấu: systems có sampling, decode và tuning khác nhau. Không chỉ giữ score Romanian rồi gọi global winner.",
+      "lab_title": "Thực hành: Identification: cấu trúc và category cùng quan trọng",
+      "spec": [
+        [
+          "Data",
+          "CUPT parser giữ expression IDs; audit discontinuity/overlap trước conversion."
+        ],
+        [
+          "Model",
+          "Word+char encoder; BIO head và category head; optional pair-link head."
+        ],
+        [
+          "Loss",
+          "Token CE/CRF + category CE; pair BCE nếu dùng links; mask PAD."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Lexicon",
+          "Train MWE lexicon + lemma matching, đúng category; đo seen/unseen riêng."
+        ],
+        [
+          "A1 · Context tagger",
+          "Char-aware BiLSTM + CRF; so strict-expression và token F1."
+        ],
+        [
+          "A2 · Structure",
+          "Thêm link score giữa token hoặc multi-layer tagging để xử lý discontinuity; đo false merges và head consistency."
+        ]
+      ],
+      "fail": [
+        "Hai cụm gần nhau bị nối thành một expression.",
+        "BIO chuyển dữ liệu làm mất gap/overlap mà không báo.",
+        "POS gold train nhưng predicted test làm distribution mismatch."
+      ],
+      "budget": "Trong 5 giờ, hãy xác định phần gold biểu diễn được trước. Chỉ làm graph/link head khi lỗi cấu trúc chiếm đáng kể; CRF không tự giải mọi discontinuity.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/06_mwe_sahara.png",
+      "caption": "Hình gốc: [S], Figure 1, trang PDF 3: mBERT/POS fusion và hai head. Đây là hệ pretrained.",
+      "maxh": 145
+    },
+    {
+      "tag": "02 / PARSEME 2.0",
+      "title": "Paraphrase phải đổi cụm nhưng giữ ý",
+      "meta": "Identification → controlled rewriting; evaluation có gate",
+      "io": "Sentence chứa MWE đã chỉ định → câu paraphrase loại bỏ toàn bộ hoặc một phần target và giữ meaning/context. [P]",
+      "why": "Sinh lại cả câu dễ bỏ nghĩa target hoặc đổi các thành phần không liên quan. Copy nguyên câu giữ similarity cao nhưng không làm task.",
+      "evidence_table": [
+        [
+          "Evaluation / [P]",
+          "Cách diễn giải"
+        ],
+        [
+          "Masked BERT-score",
+          "Có kiểm việc loại target trước scoring"
+        ],
+        [
+          "Manual score",
+          "Giữ nghĩa MWE, phần còn lại, grammar/naturalness"
+        ],
+        [
+          "Global rank",
+          "Coverage không đủ bị phạt; baseline phủ 14/14 đứng đầu global"
+        ],
+        [
+          "MISP",
+          "Phủ 4/14; global rank không đại diện chất lượng từng ngôn ngữ"
+        ]
+      ],
+      "left_label": "Archaeology",
+      "left": "Encoder xác định/categorize MWE trước, GPT-4o với prompt theo category để paraphrase. Kiểm soát target giúp giữ sửa đổi tập trung. [A]",
+      "right_label": "UniBO / MISP",
+      "right": "Qwen3-4B-Instruct fine-tune synthetic Portuguese rồi transfer French/Romanian; paper báo khó vừa rephrase vừa giữ nghĩa, fine-tuning không mặc định cải thiện. [U]",
+      "lesson": "Có thể học output dạng replacement span rồi ghép lại context thay vì sinh toàn câu. Nhưng trường hợp thay cú pháp toàn câu cần representation rộng hơn một span ngắn.",
+      "evidence_note": "Không gọi MISP là winner vì đứng sau baseline ở global table có coverage khác. BERT-score tương quan không thay thế kiểm nghĩa/grammaticality; manual score có protocol riêng.",
+      "lab_title": "Thực hành: Paraphrase phải đổi cụm nhưng giữ ý",
+      "spec": [
+        [
+          "Data",
+          "Sentence + target token IDs + gold paraphrases; split theo MWE type nếu đo unseen."
+        ],
+        [
+          "Model",
+          "Encoder-decoder nhỏ có target markers; optional copy/pointer cho context."
+        ],
+        [
+          "Loss",
+          "Token CE; replacement-only objective nếu annotation cho phép; giữ EOS."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Dictionary",
+          "Thay target bằng gloss phổ biến trong train; giữ phần còn lại; kiểm grammar."
+        ],
+        [
+          "A1 · Controlled seq2seq",
+          "Markers target + context; contrast với whole-sentence baseline cùng budget."
+        ],
+        [
+          "A2 · Copy control",
+          "Copy context hoặc penalize sửa ngoài target; audit trường hợp cần đổi trật tự để không constraint quá chặt."
+        ]
+      ],
+      "fail": [
+        "Không đổi thành ngữ nhưng metric similarity cao.",
+        "Đổi nghĩa target dù câu mới trôi chảy.",
+        "Paraphrase biến phủ định hoặc tên riêng trong context."
+      ],
+      "budget": "Nếu dữ liệu generative quá ít, retrieval/gloss ranking là bài scratch thực dụng hơn. Đừng tạo synthetic bằng API khi kỳ thi cấm; nguồn teacher phải ghi rõ.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "03 / ADMIRE 2",
+      "title": "Chọn ảnh theo nghĩa, không theo vật thể",
+      "meta": "15 languages · text-only và text+image",
+      "io": "Context sentence chứa potentially idiomatic expression (PIE) + 5 images/captions → literal/idiomatic và ranking. Text-only chỉ dùng captions. [M]",
+      "why": "Ví dụ tự tạo: “green fingers” trong ngữ cảnh làm vườn không đòi ngón tay sơn xanh. Model nhìn object literal dễ chọn distractor, cần sense disambiguation trước grounding.",
+      "evidence_table": [
+        [
+          "Final macro Top-1 [M][I]",
+          "Winner / runner-up"
+        ],
+        [
+          "Text + image",
+          "ITUNLP .601; DCSN-NLP ≈ .53"
+        ],
+        [
+          "Text-only",
+          "ITUNLP .559; LST ≈ .41"
+        ],
+        [
+          "Metric tie-break",
+          "nDCG@5 theo relevance/scorer task"
+        ]
+      ],
+      "left_label": "ITUNLP",
+      "left": "Zero-shot LVLM pipeline: xác định usage/meaning, đánh giá ảnh/caption, rồi rank; primary/fallback khi API từ chối, post-processing sửa output thành permutation hợp lệ. [I][C]",
+      "right_label": "Điểm học",
+      "right": "Sense prediction trước ranking tạo decomposition dễ debug. Text-only vs multimodal là ablation quan trọng: caption đã mang nhiều thông tin, không quy mọi gain cho pixels.",
+      "lesson": "Classify literal/idiomatic và rank là related tasks nhưng lỗi route có thể lan truyền. Scratch model có thể dùng shared context encoder với type head và candidate scoring head, soft conditioning thay hard gate.",
+      "evidence_note": "Winner dùng commercial pretrained models, không zero-data intelligence của backbone scratch. New languages có ít/không task training; không đảm bảo tái lập zero-shot trong Olympic.",
+      "lab_title": "Thực hành: Chọn ảnh theo nghĩa, không theo vật thể",
+      "spec": [
+        [
+          "Data",
+          "One sample = context + PIE + 5 candidates; không split từng candidate độc lập."
+        ],
+        [
+          "Model",
+          "Text encoder + small CNN scratch, interaction MLP score từng candidate; type head."
+        ],
+        [
+          "Loss",
+          "Candidate CE/pairwise rank loss + type CE; preserve candidate IDs khi shuffle."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Caption-only",
+          "TF-IDF hoặc BiLSTM matching context–caption, xếp 5 ảnh qua caption."
+        ],
+        [
+          "A1 · Type-aware",
+          "Thêm type head; compare hard gate vs soft conditioning, tách literal/idiomatic accuracy."
+        ],
+        [
+          "A2 · Visual fusion",
+          "Add image embeddings, so text-only cùng compute; randomize candidate order và audit cultural/lexical split."
+        ]
+      ],
+      "fail": [
+        "Học vị trí ảnh đúng do candidate order.",
+        "Cùng idiom xuất hiện train/test nên chỉ nhớ phrase.",
+        "Ảnh tổng hợp có style cue, không cần hiểu nghĩa."
+      ],
+      "budget": "5 giờ: caption baseline trước để biết pixels cần thiết tới đâu. Luyện scratch trên ngôn ngữ có train; multilingual zero-shot của LVLM không chuyển nguyên sang model nhỏ.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/06_mwe_itu.png",
+      "caption": "Hình gốc: [I], Figure 1, trang PDF 4: sense analysis, ranking và post-processing.",
+      "maxh": 140
+    }
+  ],
+  "extra": [
+    {
+      "tag": "CLINIC TIẾNG VIỆT",
+      "title": "Một đề văn hóa Việt có thể kiểm tra gì?",
+      "items": [
+        [
+          "p",
+          "Đề xuất thực hành, không phải data MWE chính thức: câu chứa “nước đổ lá khoai”, “đứng núi này trông núi nọ” hoặc cụm cùng mặt chữ dùng theo nghĩa đen. Label phải được gán theo câu, không chỉ theo phrase."
+        ],
+        [
+          "table",
+          [
+            [
+              "Split đề xuất",
+              "Khó hơn ở đâu?"
+            ],
+            [
+              "Seen idiom, new context",
+              "Disambiguate nghĩa theo ngữ cảnh"
+            ],
+            [
+              "Unseen idiom, known components",
+              "Compositional generalization và kiến thức lexical"
+            ],
+            [
+              "Paraphrase candidates gần nghĩa",
+              "Phân biệt gloss đúng với association chung"
+            ],
+            [
+              "Caption/image distractors literal",
+              "Kiểm grounding thay vì đếm từ overlap"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Một sample nên có negative cùng chủ đề hoặc cùng vật thể, khác sense. Negative random quá dễ khiến model không cần hiểu thành ngữ. Giữ literal/idiomatic balance và nhóm theo idiom khi validation."
+        ],
+        [
+          "p",
+          "Bảng log hữu ích: strict MWE F1, token F1, seen/unseen, gap length, category, paraphrase meaning preservation, ranking Top-1/nDCG, output-validity. Chọn upgrade theo cột lỗi, không chỉ đổi encoder."
+        ],
+        [
+          "small",
+          "Data links: PARSEME [D], AdMIRe [T]; code system [C]. Review chưa tạo dataset văn hóa Việt hoặc train/nộp thí nghiệm; các ví dụ Việt là tự soạn để giải thích task."
+        ]
+      ]
+    }
+  ]
+}
