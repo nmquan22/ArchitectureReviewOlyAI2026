@@ -63,5 +63,14 @@
     "pdf": "01_WNUT_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 14
+  },
+  {
+    "slug": "bea",
+    "label": "BEA",
+    "title": "BEA · Educational NLP",
+    "topics": 4,
+    "pdf": "02_BEA_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 14
   }
 ]

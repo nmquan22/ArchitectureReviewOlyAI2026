@@ -1,0 +1,511 @@
+{
+  "order": 2,
+  "name": "BEA · Educational NLP",
+  "short": "BEA",
+  "cover": "BEA",
+  "year": "2019 · 2024 · 2026",
+  "subtitle": "Rubric, độ khó từ vựng và sửa lỗi có kiểm soát",
+  "color": "#3C659F",
+  "filename": "02_BEA_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "4 bài toán",
+    "Winner theo track",
+    "Scoring & editing"
+  ],
+  "sources": {
+    "W": [
+      "BEA shared task archive",
+      "https://sig-edu.org/sharedtasks"
+    ],
+    "A": [
+      "Rubric-based Short Answer Scoring 2026: overview",
+      "https://aclanthology.org/2026.bea-1.85/"
+    ],
+    "I": [
+      "IWM-DKM: winning ASAS systems 2026",
+      "https://aclanthology.org/2026.bea-1.90/"
+    ],
+    "R": [
+      "WSE Research: ASAS pipeline 2026",
+      "https://aclanthology.org/2026.bea-1.88/"
+    ],
+    "V": [
+      "Vocabulary Difficulty 2026: official findings",
+      "https://aclanthology.org/2026.bea-1.65/"
+    ],
+    "G": [
+      "Glite: closed-track winner, vocabulary 2026",
+      "https://aclanthology.org/2026.bea-1.77/"
+    ],
+    "S": [
+      "Sakura: open-track winner, vocabulary 2026",
+      "https://aclanthology.org/2026.bea-1.84/"
+    ],
+    "D": [
+      "Vocabulary task: official data and baselines",
+      "https://github.com/britishcouncil/bea2026st"
+    ],
+    "L": [
+      "Multilingual Lexical Simplification Pipeline 2024",
+      "https://aclanthology.org/2024.bea-1.51/"
+    ],
+    "M": [
+      "MLSP data archive",
+      "https://github.com/MLSP2024/MLSP_Data"
+    ],
+    "E": [
+      "BEA 2019 GEC overview and track rankings",
+      "https://aclanthology.org/W19-4406/"
+    ],
+    "C": [
+      "CUED GEC: low-resource FST and neural restricted systems",
+      "https://aclanthology.org/W19-4417/"
+    ],
+    "B": [
+      "GEC official task, data and ERRANT results",
+      "https://www.cl.cam.ac.uk/research/nl/bea2019st/"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI",
+      "title": "Chấm ý nghĩa, không chỉ similarity",
+      "items": [
+        [
+          "p",
+          "BEA là diễn đàn NLP cho giáo dục. Bản 2026 có hai shared task: Vocabulary Difficulty Prediction for English Learners và Rubric-based Short Answer Scoring for German. Bản này đọc sâu cả hai, rồi nối sang MLSP 2024 và GEC 2019. Đây là tuyển chọn task, không tóm tắt toàn bộ proceedings. [W]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Task",
+              "Input → output",
+              "Scorer"
+            ],
+            [
+              "ASAS 2026",
+              "Question + rubric + student answer → 2/3 lớp",
+              "Quadratic Weighted Kappa"
+            ],
+            [
+              "Vocabulary 2026",
+              "Item + L1 → difficulty GLMM",
+              "RMSE; Pearson bổ sung"
+            ],
+            [
+              "MLSP 2024",
+              "Word trong câu → complexity + substitutes",
+              "Correlation / R²; MAP@k"
+            ],
+            [
+              "GEC 2019",
+              "Câu lỗi → câu sửa",
+              "ERRANT span F0.5"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Ví dụ tự tạo: đáp án “nước sôi khi đạt 100°C ở áp suất chuẩn” và câu học sinh thêm “không” có overlap gần như bằng nhau nhưng ý nghĩa đảo ngược. Baseline lexical mạnh là mốc; rubric và phủ định mới quyết định điểm."
+        ],
+        [
+          "p",
+          "Các solution 2026 dùng pretrained LLM/encoder và nguồn ngoài theo track. Olympic cấm checkpoint: học input structuring, loss, split và calibration; thay backbone bằng model nhỏ random init. Không hứa tái lập winner trong 5 giờ."
+        ]
+      ]
+    },
+    {
+      "tag": "EVALUATION",
+      "title": "Seen answer và unseen question là hai bài khác",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Thiết kế validation",
+              "Năng lực được kiểm tra"
+            ],
+            [
+              "Câu trả lời mới, câu hỏi đã thấy",
+              "Học rubric và ví dụ chấm của câu hỏi quen"
+            ],
+            [
+              "Câu hỏi hoàn toàn mới",
+              "Dùng nội dung rubric để tổng quát hóa"
+            ],
+            [
+              "Random split theo answer",
+              "Có thể hợp lệ cho seen-question; không chứng minh unseen-question"
+            ],
+            [
+              "Group split theo question_id",
+              "Bắt buộc nếu muốn đo transfer tới câu hỏi mới"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "ASAS 2026 có 4 track: unseen answers / unseen questions × 2-way / 3-way. Với QWK, sai “incorrect→correct” bị phạt khác sai sang lớp sát bên. Metric phụ precision/recall/F1 không thay thế metric xếp hạng. [A]"
+        ],
+        [
+          "box",
+          "QWK = 1 − observed weighted disagreement / expected weighted disagreement. Ví dụ trọng số 3 lớp có thể dùng ((i−j)/2)²; chạy scorer gốc để xác nhận implementation. Không tối ưu threshold trên test."
+        ],
+        [
+          "p",
+          "Vocabulary score GLMM lớn hơn nghĩa là item dễ hơn. Đừng đảo dấu thành “khó hơn”. Pearson tốt vẫn có RMSE xấu nếu output sai scale: dự đoán a·y+b có thể giữ correlation nhưng lệch giá trị. [V]"
+        ],
+        [
+          "small",
+          "Quy trình thi đề xuất: đọc scorer → group split → lexical baseline → neural matching → calibration. Chốt theo metric chính và ít nhất một slice hiếm; không chọn model vì accuracy đẹp."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / SHARED TASK 2026",
+      "title": "Rubric thành các điều kiện có thể học",
+      "meta": "ASAS · IWM-DKM winner; WSE/SDPA theo track",
+      "io": "Question + textual rubric + student answer → Incorrect / Partially Correct / Correct, hoặc 2-way. Chấm QWK, tách seen/unseen question. [A]",
+      "why": "Rubric là chính sách chấm của từng câu hỏi. Similarity với đáp án mẫu khó xử lý thiếu một điều kiện bắt buộc hoặc đúng một phần.",
+      "evidence_table": [
+        [
+          "Track / QWK [A]",
+          "Winner",
+          "Đội đứng sau"
+        ],
+        [
+          "UA 3-way",
+          "IWM-DKM .796",
+          "WSE .790"
+        ],
+        [
+          "UQ 3-way",
+          "IWM-DKM .681",
+          "WSE .672"
+        ],
+        [
+          "UA 2-way",
+          "IWM-DKM .726",
+          "WSE .717"
+        ],
+        [
+          "UQ 2-way",
+          "IWM-DKM .550",
+          "SDPA .535; WSE .533"
+        ]
+      ],
+      "left_label": "IWM-DKM",
+      "left": "LoRA Qwen, bổ sung background knowledge, rubric tái cấu trúc và checklist/thinking traces; ensemble nhiều cách xử lý. Không phải một prompt duy nhất. [I]",
+      "right_label": "WSE Research",
+      "right": "Ba nhánh: rubric prompting + TF-IDF exemplar retrieval, LoRA fine-tuning và aggregation. Lợi ích ensemble phụ thuộc seen/unseen; trial score khác official test. [R]",
+      "lesson": "Biến rubric thành danh sách tiêu chí hoặc decision tree giúp model nhìn điều kiện cần/đủ. Scratch adaptation có thể dùng attention giữa answer và từng tiêu chí, rồi aggregate ra lớp.",
+      "evidence_note": "Bảng là best team submissions trong overview, không cộng các run cùng đội thành nhiều đối thủ. Chưa có ablation chứng minh mỗi thành phần winner tự nó giúp mọi track.",
+      "lab_title": "Thực hành: Rubric thành các điều kiện có thể học",
+      "spec": [
+        [
+          "Data",
+          "Group question split; serialize question/rubric/answer bằng separator riêng."
+        ],
+        [
+          "Model",
+          "BiLSTM matching → Transformer cross-encoder nhỏ; random embedding."
+        ],
+        [
+          "Loss",
+          "CE 3 lớp hoặc ordinal BCE; optional head cho rubric criteria nếu có nhãn."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Lexical",
+          "TF-IDF cosine với đáp án/graded examples của train; kNN và prior theo question."
+        ],
+        [
+          "A1 · Cross matching",
+          "Mô hình đọc chung Q/R/A. Đối chứng bỏ rubric để đo model có dùng rubric hay chỉ nhớ question."
+        ],
+        [
+          "A2 · Criterion attention",
+          "Encode từng rubric criterion, attend answer token; aggregate có thứ tự. Tune threshold theo dev QWK, ghi riêng UA/UQ."
+        ]
+      ],
+      "fail": [
+        "Phủ định và số lượng điều kiện bị lexical similarity bỏ qua.",
+        "Retrieve nhãn của cùng answer từ dev/test gây leakage.",
+        "Lớp partial nhỏ nên CE dễ bỏ; QWK phụ thuộc phân bố."
+      ],
+      "budget": "Giữ A0 như fallback. Trong 5 giờ, A1 + một đối chứng rubric thường hữu ích hơn đổi nhiều backbone không kiểm soát.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/02_bea_asas.png",
+      "caption": "Hình gốc: [R], Figure 1, trang PDF 3: ba pha scoring. Quyền hình thuộc tác giả.",
+      "maxh": 130
+    },
+    {
+      "tag": "02 / SHARED TASK 2026",
+      "title": "Độ khó là thuộc tính của item và người học",
+      "meta": "Vocabulary · closed/open × Spanish/German/Mandarin",
+      "io": "English target + L1 source/context + clue → GLMM item score. 6,768 item song song × 3 L1 = 20,304 item train/dev; test tách. [V]",
+      "why": "Cùng từ tiếng Anh có thể dễ với L1 này nhưng khó với L1 khác. Độ khó còn chứa spelling và thiết kế câu gợi ý, không chỉ nghĩa từ.",
+      "evidence_table": [
+        [
+          "Best RMSE ES / DE / CN [V]",
+          "Giá trị"
+        ],
+        [
+          "Closed winner: Glite",
+          "0.903 / 0.885 / 0.776"
+        ],
+        [
+          "Open winner: Sakura",
+          "0.742 / 0.723 / 0.630"
+        ],
+        [
+          "Open runner-up: Glite",
+          "0.754 / 0.764 / 0.660"
+        ],
+        [
+          "TeamXBC open",
+          "Hạng 3 từng L1; không phải overall winner"
+        ]
+      ],
+      "left_label": "Glite",
+      "left": "CatBoost theo L1, đặc trưng item và prediction out-of-fold từ encoder; RFE với nested CV. Đủ điều kiện feature closed/open được kiểm riêng. [G]",
+      "right_label": "Sakura",
+      "right": "Open dùng LLM fine-tune với soft-target loss cho rating, có ensemble; nhánh explainable dùng đặc trưng và SHAP để tách spelling/item construction. Code công khai. [S]",
+      "lesson": "Prediction stacking phải dùng OOF: meta-model nhìn dự đoán cho mẫu mà base model chưa train. Nếu fit meta trên in-sample prediction, điểm dev dễ bị đánh lừa.",
+      "evidence_note": "Không so open/closed như cùng ngân sách dữ liệu. Closed vẫn có quy tắc riêng cho features; “closed” không đồng nghĩa random initialization. [V]",
+      "lab_title": "Thực hành: Độ khó là thuộc tính của item và người học",
+      "spec": [
+        [
+          "Data",
+          "Kiểm item_id song song giữa L1; quyết định group split trước."
+        ],
+        [
+          "Model",
+          "Ridge/CatBoost trên độ dài, char n-gram; char encoder + L1 embedding."
+        ],
+        [
+          "Loss",
+          "MSE/Huber; report RMSE chính, Pearson và signed bias phụ."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Features",
+          "Tần suất chỉ tính train, độ dài, số âm tiết/ký tự, clue overlap; regression theo L1."
+        ],
+        [
+          "A1 · Joint encoder",
+          "Char/subword encoder scratch đọc item có separator; so head chung + L1 embedding với head riêng."
+        ],
+        [
+          "A2 · Calibrate",
+          "OOF stacking neural + feature; affine calibration trên dev. Đo lỗi ở hai cực difficulty trước khi thêm model."
+        ]
+      ],
+      "fail": [
+        "Nhầm GLMM lớn là khó hơn gây output đảo chiều.",
+        "Cùng item qua ngôn ngữ khác lọt dev tạo transfer quá dễ.",
+        "RMSE thấp ở L1 có range hẹp không có nghĩa model hiểu tốt hơn."
+      ],
+      "budget": "Bài nhỏ có thể để feature baseline cạnh tranh neural. Chỉ dùng từ điển, frequency hoặc pretrained features nếu rules của đề cho phép.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/02_bea_glite.png",
+      "caption": "Hình gốc: [G], Figure 1, trang PDF 4: feature families và RFE/CV. Chú ý nhánh open/closed trong nguồn.",
+      "maxh": 150
+    },
+    {
+      "tag": "03 / SHARED TASK 2024",
+      "title": "Đơn giản hóa: đúng nghĩa trước, dễ sau",
+      "meta": "MLSP · lexical complexity + lexical substitution",
+      "io": "Câu + marked word → complexity liên tục và danh sách từ thay thế có xếp hạng. Dữ liệu 10 ngôn ngữ; 300 trial và 5,627 test instances. [L]",
+      "why": "Từ phổ biến hơn có thể sai ngữ cảnh. Đánh giá pipeline cần phân biệt việc nhận ra từ khó, tìm được ứng viên đúng nghĩa, rồi xếp hạng độ dễ.",
+      "evidence_table": [
+        [
+          "Thành phần [L]",
+          "Evaluation"
+        ],
+        [
+          "Lexical complexity prediction",
+          "Pearson/Spearman và R²"
+        ],
+        [
+          "Substitution list",
+          "Accuracy@k@top1; MAP@k theo scorer"
+        ],
+        [
+          "Training data chính task",
+          "Chỉ trial gán nhãn; trỏ tới nguồn task trước"
+        ]
+      ],
+      "left_label": "Hướng neural",
+      "left": "Masked-LM/generative candidates rồi rerank theo ngữ cảnh; các hệ pretrained trong proceedings không phải khả năng học chỉ từ 300 trial.",
+      "right_label": "Hướng nhẹ",
+      "right": "Candidate dictionary train-only, char edit/frequency features và ranker; giữ nguyên khi không có thay thế chắc chắn. Đây là baseline thực hành, không claim winner. [L][M]",
+      "lesson": "Phải tách candidate recall khỏi ranking quality: reranker không cứu được từ đúng chưa từng được generate. Đổi token không đúng dạng biến tố cũng làm câu hỏng.",
+      "evidence_note": "Không có một winner chung cho mọi ngôn ngữ và subtask. Tập gold synonyms hữu hạn: một thay thế hợp nghĩa có thể không được chấm; R² âm vẫn có correlation dương.",
+      "lab_title": "Thực hành: Đơn giản hóa: đúng nghĩa trước, dễ sau",
+      "spec": [
+        [
+          "Data",
+          "Giữ sentence_id, target span và danh sách gold; không split từng synonym rời."
+        ],
+        [
+          "Model",
+          "Candidate generator + pairwise ranker đọc context/candidate."
+        ],
+        [
+          "Loss",
+          "MSE cho complexity; pairwise logistic/listwise CE cho ranking nếu có dữ liệu train hợp lệ."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Frequency",
+          "Sinh ứng viên từ training resources được phép; xếp theo frequency và POS agreement."
+        ],
+        [
+          "A1 · Context",
+          "BiLSTM matching chấm từng câu sau thay thế. Thêm hard negatives gần nghĩa nhưng sai context."
+        ],
+        [
+          "A2 · Two objective",
+          "Joint semantic-fit và simplicity; tune hệ số trên dev, báo cáo candidate recall cùng MAP."
+        ]
+      ],
+      "fail": [
+        "Đổi nghĩa dù complexity giảm.",
+        "Thay một từ bằng multiword làm sai target offset.",
+        "Tần suất nguồn ngoài trái rules hoặc không hợp domain học sinh."
+      ],
+      "budget": "Để luyện scratch, chọn ngôn ngữ có nguồn train đủ; trial 30 mẫu/ngôn ngữ không đủ để train seq2seq từ đầu. Ghi rõ mọi tài nguyên bổ sung.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "04 / SHARED TASK 2019",
+      "title": "GEC: chỉnh ít nhưng chính xác",
+      "meta": "GEC · F0.5; low-resource khác restricted",
+      "io": "Câu của người học → câu sửa; scorer trích edit span/type bằng ERRANT rồi tính F0.5. Không chấm whole-sentence accuracy. [E][B]",
+      "why": "Phần lớn token đã đúng. Model sinh câu trôi chảy nhưng đổi ý hoặc sửa thừa sẽ mất precision; F0.5 nhấn precision mạnh hơn recall.",
+      "evidence_table": [
+        [
+          "Mốc được xác minh [E][B]",
+          "Kết quả / điều kiện"
+        ],
+        [
+          "Restricted UEDIN-MS",
+          "F0.5 69.47"
+        ],
+        [
+          "Restricted Kakao&Brain",
+          "F0.5 69.00"
+        ],
+        [
+          "CUED low-resource",
+          "FST + neural LM; không phải winner restricted"
+        ]
+      ],
+      "left_label": "CUED low-resource",
+      "left": "Tạo không gian ứng viên bằng compose FST: copy, delete, substitute, insert với chi phí; neural LM rerank. Rule kiểm soát edit thay vì sinh mọi câu tùy ý. [C]",
+      "right_label": "CUED restricted",
+      "right": "Neural NMT, synthetic backtranslation, domain oversampling, fine-tune/checkpoint averaging. Hai track cùng paper dùng dữ liệu và cơ chế khác nhau. [C]",
+      "lesson": "Constrained editing là inductive bias hữu ích khi ít dữ liệu. Với scratch, học tag KEEP/DELETE/REPLACE có thể rẻ hơn seq2seq, nhưng hạn chế khi chèn hoặc đảo trật tự dài.",
+      "evidence_note": "Không gán FST cho UEDIN-MS hoặc gọi CUED là winner toàn bộ. “Low-resource” năm 2019 vẫn cho nguồn đơn ngữ theo rules; không giống cấm pretrain của Olympic.",
+      "lab_title": "Thực hành: GEC: chỉnh ít nhưng chính xác",
+      "spec": [
+        [
+          "Data",
+          "Cặp noisy/clean + M2 annotations; split theo essay/student nếu có ID."
+        ],
+        [
+          "Model",
+          "Small encoder-decoder hoặc edit tagger với tập thao tác từ train."
+        ],
+        [
+          "Loss",
+          "CE token/edit; tune edit penalty bằng dev F0.5."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Conservative",
+          "Identity + rule lỗi phổ biến từ train; đo precision, recall và edit count."
+        ],
+        [
+          "A1 · Seq2seq",
+          "Model scratch nhỏ; synthetic noise chỉ từ nguồn được phép, sau đó fine-tune cặp thật."
+        ],
+        [
+          "A2 · Edit control",
+          "So tagger hoặc thêm edit penalty/reranking. Giữ candidate beam cố định khi so hệ số phạt."
+        ]
+      ],
+      "fail": [
+        "Reference có nhiều cách sửa; scorer và tokenization phải đồng nhất.",
+        "Synthetic noise không giống lỗi học sinh, làm model sửa quá nhiều.",
+        "Beam lớn thiên câu ngắn hoặc fluency mà mất meaning."
+      ],
+      "budget": "Ưu tiên scorer chuẩn và corruption rate trên câu đã đúng. Decode tuning rẻ chỉ hữu ích khi model đã sinh được candidate đúng.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/02_bea_fst.png",
+      "caption": "Hình gốc: [C], Figure 3, trang PDF 2: edit FST cho substitutions/copy. Đây là cấu trúc tìm kiếm, không backbone neural.",
+      "maxh": 130
+    }
+  ],
+  "extra": [
+    {
+      "tag": "KẾ HOẠCH ÔN",
+      "title": "Một trục phát triển cho mỗi failure mode",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Hiện tượng",
+              "Bước tiếp có lý do"
+            ],
+            [
+              "ASAS gần đáp án nhưng sai phủ định",
+              "Answer–rubric token matching, hard negatives"
+            ],
+            [
+              "Unseen question sụp",
+              "Group split, rubric conditioning; kiểm memorization"
+            ],
+            [
+              "RMSE kém nhưng Pearson tốt",
+              "Calibration/scale, không vội đổi encoder"
+            ],
+            [
+              "LS candidate recall thấp",
+              "Cải generator trước reranker"
+            ],
+            [
+              "GEC sửa thừa",
+              "Edit penalty/precision slice, giữ clean sentences"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Mỗi lần nâng cấp chỉ đổi một giả thuyết: representation, supervision hoặc search. Log prediction theo ID để so chính xác mẫu nào được cứu và mẫu nào bị làm hỏng. Một bảng aggregate đẹp không đủ giải thích kết quả."
+        ],
+        [
+          "box",
+          "Ngân sách thi 5 giờ là giới hạn ra quyết định: dựng baseline và scorer trước; đo thời gian 1 epoch + decode; chọn một upgrade có failure mode rõ; dành thời gian kiểm submission mapping và seed. Các lab trong PDF chưa được chạy."
+        ],
+        [
+          "p",
+          "Data links: vocabulary [D], MLSP [M], GEC [B]. ASAS: đi từ overview [A] để lấy đúng ALICE-LP version và split; không thay trial ALICE-LP 1.0 thành official benchmark 1.1 rồi so cùng số."
+        ]
+      ]
+    }
+  ]
+}
