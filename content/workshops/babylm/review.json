@@ -1,0 +1,489 @@
+{
+  "order": 7,
+  "name": "BabyLM · Data-efficient Pretraining",
+  "short": "BabyLM",
+  "cover": "BabyLM",
+  "year": "2024 → 2026",
+  "subtitle": "Objective, vòng lặp và cách so mô hình dưới ngân sách dữ liệu",
+  "color": "#715CAA",
+  "filename": "07_BabyLM_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "3 tracks 2026",
+    "4 mục đọc sâu",
+    "SSL from scratch"
+  ],
+  "sources": {
+    "R": [
+      "BabyLM 2026 guidelines and track budgets",
+      "https://babylm.github.io/guidelines.html"
+    ],
+    "F": [
+      "Findings of the Fourth BabyLM Challenge 2026",
+      "https://aclanthology.org/2026.babylm-main.37/"
+    ],
+    "E": [
+      "BabyLM 2026 official evaluation pipeline",
+      "https://github.com/babylm-org/babylm-eval"
+    ],
+    "L": [
+      "BabyLM 2026 live leaderboard",
+      "https://huggingface.co/spaces/BabyLM-community/BabyLM-Leaderboard-2026"
+    ],
+    "G": [
+      "GPT or BERT: why not both? 2024",
+      "https://aclanthology.org/2024.conll-babylm.24/"
+    ],
+    "GC": [
+      "GPT-BERT implementation",
+      "https://github.com/ltgoslo/gpt-bert"
+    ],
+    "P": [
+      "Looped GPT-BERT 2026",
+      "https://aclanthology.org/2026.babylm-main.70/"
+    ],
+    "C": [
+      "What Survives the BabyLM Budget? controlled study 2026",
+      "https://aclanthology.org/2026.babylm-main.7/"
+    ],
+    "H": [
+      "Causal, Hybrid, and Ternary Transformers 2026",
+      "https://aclanthology.org/2026.babylm-main.23/"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "RULES & SCOPE",
+      "title": "Ngân sách từ không phải ngân sách GPU",
+      "items": [
+        [
+          "p",
+          "BabyLM nghiên cứu khoảng cách hiệu quả dữ liệu giữa người và model. Bản 2026 có Strict ≤100M words, Strict-Small ≤10M words và Multilingual English/Dutch/Chinese với quy tắc Byte Premium. Multimodal/interaction được gộp vào các track có điều kiện. [R][F]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Ràng buộc",
+              "Không được hiểu nhầm"
+            ],
+            [
+              "Unique data budget",
+              "Khác số subword tokens và số lần lặp"
+            ],
+            [
+              "Exposure budget 2026",
+              "Strict-Small 100M; Strict 1B word presentations theo findings"
+            ],
+            [
+              "10 epochs full budget",
+              "Dataset nhỏ hơn phải đọc cách tính exposure, không chỉ đếm epoch"
+            ],
+            [
+              "Teacher interaction",
+              "Có hạn chế riêng; không được đọc teacher weights/hidden/output distribution theo report"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "BabyLM train model từ đầu nhưng không có nghĩa mọi kiểu external supervision đều được phép. Tuân thủ edition/track cụ thể. Một bài workshop không tranh giải có thể không cùng giới hạn với competition entry."
+        ],
+        [
+          "p",
+          "Review chọn hybrid GPT-BERT 2024, Looped GPT-BERT 2026, controlled objective/mixer study 2026 và bài học từ winners 2026. Các con số thuộc evaluation suite của từng paper, không cùng thang để xếp mọi model trong sách."
+        ]
+      ]
+    },
+    {
+      "tag": "EVALUATION",
+      "title": "Mô hình học được gì, và scorer nhìn thấy gì?",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Nhóm task",
+              "Cần biết"
+            ],
+            [
+              "BLiMP minimal pairs",
+              "So likelihood câu ngữ pháp đúng/sai; không phải generation"
+            ],
+            [
+              "EWoK / COMPS / reasoning",
+              "Kiến thức, khái niệm và cấu trúc task khác nhau"
+            ],
+            [
+              "(Super)GLUE fine-tuning",
+              "Task có supervision thêm; không là zero-shot"
+            ],
+            [
+              "Human-likeness",
+              "Reading/AoA; độ tin cậy và hướng metric riêng"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Theo findings 2026, winner được chọn bằng nhóm NLP tasks; human-like tasks báo riêng vì chỉ số/correlation có thể bất ổn. Vì vậy Overall Average và NLP Average trong một system report phải giữ đúng tên. [F]"
+        ],
+        [
+          "box",
+          "Causal LM chấm sum log p(x_t|x trước t). Masked LM thường dùng pseudo log-likelihood qua nhiều mask passes. Thời gian và context quan sát khác nhau: không so raw perplexity/token hoặc throughput một pass rồi kết luận model thắng mọi mặt."
+        ],
+        [
+          "p",
+          "Thực hành Olympic: SSL chỉ trên corpus được cho, sau đó fine-tune downstream. Giữ train-only tokenizer và corpus dedup; đo gain so random-init supervised baseline. Chi phí pretrain phải được tính trong 5 giờ, không “miễn phí” vì dùng chính data train."
+        ],
+        [
+          "small",
+          "Nguồn chạy lại: evaluation [E], model submissions [L], GPT-BERT [GC]. Bản review không tải checkpoint để train hoặc tái lập leaderboard."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / CORE 2024",
+      "title": "GPT-BERT: đổi objective, giữ một stack",
+      "meta": "Winning family BabyLM 2024 · hybrid masked/causal",
+      "io": "Corpus text → next-token probabilities hoặc masked-next-token probabilities; một Transformer stack hỗ trợ cả causal và bidirectional scoring. [G]",
+      "why": "Causal LM sinh hiệu quả nhưng không dùng right context khi học token; MLM nhìn hai phía nhưng scoring/generation khác. Hybrid thử chia sẻ representation thay vì nuôi hai backbone.",
+      "evidence_table": [
+        [
+          "Cơ chế trong [G]",
+          "Ý nghĩa"
+        ],
+        [
+          "CLM mode",
+          "Causal attention, shifted next-token target"
+        ],
+        [
+          "MNTP mode",
+          "Masked target được dự đoán từ vị trí trước nó"
+        ],
+        [
+          "Shared parameters",
+          "Cùng projection/stack; mask/objective đổi theo batch"
+        ],
+        [
+          "Training ratio",
+          "Biến thí nghiệm, không hằng số luôn tối ưu"
+        ]
+      ],
+      "left_label": "Điểm thiết kế",
+      "left": "MNTP căn chỉnh output positions với CLM. GPT-BERT còn có các chỉnh sửa LTG-BERT/residual recipe; không quy toàn bộ điểm cho một causal mask.",
+      "right_label": "Đối chứng cần có",
+      "right": "Causal-only, masked-only và hybrid cùng corpus/tokenizer/model/updates. Tên ratio phải ghi thứ tự: causal:masked hay BERT:GPT, vì paper khác nhau dùng quy ước khác.",
+      "lesson": "Chuyển mask không biến pretrained decoder bất kỳ thành encoder đã học tốt. Hybrid cần train đúng objective; inference mode và head phải khớp scoring interface.",
+      "evidence_note": "Đây là phương pháp/winning family 2024, không winner mặc định của 2026. Không mang giới hạn epoch/metric 2024 sang rules 2026.",
+      "lab_title": "Thực hành: GPT-BERT: đổi objective, giữ một stack",
+      "spec": [
+        [
+          "Data",
+          "Corpus train-only, packed blocks, BOS/EOS rõ giữa document."
+        ],
+        [
+          "Model",
+          "Transformer nhỏ shared stack; per-row attention mask và target mask."
+        ],
+        [
+          "Loss",
+          "CLM CE hoặc MNTP CE theo mode; ignore PAD/non-target positions."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Causal",
+          "Random-init LM nhỏ; đo downstream so supervised-only."
+        ],
+        [
+          "A1 · Masked",
+          "Giữ backbone, train MLM/MNTP; verify target shift bằng toy batch."
+        ],
+        [
+          "A2 · Hybrid",
+          "Thử một ratio, cùng total target-token loss budget; log số token thực được supervise của mỗi mode."
+        ]
+      ],
+      "fail": [
+        "Shift label sai một vị trí nhưng loss vẫn giảm.",
+        "Bidirectional mask làm lộ gold target do construction sai.",
+        "Hybrid được nhiều supervised tokens hơn nên so same steps chưa công bằng."
+      ],
+      "budget": "5 giờ: ưu tiên downstream hợp với SSL đã chọn. Nếu task là classification nhỏ, pretrain dài có thể thua dành compute cho supervised learning.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/07_baby_gptbert.png",
+      "caption": "Hình gốc: [G], Figure 1, trang PDF 1: hai mode của cùng model. Caption mới phân biệt objective và architecture.",
+      "maxh": 150
+    },
+    {
+      "tag": "02 / PAPER 2026",
+      "title": "Looping: dùng lại trọng số để thêm compute",
+      "meta": "Looped GPT-BERT · parameter sharing theo chiều sâu",
+      "io": "Hidden state z được cập nhật z_next = F_theta(x + z), lặp cùng stack. Final model: 4 physical layers, 12 traversals, 12.18M parameters. [P]",
+      "why": "Tăng độ sâu độc lập tăng parameters. Lặp một stack cho thêm bước xử lý với ít trọng số, nhưng số lần tính vẫn tăng và representation có thể bị hạn chế.",
+      "evidence_table": [
+        [
+          "Tác giả báo cáo [P]",
+          "Giá trị / phạm vi"
+        ],
+        [
+          "Corpus sau preprocessing",
+          "7.48M English words"
+        ],
+        [
+          "Objective ratio cuối BERT:GPT",
+          "1:3"
+        ],
+        [
+          "Leaderboard Overall Average",
+          "35.42"
+        ],
+        [
+          "Leaderboard NLP Average",
+          "48.48"
+        ]
+      ],
+      "left_label": "Cơ chế",
+      "left": "Bốn layer có trọng số riêng trong stack, nhưng toàn stack dùng lại mỗi loop. 12 traversals không phải 12 layer độc lập. DWA là residual mixer khác với recurrent loop state.",
+      "right_label": "Đánh đổi",
+      "right": "So model cùng parameters và cùng FLOPs là hai câu hỏi khác nhau. Có thể giảm checkpoint/memory weights nhưng tăng latency; không gọi looping là miễn phí.",
+      "lesson": "Các task cần iteration có thể hưởng lợi, nhưng tăng loop không đảm bảo tốt hơn mọi task. Kiểm hidden-state norm, convergence và hiệu năng từng slice thay vì chỉ training loss.",
+      "evidence_note": "Paper không báo đây là winner. Các số Overall/NLP không thay bằng GLUE score hoặc so trực tiếp macro của suite 2024; model dùng 8 GPU trong config nguồn.",
+      "lab_title": "Thực hành: Looping: dùng lại trọng số để thêm compute",
+      "spec": [
+        [
+          "Data",
+          "Giữ corpus/tokenizer cố định khi so loop counts."
+        ],
+        [
+          "Model",
+          "F stack shared; inject x mỗi vòng; padding mask thống nhất."
+        ],
+        [
+          "Loss",
+          "LM/hybrid loss ở final loop; intermediate loss nếu thêm là biến riêng."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Untied",
+          "Small Transformer độc lập layers, baseline theo params và runtime."
+        ],
+        [
+          "A1 · Shared stack",
+          "Lặp 2/4 lần với params cố định; đo latency/token, gradient và task score."
+        ],
+        [
+          "A2 · Compute-matched",
+          "So với untied model có FLOPs gần tương đương; early-exit chỉ tune trên dev, kiểm accuracy khó."
+        ]
+      ],
+      "fail": [
+        "Nhầm số layer vật lý với số lần đi qua.",
+        "State norm tăng/vanish qua loops, gradient mất ổn định.",
+        "Task cần representation đa dạng bị bottleneck do sharing."
+      ],
+      "budget": "5 giờ: chỉ thử looping nếu cấu trúc bài gợi lặp reasoning hoặc memory constraint thật. Cấu hình paper không là ước lượng thời gian trên GPU Olympic.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "03 / CONTROLLED STUDY 2026",
+      "title": "Objective, mixer và scorer tương tác với nhau",
+      "meta": "AR / MLM / diffusion / flow × Transformer / Gated DeltaNet",
+      "io": "Cùng corpus/tokenizer/model family → thay sequence mixer và objective; đánh giá qua public interface cùng controlled probes. [C]",
+      "why": "“Objective mới tốt hơn” dễ bị nhiễu bởi model size, schedule và cách chấm. Scoring supplied candidates khác tự sinh câu trả lời; right context cũng đổi bài.",
+      "evidence_table": [
+        [
+          "Đối chứng trong [C]",
+          "Kết luận có giới hạn"
+        ],
+        [
+          "Retained scale grid",
+          "AR Transformer dẫn broad transfer ở các scale đã thử"
+        ],
+        [
+          "Non-AR objectives",
+          "Có lợi cục bộ ở vài probe/task"
+        ],
+        [
+          "Right-context interface",
+          "Giúp non-AR ở nhiều slice; không phải mọi gap đều do scorer"
+        ],
+        [
+          "Learning-rate sweep riêng",
+          "Tránh một family dùng optimizer setting của family khác"
+        ]
+      ],
+      "left_label": "Thiết kế",
+      "left": "So hai mixer và sáu objectives dưới recipe có kiểm soát. PDF paper có các corrected matched-base analyses; không chỉ lấy abstract cũ rồi kết luận một con số chung.",
+      "right_label": "Bài học negative result",
+      "right": "DeltaNet/diffusion có thể đạt slice tốt mà không giữ broad transfer. Một local probe gain không đủ chứng minh model là lựa chọn thi tốt hơn. [C]",
+      "lesson": "Đổi scoring interface trong khi giữ checkpoint cố định là đối chứng mạnh: tách phần model biết khỏi phần evaluation cho phép nó thể hiện.",
+      "evidence_note": "Đây là nghiên cứu có nhiều run, không lời khuyên train hết grid trong 5 giờ. Không gán causal-only luôn thắng mọi setting vì winners khác vẫn dùng hybrid.",
+      "lab_title": "Thực hành: Objective, mixer và scorer tương tác với nhau",
+      "spec": [
+        [
+          "Data",
+          "Corpus/version cố định; target spans và candidate set thống nhất."
+        ],
+        [
+          "Model",
+          "Một backbone family, đổi đúng một axis trước."
+        ],
+        [
+          "Metric",
+          "Task score + generation accuracy + latency; likelihood adapter unit checks."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Interface check",
+          "Một checkpoint, chấm cùng sample bằng đúng scorer; kiểm mask/offset và candidate ordering."
+        ],
+        [
+          "A1 · Objective pair",
+          "Chỉ so CLM vs MLM/hybrid ở một scale đủ nhỏ, cùng budget."
+        ],
+        [
+          "A2 · Diagnostic probe",
+          "Giữ model, đổi left-only vs left+right context hoặc ranking vs open generation; report task nào thay đổi."
+        ]
+      ],
+      "fail": [
+        "Diffusion chạy nhiều denoise steps nhưng budget so một AR pass.",
+        "Task cho option cues khiến ranking cao mà generation không biết.",
+        "Local probe thắng nhưng downstream hạ, bị bỏ khỏi báo cáo."
+      ],
+      "budget": "Đối chứng rẻ nhất thường là kiểm lại scoring adapter. Chỉ mở axis kiến trúc sau khi input/output và evaluation đã khớp.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/07_baby_objectives.png",
+      "caption": "Hình gốc: [C], Figure 1, trang PDF 2: objective và sequence-mixer axes.",
+      "maxh": 145
+    },
+    {
+      "tag": "04 / FINDINGS 2026",
+      "title": "Winners: recipe tốt hơn danh sách trick dài",
+      "meta": "Official findings · model families và dữ liệu",
+      "io": "Train trong track budget → suite NLP/human-like metrics. Winner được xác định theo report cuối, không live rank ở thời điểm bất kỳ. [F]",
+      "why": "Ở ngân sách nhỏ, optimizer, learning rate và data presentation có thể chi phối. Cần kiểm giả thuyết phức tạp có hơn một baseline tune tử tế hay không.",
+      "evidence_table": [
+        [
+          "Track winner theo findings [F]",
+          "Bài học báo cáo"
+        ],
+        [
+          "Strict-Small",
+          "BabySteps; GPT-BERT foundation"
+        ],
+        [
+          "Strict",
+          "BabySteps; RecGPT close second"
+        ],
+        [
+          "Multilingual",
+          "Qwenfant-0.4B; preprocessing/parallel data"
+        ]
+      ],
+      "left_label": "English tracks",
+      "left": "Report nêu optimizer Muon-family và LR tuning có gain đáng tin; curriculum, synthetic data, distillation/data mixing không cải thiện tổng điểm ổn định trong winner study.",
+      "right_label": "Multilingual",
+      "right": "Qwenfant dùng packing, LLM summarization rồi translation tạo parallel English/Dutch/Chinese; Qwen-3 architecture relatively large. Không suy ra pretrained weights được nạp chỉ vì tên architecture. [F]",
+      "lesson": "Kết quả recipe/architecture giữa submissions vẫn confounded. Dùng findings để chọn giả thuyết, rồi ablate trên data thi; không copy toàn bộ settings khác budget.",
+      "evidence_note": "Correlation của metadata submissions không là causal effect. Human-likeness không tăng chắc với NLP average; chỉ số cognition có artifacts theo report.",
+      "lab_title": "Thực hành: Winners: recipe tốt hơn danh sách trick dài",
+      "spec": [
+        [
+          "Data",
+          "Log unique words, word presentations và synthetic output budget riêng."
+        ],
+        [
+          "Model",
+          "Baseline tune LR/decay/batch trước khi thêm objective."
+        ],
+        [
+          "Evaluation",
+          "Đúng NLP suite, per-task score, mean/std across seeds nếu đủ budget."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Strong baseline",
+          "Hai LR có cơ sở, throughput đo được; đừng dùng baseline train quá ít."
+        ],
+        [
+          "A1 · Data recipe",
+          "Packing/dedup/preprocessing, kiểm số token còn lại và document boundaries."
+        ],
+        [
+          "A2 · One idea",
+          "Curriculum hoặc synthetic/looping, so cùng exposure; nếu gain nhỏ hơn seed variance thì chưa chốt thắng."
+        ]
+      ],
+      "fail": [
+        "Cắt data làm mean score đổi nhưng không match exposure.",
+        "Generated text vượt budget hoặc teacher access trái rules.",
+        "Chọn checkpoint theo test task scores liên tục."
+      ],
+      "budget": "Ứng dụng thi: dành một khoảng ngắn đo LR và data flow trước. “Nhiều trick” không phải mục tiêu; một baseline tune đúng và một upgrade kiểm được thường đáng tin hơn.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    }
+  ],
+  "extra": [
+    {
+      "tag": "EXPERIMENT DESIGN",
+      "title": "Một bài SSL nhỏ trước ngày thi",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Mốc",
+              "Đầu ra cần có"
+            ],
+            [
+              "Supervised scratch",
+              "Metric downstream, seed, train time"
+            ],
+            [
+              "SSL trên corpus được phép",
+              "Held-out LM loss + tốc độ + total exposure"
+            ],
+            [
+              "Fine-tune cùng head",
+              "Gain so scratch, cùng split và downstream budget"
+            ],
+            [
+              "Failure analysis",
+              "Task cần syntax, semantics hay chỉ memorization?"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Paper Causal/Hybrid/Ternary [H] tự lưu ý nhiều comparison khác corpus generation, length/dropout/model geometry, nên không quy toàn bộ khác biệt cho quantization hay objective. Đây là mẫu báo cáo limitation nên học khi tự log experiment."
+        ],
+        [
+          "box",
+          "Ví dụ kế hoạch riêng: model 10–30M, corpus vài triệu từ từ data hợp lệ, một objective và một downstream task. Chạy pilot để ước tính; không cam kết model/epoch cụ thể vào 5 giờ trước khi đo GPU và sequence lengths."
+        ],
+        [
+          "p",
+          "Log tối thiểu: data hash, tokenizer hash, params, effective batch tokens, LR schedule, objective ratio với quy ước rõ, unique words/exposure, checkpoint step, downstream scorer version. Lưu cả negative result để không lặp lại vòng tuning vô ích."
+        ],
+        [
+          "small",
+          "Phạm vi hoàn thành: đọc và đề xuất thí nghiệm. Không có điểm tự train hoặc reproduction claim trong bản PDF."
+        ]
+      ]
+    }
+  ]
+}

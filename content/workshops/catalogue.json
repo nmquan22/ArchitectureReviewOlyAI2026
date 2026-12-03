@@ -108,5 +108,14 @@
     "pdf": "06_MWE_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 12
+  },
+  {
+    "slug": "babylm",
+    "label": "BabyLM",
+    "title": "BabyLM · Data-efficient Pretraining",
+    "topics": 4,
+    "pdf": "07_BabyLM_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 14
   }
 ]
