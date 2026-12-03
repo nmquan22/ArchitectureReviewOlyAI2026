@@ -81,5 +81,14 @@
     "pdf": "03_SIGMORPHON_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 14
+  },
+  {
+    "slug": "fever",
+    "label": "FEVER",
+    "title": "FEVER · Evidence-based Verification",
+    "topics": 3,
+    "pdf": "04_FEVER_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 12
   }
 ]
