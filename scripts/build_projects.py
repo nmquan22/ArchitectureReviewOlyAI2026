@@ -436,7 +436,7 @@ Các manifests probe có schema ảnh/classification; test không cần labels. 
         content = markdown.markdown(source, extensions=['tables','fenced_code','toc'])
         content = re.sub(r'href="([^"#]+)"', lambda m: 'href="'+project_link(m.group(1), target)+'"', content)
         prefix = '../'*depth
-        return f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css"></head><body><div class="standalone-section-bar">{section_navigation(prefix)}</div><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="{prefix}index.html">Sổ tay</a> · <a href="{prefix}projects/index.html">Projects</a></p>{content}</main></body></html>'
+        return f'<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Olympic AI practice</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css?v=vision-workshops-1"></head><body><div class="standalone-section-bar">{section_navigation(prefix)}</div><main style="max-width:1000px;margin:auto;padding:24px"><p><a href="{prefix}index.html">Sổ tay</a> · <a href="{prefix}projects/index.html">Projects</a></p>{content}</main></body></html>'
     def project_link(url, target):
         if re.match(r'^[a-z]+:', url): return url
         if target is None:

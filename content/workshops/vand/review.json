@@ -1,0 +1,586 @@
+{
+  "order": 3,
+  "name": "VAND 2025–2026",
+  "short": "VAND 2025-2026",
+  "cover": "VAND",
+  "year": "2025–2026",
+  "subtitle": "Bất thường ở pixel,<br/>thành phần và quan hệ.",
+  "color": "#595082",
+  "filename": "03_VAND_2025_2026_Review_VI.pdf",
+  "stats": [
+    "2 kỳ challenge",
+    "4 mục đọc sâu",
+    "Logic + shift + calibration"
+  ],
+  "sources": {
+    "V0": [
+      "VAND 4.0 official challenge page",
+      "https://sites.google.com/view/vand4-cvpr2026/challenge"
+    ],
+    "V1": [
+      "VAND 4.0 organizer report, October 2026",
+      "https://arxiv.org/pdf/2610.04392"
+    ],
+    "V2": [
+      "VAND 3.0 organizer report, September 2025",
+      "https://arxiv.org/pdf/2509.17615"
+    ],
+    "V3": [
+      "SuperADD, 2026 industrial winner",
+      "https://arxiv.org/pdf/2605.14808"
+    ],
+    "V4": [
+      "ISVL++, 2026 industrial runner-up",
+      "https://github.com/ISVL119/isvl-plusplus/blob/main/isvl++.pdf"
+    ],
+    "V5": [
+      "UniVAD: base method, not full UniVAD++ submission",
+      "https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf"
+    ],
+    "V6": [
+      "LogSAD: base method, not full FastLogSAD submission",
+      "https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_Towards_Training-free_Anomaly_Detection_with_Vision_and_Language_Foundation_Models_CVPR_2025_paper.pdf"
+    ],
+    "V7": [
+      "BALM technical report, zero-shot industrial winner",
+      "https://github.com/Serena-cooper/BALM/blob/main/BALM.pdf"
+    ],
+    "V8": [
+      "Kaputt 2 runner-up: Diversity by Input View",
+      "https://github.com/durga-sandeep/kaputt-defect-detection-cvpr2026/blob/main/techical_report.pdf"
+    ],
+    "V9": [
+      "VAND 3.0 official challenge results",
+      "https://sites.google.com/view/vand30cvpr2025/challenge"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI & THIẾT LẬP",
+      "title": "“Anomaly detection” không chỉ có một setting",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Kỳ / track",
+              "Train / input",
+              "Output và metric"
+            ],
+            [
+              "2025 / Category 2 LOCO",
+              "1,2,4,8 normal references",
+              "Image-level F1-max; logical + structural"
+            ],
+            [
+              "2026 / Industrial regular",
+              "Normal target-domain images",
+              "Binary defect masks / SegF1"
+            ],
+            [
+              "2026 / Industrial zero-shot",
+              "Không target-domain adaptation",
+              "Binary masks trên unseen categories"
+            ],
+            [
+              "2026 / Retail regular",
+              "Cho phép supervised Kaputt train",
+              "Defect probability / APany"
+            ],
+            [
+              "2026 / Retail OTS VLM",
+              "Không update core VLM weights",
+              "Defect probability / APany"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Quân đã biết kNN memory bank và student–teacher. Phần nên đọc kỹ hơn ở đây là logical anomaly: từng component đều quen nhưng số lượng, loại hoặc quan hệ sai. Sau đó học threshold estimation vì SegF1 bắt model đưa ra binary mask thật."
+        ],
+        [
+          "box",
+          "2026 không chỉ đổi dataset của 2025: MVTec AD 2 chấm localization với shift; Kaputt 2 chấm image-level retail defects và regular cho phép supervised learning. Không so raw score giữa hai track. [V0] [V1]"
+        ]
+      ]
+    },
+    {
+      "tag": "BẢNG KẾT QUẢ",
+      "title": "Rank phải kèm regime và threshold policy",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Setting",
+              "Winner",
+              "Runner-up"
+            ],
+            [
+              "2025 LOCO / F1-max",
+              "FastLogSAD · 93.61%",
+              "UniVAD++ · 92.77%"
+            ],
+            [
+              "2026 Industrial regular",
+              "SuperADD · 57.42 / 54.35",
+              "ISVL++ · 58.31 / 53.75"
+            ],
+            [
+              "2026 Industrial zero-shot",
+              "BALM · 42.64 / 41.45",
+              "ProtoFuse · 30.50 / 30.44"
+            ],
+            [
+              "2026 Retail regular / APany",
+              "dinovision · 90.84",
+              "sandeepsaluru · 89.30"
+            ],
+            [
+              "2026 Retail OTS / APany",
+              "rahulvippala · 61.88",
+              "dinovision · 61.83"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Hai số industrial là SegF1 private / private-mixed. Rank dùng trung bình rank của hai split, không xếp chỉ trên private. Ví dụ ISVL++ tốt hơn ở private nhưng SuperADD đứng trước nhờ mixed-shift ranking. [V1]"
+        ],
+        [
+          "p",
+          "F1-max của LOCO chọn điểm tốt nhất trên đường threshold, nên hữu ích để so separability nhưng không trực tiếp là một threshold triển khai. Industrial SegF1 đòi threshold dự đoán trước dưới đúng data-access rules. [V1] [V2]"
+        ],
+        [
+          "box",
+          "Các bảng giữ verified entries có code/report theo organizer. Efficiency prize, best-paper prize, zero-shot winner và regular winner là các hạng khác nhau."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / LOGICAL ANOMALY — LOCO 2025",
+      "title": "Mọi patch đều quen, toàn ảnh vẫn sai",
+      "meta": "VAND 3.0 Category 2 · Few-shot logical & structural anomaly",
+      "io": "Ảnh query + vài ảnh normal cùng category → một anomaly score. Ví dụ sai tổ hợp hoặc thiếu một component; local appearance có thể hoàn toàn bình thường.",
+      "why": "Patch memory chỉ hỏi “đã thấy mảnh này chưa?”. Nó không tự biết phải có đúng hai vật, vật A phải nằm cạnh B hoặc nhãn phải khớp nội dung.",
+      "evidence_table": [
+        [
+          "Table 3 [V2]",
+          "FastLogSAD",
+          "UniVAD++"
+        ],
+        [
+          "Final F1-max ↑",
+          "93.61",
+          "92.77"
+        ],
+        [
+          "AUFC / metric bổ sung",
+          "93.81",
+          "92.94"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "FastLogSAD bổ sung BEiT features, multi-feature projection, zero-shot priors và postprocessing trên nền LogSAD. [V2 §5.5]",
+      "right_label": "Runner-up",
+      "right": "UniVAD++ dùng object recognition/masks, Component-Aware Patch Matching và Graph-Enhanced Component Modeling để xét nhiều mức ngữ nghĩa. [V2 §5.5]",
+      "figure": "figures/03_univad.png",
+      "caption": "Hình gốc: UniVAD base, Figure 3, PDF tr.4 [V5]. Minh họa CAPM/GECM; không tuyên bố đây là toàn bộ cấu hình UniVAD++ đạt 92.77.",
+      "maxh": 175,
+      "lesson": "Cần thay đơn vị representation khi lỗi mang tính compositional: patch → component → relation. Một graph hoặc count vector nhỏ có thể biểu đạt constraint mà thêm depth cho patch scorer vẫn bỏ qua.",
+      "evidence_note": "Final results trung bình qua k=1,2,4,8 và seeds 0,42,1234. F1-max không là threshold được dự đoán chỉ từ normal training data. [V2]",
+      "lab_title": "Giữ feature, thêm component và relation",
+      "spec": [
+        [
+          "A0",
+          "Frozen patch features + normal bank → image score; lưu anomaly maps để chẩn đoán."
+        ],
+        [
+          "A1",
+          "Masks/components → type/count/area/position statistics; so với normal references."
+        ],
+        [
+          "A2",
+          "Graph nodes=components, edges=relations; combine structural và logical scores sau calibration."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Tạo lỗi mà patch scorer thất bại",
+          "Tách validation logical và structural. Kiểm tra trường hợp thiếu vật, đổi loại và đổi vị trí với patch appearance quen; log score từng module."
+        ],
+        [
+          "A1 · Count không chỉ là mask area",
+          "Đếm component theo type sau segmentation; đánh giá lỗi split/merge masks riêng. Một vật lớn bị cắt đôi không nên thành hai vật mới chỉ vì threshold."
+        ],
+        [
+          "A2 · Quan hệ có đối xứng",
+          "Xây feature khoảng cách tương đối, vị trí chứa/trái-phải hoặc compatibility theo task. So relation-aware với bag-of-components; shuffle component positions để kiểm tra model thật sự dùng quan hệ."
+        ]
+      ],
+      "fail": [
+        "Segmentation sai có thể giả dạng logical anomaly; cần kiểm tra perception trước relation module.",
+        "Không lấy type/normality rule từ test labels hay dùng query làm normal reference.",
+        "Không gọi training-free là không pretrained; base systems dùng foundation models rất lớn."
+      ],
+      "budget": "Ưu tiên ôn: rất cao cho Quân. Giữ backbone cố định để nghiên cứu formulation; chỉ thêm một count/relation module trước khi dùng VLM phức tạp.",
+      "note": "Hình base UniVAD/LogSAD và score challenge nâng cấp được ghi tách; không nhập nhằng tên model."
+    },
+    {
+      "tag": "02 / INDUSTRIAL REGULAR — 2026",
+      "title": "Normal-data coverage gặp ánh sáng mới",
+      "meta": "MVTec AD 2 · Thresholded masks · Unseen illumination",
+      "io": "Normal target-domain images → memory/model; test query → binary defect mask. Private-mixed thay ánh sáng, không chỉ có những defect types khác.",
+      "why": "Memory bank quá hẹp đánh cả thay đổi ánh sáng là defect. Ngưỡng chọn bằng test GT cho điểm đẹp nhưng không thực hiện được trong deployment.",
+      "evidence_table": [
+        [
+          "Table 1 [V1]",
+          "SuperADD / rank 1",
+          "ISVL++ / rank 2"
+        ],
+        [
+          "SegF1 private",
+          "57.42",
+          "58.31"
+        ],
+        [
+          "SegF1 private-mixed",
+          "54.35",
+          "53.75"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "SuperADD dùng DINOv3 multi-layer normal memory, cải thiện subsampling, overlapping tiles, intensity augmentation và morphological postprocessing; không retrain backbone. [V3]",
+      "right_label": "Runner-up",
+      "right": "ISVL++ dùng DINOv3/INP-Former, synthetic anomalies để train segmentation head và ước lượng threshold, cộng preprocessing/postprocessing. [V4] [V1]",
+      "figure": "figures/03_superadd.png",
+      "caption": "Hình gốc: [V3], Figure 1, PDF tr.4. Feature extraction, normal reference memory và anomaly-map calculation.",
+      "maxh": 165,
+      "lesson": "Một memory bank là một mô hình về support của normal distribution. Diversity và threshold policy cần kiểm chứng cùng nhau: thêm coverage giảm false positives nhưng có thể làm anomaly gần normal khó tách hơn.",
+      "evidence_note": "Regular-setting rules cấm category-specific model selection trong kỳ này. Memory/data adaptation và SGD weight training là hai việc khác nhau. [V1] [V3]",
+      "lab_title": "Đặt threshold mà không nhìn test GT",
+      "spec": [
+        [
+          "Batch/data",
+          "Normal train và normal holdout; group theo acquisition/lighting trước tiling."
+        ],
+        [
+          "A0",
+          "Frozen features + coreset bank; threshold từ holdout normal-score statistics."
+        ],
+        [
+          "A1",
+          "Synthetic defects hoặc head calibration; chọn global recipe hợp protocol, không tune riêng theo hidden category."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đo false positives có ngữ cảnh",
+          "Xem normal-but-dark và normal-but-reflective samples; log score distribution theo lighting. Hold out một phần normal data khi xây bank để threshold không được đo trên chính neighbors của nó."
+        ],
+        [
+          "A1 · Subsampling có ý nghĩa",
+          "So random, coreset và feature-density selection ở cùng memory size. Đo coverage, localization và inference memory; không chỉ so bank lớn với bank nhỏ."
+        ],
+        [
+          "A2 · Binary masks thật",
+          "Giữ threshold cố định trước evaluation, rồi so morphology/refinement. Mask cleanup có thể xóa small defects; báo false-positive area và small-defect recall riêng."
+        ]
+      ],
+      "fail": [
+        "Resize toàn ảnh nhỏ có thể xóa defect trước backbone; tiling cần đúng stitching.",
+        "F1-max từ test labels không là giải pháp threshold estimation.",
+        "Intensity augmentation quá mạnh có thể làm thay đổi defect semantics hoặc xóa texture có ích."
+      ],
+      "budget": "Ưu tiên ôn: cao. Một buổi nên trả lời câu hỏi coverage hoặc threshold; không cần đổi thêm foundation backbone, tiling và postprocessing đồng thời.",
+      "note": "SuperADD training-free ở network weights nhưng vẫn cần target normal images để xây reference distribution."
+    },
+    {
+      "tag": "03 / INDUSTRIAL ZERO-SHOT — 2026",
+      "title": "Ngưỡng phải đi sang category chưa thấy",
+      "meta": "MVTec AD 2 · Zero-shot setting · Binary-mask calibration",
+      "io": "Không dùng target category images để tối ưu/validation → test ảnh category mới → binary anomaly mask. “Zero-shot” ở đây là zero target-domain access, không có nghĩa model chưa được train ở đâu.",
+      "why": "Anomaly map có ranking tốt nhưng scale lệch giữa domains làm threshold thất bại. Chỉ tối ưu AUROC không bảo đảm binary mask có precision/recall tốt.",
+      "evidence_table": [
+        [
+          "Table 2 [V1]",
+          "BALM",
+          "ProtoFuse"
+        ],
+        [
+          "SegF1 private",
+          "42.64",
+          "30.50"
+        ],
+        [
+          "SegF1 private-mixed",
+          "41.45",
+          "30.44"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "BALM xây trên AnomalyVFM, đưa operating boundary vào loss/shifted logits, train bằng auxiliary synthetic anomalies rồi dùng SAM refinement. [V7]",
+      "right_label": "Runner-up",
+      "right": "ProtoFuse mở rộng VisualAD với DINOv3 cùng các điều chỉnh method; organizer report mô tả đổi feature extractor nhưng không đủ để quy toàn bộ gain cho backbone. [V1]",
+      "figure": "figures/03_balm.png",
+      "caption": "Hình gốc: [V7], Figure 1, PDF tr.3. Boundary-calibrated training và fixed-threshold inference cho unseen target domain.",
+      "maxh": 165,
+      "lesson": "Threshold nên là một phần formulation khi output cuối là mask nhị phân. Một calibration tốt trên domains nguồn vẫn phải kiểm tra leave-domain-out, vì source confidence không tự chuyển sang target.",
+      "evidence_note": "Đây là zero-shot industrial leaderboard, không phải OTS VLM retail. Không dùng target validation để tune ngưỡng rồi vẫn gọi zero-shot. [V1] [V7]",
+      "lab_title": "Tách separability khỏi calibration",
+      "spec": [
+        [
+          "A0",
+          "Train source/synthetic-domain anomaly head; freeze fixed inference threshold trước target eval."
+        ],
+        [
+          "A1",
+          "Boundary-aware objective hoặc calibration từ source holdouts; cùng backbone và training data."
+        ],
+        [
+          "Metrics",
+          "AUROC/AUPRO diagnostics; fixed-threshold SegF1 là endpoint cần báo."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Hai đồ thị khác nhau",
+          "Đo ranking metrics và thresholded metrics trên nhiều source holdout domains. Model có AUROC tương tự nhưng khác score scale sẽ có hành vi deployment khác."
+        ],
+        [
+          "A1 · Calibration trong loss",
+          "Thử logits shift/margin hoặc explicit operating-point supervision bằng source labels. So với post-hoc calibration cùng data; tránh cải thiện chỉ do đổi threshold sau khi nhìn target."
+        ],
+        [
+          "A2 · Refinement chịu lỗi",
+          "Nếu dùng mask-refinement model, đánh giá trường hợp seeds sai hoặc defect rất nhỏ. Không mặc định segmenter pretrained sẽ giữ mọi defect mà anomaly head phát hiện."
+        ]
+      ],
+      "fail": [
+        "Training on auxiliary anomalies phải được khai báo; zero-shot không đồng nghĩa training-free.",
+        "Threshold constants trong paper không phải số nên copy cho mọi dataset.",
+        "Pixel-level calibration và image-level anomaly ranking là hai bài khác nhau."
+      ],
+      "budget": "Ưu tiên học: cao nếu muốn hiểu loss/decision boundary. Rút thành một head nhỏ trên frozen features và leave-domain-out validation; không tái tạo toàn bộ pretrained system.",
+      "note": "BALM chỉ là nguồn thiết kế operating boundary; các A0-A2 là bài tập mới của bản review."
+    },
+    {
+      "tag": "04 / RETAIL LOGISTICS — KAPUTT 2",
+      "title": "Defect thật nằm trong item hay background?",
+      "meta": "VAND 2026 retail regular; đối chiếu OTS VLM riêng",
+      "io": "Ảnh item/tray trong tư thế đa dạng → defect probability. Kaputt 2 là hidden-label test-only extension gồm 10.000 RGB images; regular setting cho phép supervised Kaputt training.",
+      "why": "Global ảnh có context nhưng nhiều background; crop giữ chi tiết item nhưng có thể mất dấu hiệu spillage hoặc missing unit. Common structural defects không đại diện rare defects.",
+      "evidence_table": [
+        [
+          "Table 3 [V1] / APany",
+          "dinovision",
+          "sandeepsaluru"
+        ],
+        [
+          "Regular / verified rank",
+          "90.84 / 1",
+          "89.30 / 2"
+        ],
+        [
+          "OTS VLM winner / khác setting",
+          "rahulvippala: 61.88",
+          "dinovision: 61.83"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Ensemble DINOv2-L và DINOv3-L/H với multi-view TTA, supervised training và patch representations. Normal references không là primary signal của các top methods. [V1]",
+      "right_label": "Runner-up",
+      "right": "Hai DINOv3 ViT-L khác input view: full tray và item crop. Đưa prediction sang percentile ranks rồi average 50/50; full-image branch có multi-scale/flip TTA. [V8]",
+      "figure": "figures/03_rare.png",
+      "caption": "Hình gốc: [V1], Figure 1, PDF tr.7. Per-defect-type AP của top submissions: aggregate score che các loại hiếm.",
+      "maxh": 170,
+      "lesson": "Data-view diversity là một inductive bias có thể kiểm chứng. Ensemble hai view có ích khi chúng sửa các failure modes khác nhau, không chỉ vì tăng số backbones.",
+      "evidence_note": "Organizer ghi spillage khoảng 53 AP và missing unit khoảng 27 AP trong phân tích loại lỗi. APany không phải accuracy; rare positive prevalence ảnh hưởng PR behavior. [V1]",
+      "lab_title": "Full view, crop view, rồi mới fuse",
+      "spec": [
+        [
+          "A0",
+          "Binary classifier trên full image; BCEWithLogits, group theo item/source image."
+        ],
+        [
+          "A1",
+          "Cùng recipe trên item crop; so per-defect and per-pose errors."
+        ],
+        [
+          "A2",
+          "Calibrated/logit/rank fusion theo metric; validation split giữ cùng item variants cùng phía."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Biết prevalence và failure type",
+          "Tách common structural, spillage, missing units. Đo AP và recall ở operating precision/FPR phù hợp; đừng dùng accuracy khi negatives chiếm đa số."
+        ],
+        [
+          "A1 · Chọn view theo evidence",
+          "Cùng backbone và train budget, so full/crop. Đặt crop quality diagnostics: object bị cắt, context thất lạc, tray cue gây shortcut."
+        ],
+        [
+          "A2 · Fuse lỗi bổ sung",
+          "So single-best, simple probability average và rank average trên holdout. Rank fusion phù hợp ranking metric nhưng mất probability calibration; nếu cần threshold deployment phải calibrate lại."
+        ]
+      ],
+      "fail": [
+        "Supervised regular result không là evidence few-shot normal-only anomaly detection đã được giải.",
+        "Thử nhiều TTA views làm tăng inference cost; gain phải đặt cạnh compute.",
+        "OTS no weight update vẫn có prompt/score selection; đừng gọi nó không cần validation."
+      ],
+      "budget": "Ưu tiên ôn: khá/cao. Bài học lớn nhất là input formulation và rare-defect evaluation, không phải copy ensemble model lớn.",
+      "note": "Không dùng reference-image baseline của LOCO làm giả định bắt buộc cho Kaputt; settings và nguồn nhãn khác nhau."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "ARCHITECTURE CLINIC / LOGIC",
+      "title": "Local, set và graph trả lời ba câu khác nhau",
+      "items": [
+        [
+          "fig",
+          "figures/03_logsad.png",
+          "Hình gốc: LogSAD base, Figure 2, PDF tr.3 [V6]. Multi-granularity detectors và score calibration.",
+          185
+        ],
+        [
+          "table",
+          [
+            [
+              "Representation",
+              "Phát hiện được",
+              "Có thể bỏ sót"
+            ],
+            [
+              "Patch memory",
+              "Scratch, stain, local texture lạ",
+              "Sai số lượng nhưng mọi patch quen"
+            ],
+            [
+              "Component set",
+              "Missing/extra/type mismatch",
+              "Quan hệ không gian sai với cùng bag"
+            ],
+            [
+              "Relation graph",
+              "Compatibility, arrangement, containment",
+              "Perception lỗi hoặc constraint chưa học"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Nếu muốn xây bản nhỏ cho Olympic, có thể dùng feature clusters/masks từ model train trong dữ liệu được phép, rồi viết count/graph head. Không cần một VLM để biểu đạt mọi constraint; cần segmentation/component semantics đủ đáng tin."
+        ],
+        [
+          "box",
+          "Để kiểm chứng, giữ appearance của từng component rồi thay arrangement; giữ arrangement rồi thay defect texture. Hai can thiệp tách structural detection khỏi logical reasoning."
+        ]
+      ]
+    },
+    {
+      "tag": "ERROR ANALYSIS & CHỌN THÍ NGHIỆM",
+      "title": "Một score tốt có thể che ba bottleneck",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Triệu chứng",
+              "Bottleneck khả dĩ",
+              "Can thiệp có mục tiêu"
+            ],
+            [
+              "Normal ảnh tối bị báo lỗi",
+              "Coverage / illumination shift",
+              "Normal holdout, intensity robustness"
+            ],
+            [
+              "Anomaly map tốt nhưng F1 thấp",
+              "Calibration / morphology",
+              "Fixed-threshold evaluation"
+            ],
+            [
+              "Mọi component quen, thiếu vật vẫn bỏ sót",
+              "Representation thiếu set logic",
+              "Count/type statistics"
+            ],
+            [
+              "Graph phát hiện nhiều lỗi giả",
+              "Mask split/merge",
+              "Perception audit trước relation"
+            ],
+            [
+              "Retail aggregate AP cao, loại hiếm tệ",
+              "Data scarcity / viewpoint",
+              "Per-type PR và view diversity"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Không dùng một augmentation chung để trả lời mọi triệu chứng. Mỗi lượt train nên giữ nguyên backbone và split khi đang kiểm tra một formulation; khi đổi feature extractor cần reset baseline và log rõ."
+        ],
+        [
+          "box",
+          "Dành một buổi cho LOCO: A0 patch scoring; A1 component statistics; A2 relation constraint. Với AD 2, dành buổi riêng cho threshold và shift để không trộn nhiều nguồn lỗi."
+        ]
+      ]
+    },
+    {
+      "tag": "DATA & CODE",
+      "title": "Bắt đầu từ release đúng track",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Nguồn",
+              "Điểm bắt đầu"
+            ],
+            [
+              "VAND 2026 rules/results",
+              "[V0]"
+            ],
+            [
+              "MVTec AD 2",
+              "https://www.mvtec.com/company/research/datasets/mvtec-ad-2"
+            ],
+            [
+              "Kaputt / Kaputt 2",
+              "https://www.kaputt-dataset.com/"
+            ],
+            [
+              "SuperADD",
+              "https://github.com/LukasRoom/SuperADD"
+            ],
+            [
+              "UniVAD base",
+              "https://github.com/FantasticGNU/UniVAD"
+            ],
+            [
+              "LogSAD base",
+              "https://github.com/zhang0jhon/LogSAD"
+            ],
+            [
+              "Submission template",
+              "https://github.com/cvpr-vand/vand-2026"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Giữ dataset version, anomaly prevalence, target-domain access, reference-shot sampling, seed, threshold và postprocessing parameters trong log. Không mặc định public labels của một release là nhãn được phép dùng theo challenge setting khác."
+        ],
+        [
+          "box",
+          "Trạng thái review: đã đọc organizer reports và các technical papers được dẫn; đã kiểm tra hình cắt. Chưa train lại, chưa tải trọn mọi dataset hoặc xác nhận server cũ nhận submission."
+        ]
+      ]
+    }
+  ]
+}

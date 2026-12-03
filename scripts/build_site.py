@@ -89,7 +89,7 @@ def sidebar(depth,current):
 def layout(title,body,depth=0,current='',toc='',pager=''):
     prefix='../'*depth
     return f'''<!doctype html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ôn Vision và NLP từ baseline tới kiến trúc nâng cấp: động cơ, sơ đồ tensor, loss, metric và code thư viện từ đầu."><meta name="color-scheme" content="light dark"><title>{html.escape(title)} · Architecture Review</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css"><script src="{prefix}assets/search-data.js" defer></script><script src="{prefix}assets/app.js" defer></script></head>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Ôn Vision và NLP từ baseline tới kiến trúc nâng cấp: động cơ, sơ đồ tensor, loss, metric và code thư viện từ đầu."><meta name="color-scheme" content="light dark"><title>{html.escape(title)} · Architecture Review</title><link rel="stylesheet" href="{prefix}assets/style.css"><link rel="stylesheet" href="{prefix}assets/section-navigation.css?v=vision-workshops-1"><script src="{prefix}assets/search-data.js" defer></script><script src="{prefix}assets/app.js" defer></script></head>
 <body data-chapter="{current}"><a class="skip" href="#main">Đến nội dung</a><div id="overlay"></div><aside class="sidebar" id="sidebar">{sidebar(depth,current)}</aside><div class="page"><header class="topbar"><button id="menu-toggle" aria-controls="sidebar" aria-expanded="false">☰ Mục lục</button>{section_navigation(prefix)}<div><a href="https://github.com/nmquan22/ArchitectureReviewOlyAI2026" target="_blank" rel="noopener">GitHub ↗</a><button id="theme-toggle" aria-label="Đổi giao diện sáng tối">◐</button></div></header><div class="reading-layout"><main id="main">{body}{pager}<footer class="page-footer">Nguyễn Minh Quân · Ôn Olympic AI 2026 · Nguồn được tra ngày 30/11/2026<br>Ví dụ kiểm tra API trên tensor tổng hợp; chất lượng thực nghiệm cần dữ liệu và evaluator của đề.</footer></main>{toc}</div></div></body></html>'''
 
 for item in ITEMS:
@@ -152,6 +152,9 @@ readme_toc='<aside class="page-toc"><div>TRONG README</div>'+readme_md.toc+'</as
 from build_semeval import build as build_semeval
 for edition_year in [2024,2025,2026]:
     build_semeval(ROOT,edition_year)
+
+from build_workshops import build as build_workshops
+build_workshops(ROOT)
 
 # Pages can publish either main:/ or main:/docs. Keep the advertised URLs
 # working in the repository-root configuration without duplicating the reader.

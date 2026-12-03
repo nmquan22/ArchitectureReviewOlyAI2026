@@ -1,0 +1,568 @@
+{
+  "order": 1,
+  "name": "Image Matching 2026",
+  "short": "Image Matching 2026",
+  "cover": "Image Matching",
+  "year": "CVPR 2026",
+  "subtitle": "Từ feature similarity<br/>đến correspondence và hình học.",
+  "color": "#0B777F",
+  "filename": "01_Image_Matching_2026_Review_VI.pdf",
+  "stats": [
+    "1 challenge ongoing",
+    "4 mục đọc sâu",
+    "Matching + geometry"
+  ],
+  "sources": {
+    "I0": [
+      "Trang workshop 2026 và trạng thái challenge",
+      "https://image-matching-workshop.github.io/"
+    ],
+    "I1": [
+      "IMC 2025 Ongoing: evaluation",
+      "https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/overview/evaluation"
+    ],
+    "I2": [
+      "ns64: 1st place solution IMC 2025",
+      "https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583058"
+    ],
+    "I3": [
+      "Nazarko99: 2nd place solution IMC 2025",
+      "https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution"
+    ],
+    "I4": [
+      "Grounding Image Matching in 3D with MASt3R",
+      "https://arxiv.org/pdf/2406.09756"
+    ],
+    "I5": [
+      "LightGlue: Local Feature Matching at Light Speed",
+      "https://arxiv.org/pdf/2306.13643"
+    ],
+    "I6": [
+      "Who Handles Orientation? v1",
+      "https://arxiv.org/pdf/2604.11809"
+    ],
+    "I7": [
+      "MARCO: Navigating the Unseen Space of Semantic Correspondence",
+      "https://arxiv.org/pdf/2604.18267"
+    ],
+    "I8": [
+      "Are Pretrained Image Matchers Good Enough for SAR-Optical Satellite Registration? v4",
+      "https://arxiv.org/pdf/2604.10217v4"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI & TRẠNG THÁI",
+      "title": "Một challenge, nhiều câu hỏi về matching",
+      "sub": "Không biến paper trong chương trình thành một cuộc thi độc lập",
+      "items": [
+        [
+          "p",
+          "Trang workshop 2026 xác nhận IMC 2025 Ongoing đóng vai trò challenge của năm 2026. Đây là bản duy trì benchmark 2025 với một leaderboard gộp public/private, không giải thưởng hoặc deadline cứng. Không gọi bảng ongoing là kết quả chung kết 2026. [I0] [I1]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Mục",
+              "Đơn vị dự đoán",
+              "Nguồn so sánh"
+            ],
+            [
+              "IMC / scene grouping + SfM",
+              "Scene/outlier và camera pose",
+              "Write-up nhất/nhì 2025"
+            ],
+            [
+              "Orientation invariance",
+              "Keypoint matches → relative pose",
+              "Ablation NoRot/RotMatch/RotDesc&Match"
+            ],
+            [
+              "Semantic correspondence",
+              "Điểm ở object A → điểm cùng nghĩa ở object B",
+              "MARCO và benchmark baselines"
+            ],
+            [
+              "SAR-optical registration",
+              "Tie points → transform liên modality",
+              "Benchmark 24 configurations, zero-shot"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Đường đọc dành cho Quân: semantic correspondence trước để học biểu diễn và supervision; sau đó quay lại matching hình học để thấy khi nào cosine similarity chưa đủ. Cho phép đọc hệ pretrained theo danh sách đã gửi, đồng thời chỉ ra phần có thể viết nhỏ hơn."
+        ],
+        [
+          "box",
+          "Ranking chỉ áp dụng cho IMC closed 2025 khi trích write-up. Các kết quả còn lại là benchmark trong paper, có dataset/protocol riêng. Không có winner chung giữa PCK, pose AUC và tie-point error."
+        ]
+      ]
+    },
+    {
+      "tag": "REPRESENTATION MAP",
+      "title": "Ba thứ không nên gọi chung là “match”",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Quan hệ",
+              "Điều cần đúng",
+              "Constraint thích hợp"
+            ],
+            [
+              "Cùng điểm vật lý",
+              "Hai pixel nhìn cùng 3D point",
+              "Epipolar geometry / reprojection"
+            ],
+            [
+              "Cùng bộ phận ngữ nghĩa",
+              "Hai tai của hai con mèo khác nhau",
+              "Semantic consistency; không ép rigid scene"
+            ],
+            [
+              "Cùng vùng địa lý khác sensor",
+              "Optical và SAR quan sát cùng địa điểm",
+              "Sensor-aware geometry, affine/homography phù hợp"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "MASt3R dựa trên 3D geometry để hỗ trợ descriptor, trong khi LightGlue làm descriptor phụ thuộc vào cả hai ảnh qua attention. MARCO nhắm matching phần cùng nghĩa giữa các object, nên không thể dùng RANSAC rigid như một bộ lọc vạn năng. [I4] [I5] [I7]"
+        ],
+        [
+          "h",
+          "Cách đọc một kết quả tốt"
+        ],
+        [
+          "p",
+          "Hỏi representation chứa gì, supervision tác động ở đâu và decoder áp dụng constraint nào. Match count lớn chưa chứng minh pose tốt; PCK trên landmark quen chưa chứng minh generalization ra điểm chưa được annotate."
+        ],
+        [
+          "box",
+          "Trong một buổi luyện, giữ feature extractor cố định trước. So matching, geometry và loss trên cùng images; chỉ fine-tune backbone khi đã biết lỗi đến từ representation."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / IMC SCENE GROUPING + SFM",
+      "title": "Tìm cảnh đúng trước khi dựng 3D",
+      "meta": "IMC 2025 closed solutions; benchmark ongoing dùng cho workshop 2026",
+      "io": "Tập ảnh lẫn nhiều cảnh và outliers → scene IDs, rotation R và translation t của camera trong từng scene. Tách nhầm hai cảnh giống nhau có thể làm hỏng reconstruction dù nhiều local matches trông hợp lý.",
+      "why": "Một graph có một cạnh sai nối hai cảnh có thể phá cả cụm. Ngược lại, shortlist quá chặt làm mất ảnh có baseline lớn và giảm camera registration recall.",
+      "evidence_table": [
+        [
+          "Nguồn",
+          "Hệ dẫn đầu",
+          "Hệ kế tiếp"
+        ],
+        [
+          "Closed 2025 / write-ups",
+          "ns64 · 1st<br/>Private 56.00 trong báo cáo tác giả",
+          "Nazarko99 · 2nd<br/>Không chép số private chưa đối chiếu từ nguồn chính"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "MASt3R local feature head; shortlist hợp nhiều retrieval signals; bổ sung ALIKED/SuperPoint keypoints rồi chạy COLMAP. Tác giả ghi public 52.64, private 56.00 cho best submission. [I2]",
+      "right_label": "Runner-up",
+      "right": "GIM SuperPoint lọc pairs, ALIKE+LightGlue và SIFT bổ sung; tạo object crops, match lại, RANSAC rồi COLMAP. Khác biệt trọng tâm là ROI và match diversity. [I3]",
+      "figure": "figures/01_mast3r.png",
+      "caption": "Hình gốc: MASt3R, Figure 2, PDF tr.4 [I4]. Đây là kiến trúc matcher nền, không phải toàn bộ pipeline của ns64.",
+      "maxh": 145,
+      "lesson": "Retrieval quyết định cặp nào được phép gặp nhau; matcher quyết định correspondence; SfM quyết định consistency toàn cụm. Nâng một block nhưng bỏ qua bottleneck khác có thể không tăng final score.",
+      "evidence_note": "Metric IMC kết hợp mAA của camera centers và clustering bằng harmonic mean, rồi trung bình theo dataset. So score cùng competition/version. [I1]",
+      "lab_title": "Tách recall của pair graph khỏi pose quality",
+      "spec": [
+        [
+          "Data",
+          "Các image sets + train camera poses; outlier không có pose. Group validation theo scene/dataset."
+        ],
+        [
+          "A0",
+          "Retrieval top-k → một matcher → robust geometry → COLMAP; lưu intermediate pairs/matches/inliers."
+        ],
+        [
+          "Scorer",
+          "Official metric; thêm pair precision/recall, registered-camera ratio và runtime mỗi stage."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Graph quan sát được",
+          "Chạy một scene nhỏ, lưu ảnh bị bỏ và cạnh gây merge sai. Đừng lấy số keypoints làm proxy duy nhất cho score. Kiểm tra convention world-to-camera và camera center C=-Rᵀt."
+        ],
+        [
+          "A1 · ROI có provenance",
+          "Từ match consensus đáng tin tạo crop, match lại và chuyển tọa độ về ảnh gốc. So một crop targeted với tăng resolution toàn ảnh ở cùng inference budget."
+        ],
+        [
+          "A2 · Ngăn cầu nối sai",
+          "Dùng cycle/triangulation support hoặc pair classifier để đánh giá cạnh yếu; giữ edges đủ cho scene liên thông. Thay đổi shortlist cần kiểm tra cả split và merge errors."
+        ]
+      ],
+      "fail": [
+        "Không trộn scene IDs giữa datasets hoặc đưa outliers vào reconstruction mặc định.",
+        "Crop/resize phải cập nhật keypoint coordinates và intrinsics tương ứng.",
+        "Benchmark local scenes có thể không đại diện hidden scenes; không tune chỉ vào Public LB."
+      ],
+      "budget": "Bài luyện nên tập trung vào inference pipeline và validation; không cần train lại foundation matcher. Nếu Olympic cấm pretrained, hãy học riêng geometry và graph reasoning rồi chọn backbone phù hợp luật.",
+      "note": "ns64 và Nazarko99 là thứ hạng cuộc thi đóng 2025; không phải final ranking của ongoing 2026."
+    },
+    {
+      "tag": "02 / ORIENTATION INVARIANCE",
+      "title": "Ai phải xử lý phép xoay?",
+      "meta": "Who Handles Orientation? · Ablation descriptor vs matcher",
+      "io": "Hai ảnh có thể xoay độc lập → sparse correspondences và relative pose. Rotation invariance cần xét trên toàn pipeline, vì matcher còn nhận keypoint coordinates.",
+      "why": "Descriptor đã bất biến không đảm bảo matcher bất biến. Ngược lại, matcher sâu có thể học sửa descriptor lệch orientation, nhưng dùng nhiều layers hơn.",
+      "evidence_table": [
+        [
+          "MegaDepth-1500 / AUC@20",
+          "RotMatch",
+          "RotDesc&Match"
+        ],
+        [
+          "Rotated evaluation / Table 2",
+          "82.9",
+          "82.8"
+        ],
+        [
+          "Upright evaluation / Table 2",
+          "83.4",
+          "83.2"
+        ]
+      ],
+      "left_label": "RotMatch",
+      "left": "Train matcher với rotation augmentation; giữ descriptor NoRot. Pipeline dựa DaD keypoints, DeDoDe-G descriptors và LightGlue. [I6 §3]",
+      "right_label": "RotDesc&Match",
+      "right": "Train cả descriptor và matcher với rotations. Kết quả cuối gần nhau; paper nhấn mạnh descriptor invariant cho phép matcher dừng sớm hơn. [I6 Fig.1–2]",
+      "figure": "figures/01_orientation.png",
+      "caption": "Hình gốc: [I6], Figure 2, PDF tr.3. NoRot, RotMatch và RotDesc&Match khác training procedure; không phải ba backbone tùy ý.",
+      "maxh": 168,
+      "lesson": "Một inductive bias có thể đặt trước hoặc sau feature extraction. Điều nên ablate là vị trí đặt bias và thời gian hội tụ, thay vì chỉ thêm augmentation rồi đổi cả backbone.",
+      "evidence_note": "Số trên là benchmark Table 2, không có rank winner/runner-up của workshop. Train gốc quy mô lớn, không là thí nghiệm một GPU 5 giờ. [I6]",
+      "lab_title": "Một phép xoay phải biến đổi cả hệ tọa độ",
+      "spec": [
+        [
+          "Batch",
+          "Image pairs, matched points, intrinsics/depth nếu có; transform ảnh và annotation nhất quán."
+        ],
+        [
+          "A0",
+          "Frozen descriptor + nearest-neighbor hoặc matcher cố định. Eval upright và independent rotations."
+        ],
+        [
+          "A1",
+          "Giữ detector, train adapter/matcher nhỏ; cùng số keypoints, match threshold và geometry scorer."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Tách nguồn thiếu invariance",
+          "Đo nearest-neighbor descriptor accuracy trước matcher, rồi downstream pose AUC. Chỉ xoay cả hai ảnh cùng góc chưa kiểm tra được relative rotation."
+        ],
+        [
+          "A1 · Đặt bias tại một nơi",
+          "So descriptor adapter có augmentation với matcher có augmentation. Lúc đầu giữ block còn lại frozen; sau đó mới thử cả hai. Ghi chất lượng theo rotation-angle bins."
+        ],
+        [
+          "A2 · Dừng sớm có điều kiện",
+          "Nếu intermediate confidence đáng tin, thử giảm matcher layers trên easy pairs. Report accuracy/runtime curve ở cùng keypoint budget thay vì chỉ một con số latency."
+        ]
+      ],
+      "fail": [
+        "Ảnh xoay 90° đổi width/height; keypoints và intrinsics phải cùng convention pixel centers.",
+        "Joint rotation augmentation không tương đương xoay độc lập từng ảnh.",
+        "Upright performance và OOD rotation robustness là hai mục tiêu, cần báo cả hai."
+      ],
+      "budget": "Ý tưởng nên luyện: pipeline-level invariance và coordinate-safe augmentation. Giữ small evaluation set cố định để một buổi tạo được ablation, thay vì train lại large-data setup của paper.",
+      "note": "Quan sát về early layers là kết luận thực nghiệm của paper; không bảo đảm mọi matcher sẽ có cùng hành vi."
+    },
+    {
+      "tag": "03 / SEMANTIC CORRESPONDENCE",
+      "title": "Landmark đúng, các điểm khác thì sao?",
+      "meta": "MARCO · SPair-71k / AP-10K / SPair-U / MP-100",
+      "io": "Hai object khác instance + điểm query → vị trí cùng ý nghĩa ở ảnh đích. Output có thể là dense feature field/flow; semantic matching không giả sử hai object có cùng rigid geometry.",
+      "why": "Sparse landmark supervision có thể làm feature collapse quanh vài điểm được gán nhãn. Điểm số tốt trên mắt/mũi quen không nói gì về vùng lưng/tai chưa annotate.",
+      "evidence_table": [
+        [
+          "SPair-71k / Table 1",
+          "MARCO",
+          "Đối chiếu"
+        ],
+        [
+          "PCK@0.10, không train mask",
+          "86.7",
+          "DINOv2+NN: 53.9"
+        ],
+        [
+          "PCK@0.10, dùng mask ở train",
+          "87.2",
+          "Geo-SC: 83.2, có mask ở inference"
+        ]
+      ],
+      "left_label": "MARCO",
+      "left": "Frozen DINOv2 + adapters + upsampling; Gaussian target coarse-to-fine và dense self-distillation có flow anchors mở rộng sparse labels. [I7 §3]",
+      "right_label": "Các hệ so sánh",
+      "right": "DINOv2+NN là mốc zero-shot; Geo-SC có diffusion và object masks ở inference. Không xem chênh điểm giữa chúng là ablation thuần của self-distillation. [I7 Table 1]",
+      "figure": "figures/01_marco.png",
+      "caption": "Hình gốc: [I7], Figure 3, PDF tr.4. Delaunay densification, flow anchoring và supervised/self-distilled objectives trong MARCO.",
+      "maxh": 185,
+      "lesson": "Supervision cần bảo toàn cấu trúc ngoài vùng có nhãn. Đầu tư vào pseudo-correspondence đáng tin có thể hữu ích hơn thêm một backbone nặng; nhưng pseudo flow phải có cơ chế chống lỗi đối xứng/occlusion.",
+      "evidence_note": "Mask-at-train và mask-at-test là hai loại tài nguyên khác nhau. PCK threshold phải cùng normalization/aggregation. Đây là benchmark, không challenge rank. [I7]",
+      "lab_title": "Giữ backbone, đổi cách giám sát",
+      "spec": [
+        [
+          "Batch",
+          "Image pair + source/target keypoints, visibility, object boxes/masks nếu protocol cho phép."
+        ],
+        [
+          "A0",
+          "Frozen patch features → cosine map → argmax; resize tọa độ theo đúng patch grid."
+        ],
+        [
+          "A1",
+          "Adapter + upsample head; CE với Gaussian target, sigma schedule; eval PCK nhiều thresholds."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đo đúng tập điểm",
+          "Tách annotated landmarks, held-out keypoint types và unseen categories. Nếu chỉ random split pairs, có thể chưa kiểm tra được generalization cần thiết."
+        ],
+        [
+          "A1 · Coarse rồi precise",
+          "Dùng target probability Gaussian rộng ở đầu train rồi thu hẹp; so với fixed sigma dưới cùng updates. Giữ cả PCK@0.1 và threshold chặt để xem có thật sự tăng localization."
+        ],
+        [
+          "A2 · Mở rộng supervision an toàn",
+          "Mine mutual matches, loại các vùng không hỗ trợ bởi anchors, rồi distill dense field với confidence mask. So pseudo-only với anchor-filtered; xem lỗi tại symmetric parts."
+        ]
+      ],
+      "fail": [
+        "Mutual nearest neighbor không chứng minh correspondence đúng về nghĩa.",
+        "Một map mượt có thể mượt nhưng sai toàn bộ; cần known anchors và occlusion diagnostics.",
+        "Đừng dùng GT mask ở inference nếu baseline chỉ được input RGB và query point."
+      ],
+      "budget": "Đây là mục nên ôn đầu tiên trong workshop này. Có thể giữ frozen backbone và train head nhỏ để tập trung vào loss/decoder; bản scratch cần dữ liệu correspondence đủ mạnh, không mặc định giữ được prior DINO.",
+      "note": "Các A0-A2 là bài tập đề xuất; không dùng số Table 1 làm kỳ vọng cho một ablation nhỏ."
+    },
+    {
+      "tag": "04 / SAR–OPTICAL REGISTRATION",
+      "title": "Đổi sensor, geometry vẫn phải đúng",
+      "meta": "SAR–optical benchmark · Zero-shot · Report v4, 06/08/2026",
+      "io": "Một ảnh optical và một ảnh SAR cùng khu vực → tie-point correspondences và transform đăng ký ảnh. SAR speckle/radiometry khác optical; raw brightness similarity khó đáng tin.",
+      "why": "Pretrained “cross-modal” chưa chắc thắng natural-image matcher. Geometry model, tiling và normalization có thể chi phối metric mạnh hơn đổi mạng.",
+      "evidence_table": [
+        [
+          "SpaceNet9 / Table 2",
+          "RoMa",
+          "XoFTR"
+        ],
+        [
+          "Mean tie-point error ↓",
+          "3.0 px (Z-score)",
+          "3.0 px (percentile)"
+        ],
+        [
+          "S@10 ↑",
+          "94.2%",
+          "90.5%"
+        ]
+      ],
+      "left_label": "RoMa",
+      "left": "DINO-based dense representation chuyển miền tốt dù không train SAR-optical. Table 2 chọn best normalization từng matcher trên labeled scenes. [I8]",
+      "right_label": "XoFTR",
+      "right": "Visible–thermal pretrained matcher vẫn chuyển tốt sang SAR-optical. Tốc độ được report nhanh hơn RoMa family trong setup tác giả; không phải benchmark cùng mọi GPU. [I8]",
+      "figure": "figures/01_sar.png",
+      "caption": "Hình gốc: [I8], Figure 1, PDF tr.1. Optical/SAR views và affine-consistent correspondences trên SpaceNet9.",
+      "maxh": 160,
+      "lesson": "Một match pipeline tốt cần protocol fit với image formation. “Dùng thêm modality” không thay được kiểm tra affine/homography, reprojection residual và những vùng không có common visibility.",
+      "evidence_note": "Protocol Table 2: affine, 512 px tiles, overlap 256, max side 1024, RANSAC 3 px, min 4 inliers. Best normalization chọn trên ba labeled train scenes; không gọi đây là hidden-test rank. [I8]",
+      "lab_title": "Ablate protocol trước khi fine-tune",
+      "spec": [
+        [
+          "Data",
+          "Pairs có tie-point GT hoặc affine transform; split theo geographic scene, tránh tile leakage."
+        ],
+        [
+          "A0",
+          "Frozen matcher + một normalization cố định + affine RANSAC; ghi mean/median error và failure rate."
+        ],
+        [
+          "A1",
+          "Giữ matcher, so tiling và geometry; map mọi match về full-resolution coordinates."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Chuẩn hóa đo lường",
+          "Giữ cùng image scale, point budget, RANSAC và evaluation coordinates. Residual ở resized pixels không trực tiếp so với full-image GT."
+        ],
+        [
+          "A1 · Geometry phù hợp sensor",
+          "So affine và homography trên holdout geography. Mô hình linh hoạt hơn có thể fit outliers tốt hơn nhưng làm sai vùng chưa thấy; đánh giá tie points ngoài vùng consensus."
+        ],
+        [
+          "A2 · Domain adaptation có mục tiêu",
+          "Chỉ fine-tune khi protocol đã ổn và lỗi còn đến từ feature. Tách radiometry/speckle robustness khỏi geometric ambiguity; dùng train-only pairs và confidence-aware supervision."
+        ]
+      ],
+      "fail": [
+        "Nhiều inliers gần nhau chưa đảm bảo transform đúng toàn scene; xem spatial coverage.",
+        "Chọn normalization và model trên cùng vài scenes có thể tạo optimistic results.",
+        "Không trộn tie-point error với retrieval AUROC hay image-classification accuracy."
+      ],
+      "budget": "Ưu tiên để học cross-modal validation. Một buổi có thể so protocol trên frozen models; full end-to-end SAR matcher training là mục tiêu riêng.",
+      "note": "Kết quả report là zero-shot trên weights; việc chọn normalization vẫn là protocol selection, cần holdout để kết luận generalization."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "ARCHITECTURE CLINIC",
+      "title": "Attention phải để lại dấu vết trong output",
+      "items": [
+        [
+          "fig",
+          "figures/01_lightglue.png",
+          "Hình gốc: LightGlue, Figure 3, PDF tr.3 [I5]. Self/cross-attention, assignment và confidence pruning.",
+          190
+        ],
+        [
+          "p",
+          "Self-attention trao đổi context trong một ảnh; cross-attention điều kiện descriptor vào ảnh còn lại. Sau đó assignment và matchability quyết định giữ cặp nào, nên model không chỉ là cosine của hai vector được encode độc lập."
+        ],
+        [
+          "table",
+          [
+            [
+              "Câu hỏi",
+              "Can thiệp nhỏ",
+              "Metric"
+            ],
+            [
+              "Context có ích không?",
+              "Bỏ/shuffle cross-image context",
+              "Match precision và downstream pose"
+            ],
+            [
+              "Thêm points có ích không?",
+              "Giữ model, đổi keypoint budget",
+              "Coverage, false pairs, runtime"
+            ],
+            [
+              "Attention sâu có cần không?",
+              "Depth/early-exit sweep",
+              "Accuracy/runtime frontier"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Không diễn giải attention heatmap như bằng chứng nhân quả. Nếu muốn kiểm chứng một block có ích, can thiệp nó ở input/feature level và đo output geometry dưới cùng protocol."
+        ]
+      ]
+    },
+    {
+      "tag": "DATA & REPRODUCIBILITY",
+      "title": "Đường tới data, code và scorer",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Mục",
+              "Điểm bắt đầu",
+              "Cần kiểm tra"
+            ],
+            [
+              "IMC ongoing",
+              "[I1] Kaggle competition",
+              "Terms, data release, scorer camera convention"
+            ],
+            [
+              "MASt3R",
+              "https://github.com/naver/mast3r",
+              "Checkpoint/license, matching coordinates"
+            ],
+            [
+              "LightGlue",
+              "https://github.com/cvg/LightGlue",
+              "Feature type và checkpoint phải tương thích"
+            ],
+            [
+              "Orientation",
+              "https://github.com/davnords/loma",
+              "Version model, upright/rotated protocol"
+            ],
+            [
+              "MARCO",
+              "https://visinf.github.io/MARCO",
+              "SPair/AP-10K/MP-100 splits, mask setting"
+            ],
+            [
+              "SAR-optical",
+              "https://github.com/isaaccorley/rsim",
+              "Tiling/norm config, geographic holdout"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Các URL là đường tới nguồn, không phải xác nhận đã tải/training thành công mọi archive. Kết quả paper dùng nhiều dataset và pretrained weights; một bài tập frozen-feature nhỏ sẽ có phạm vi khác."
+        ],
+        [
+          "box",
+          "Log tối thiểu: data version; scene/keypoint-type split; checkpoint; image scale; pair shortlist; feature/match threshold; geometry model; downstream metric; runtime từng stage. Giữ các correspondence sai để giải thích thay đổi."
+        ]
+      ]
+    },
+    {
+      "tag": "KẾ HOẠCH MỘT BUỔI",
+      "title": "Bắt đầu bằng semantic correspondence",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Mốc luyện",
+              "Đầu ra"
+            ],
+            [
+              "0:00–0:45",
+              "Đọc schema, visualize point mapping và baseline PCK ở nhiều thresholds."
+            ],
+            [
+              "0:45–2:00",
+              "Frozen feature baseline; chia lỗi symmetric/occluded/unseen points."
+            ],
+            [
+              "2:00–3:30",
+              "Adapter/head + một thay đổi supervision; giữ same split/budget."
+            ],
+            [
+              "3:30–4:30",
+              "Ablation nhỏ: sigma schedule hoặc confidence filtering, không đổi cả hai."
+            ],
+            [
+              "4:30–5:00",
+              "Full eval, lưu weights/config/error gallery và kết luận có giới hạn."
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Nếu dùng toàn bộ thời gian thi chung cho hai task, thu phạm vi CV về baseline và một nâng cấp. Các mốc trên là một buổi luyện riêng, chưa benchmark GPU của Quân."
+        ],
+        [
+          "box",
+          "Bài học chuyển sang nhiều đề: kiểm tra đơn vị output, giữ geometry nhất quán, rồi chọn supervision đúng. Backbone mạnh không sửa được coordinate bug hoặc validation không đại diện."
+        ]
+      ]
+    }
+  ]
+}

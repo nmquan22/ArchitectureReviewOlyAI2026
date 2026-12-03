@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "image-matching",
+    "label": "Image Matching",
+    "title": "Image Matching 2026",
+    "topics": 4,
+    "pdf": "01_Image_Matching_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "ntire2026",
+    "label": "NTIRE 2026",
+    "title": "NTIRE 2026 Extended",
+    "topics": 8,
+    "pdf": "02_NTIRE2026_Extended_Review_VI.pdf"
+  },
+  {
+    "slug": "vand",
+    "label": "VAND",
+    "title": "VAND 2025–2026",
+    "topics": 4,
+    "pdf": "03_VAND_2025_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "fgvc13",
+    "label": "FGVC13",
+    "title": "FGVC13 2026",
+    "topics": 4,
+    "pdf": "04_FGVC13_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "dg-ebf",
+    "label": "DG-EBF",
+    "title": "DG-EBF 2026",
+    "topics": 4,
+    "pdf": "05_DG_EBF_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "pbvs2026",
+    "label": "PBVS 2026",
+    "title": "PBVS 2026",
+    "topics": 6,
+    "pdf": "06_PBVS_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "xai4cv",
+    "label": "XAI4CV",
+    "title": "XAI4CV 2026",
+    "topics": 4,
+    "pdf": "07_XAI4CV_2026_Review_VI.pdf"
+  },
+  {
+    "slug": "datacv2026",
+    "label": "DataCV 2026",
+    "title": "DataCV 2026",
+    "topics": 4,
+    "pdf": "08_DataCV_2026_Review_VI.pdf"
+  }
+]

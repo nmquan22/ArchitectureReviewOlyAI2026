@@ -1,1 +1,2 @@
 Markdown==3.7
+nbformat>=5.10,<6

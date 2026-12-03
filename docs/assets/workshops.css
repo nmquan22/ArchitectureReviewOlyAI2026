@@ -1,0 +1,24 @@
+.workshop-deck{font-size:clamp(19px,2.4vw,28px);font-weight:650;color:var(--muted);line-height:1.5}
+.workshop-stats,.workshop-downloads{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+.workshop-stats span{padding:7px 12px;border:1px solid var(--line);border-radius:30px;font-size:12px;font-weight:650}
+.workshop-downloads a{padding:9px 13px;border-radius:7px;background:var(--surface);border:1px solid var(--line);font-size:12px;font-weight:650}
+.workshop-kicker{font-size:10px;letter-spacing:1.2px;font-weight:750;color:var(--workshop-accent,var(--teal));margin-top:34px}
+.workshop-meta,.workshop-note{font-size:12px;color:var(--muted)}
+.workshop-contract{border-left:4px solid var(--workshop-accent,var(--teal));padding:16px 20px;background:var(--surface);border-radius:0 10px 10px 0;margin:25px 0}
+.workshop-contract strong{font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.workshop-contract p{margin:8px 0;font-size:14px}
+.workshop-methods{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0}
+.workshop-methods h3{margin:0 0 10px;font-size:15px}
+.workshop-methods p{font-size:14px;margin:0}
+.workshop-proposal{font-size:12px;color:var(--muted)}
+.workshop-reader .architecture-ladder{grid-template-columns:repeat(3,minmax(0,1fr))}
+.workshop-budget{padding:18px;border:1px solid var(--line);border-radius:9px;font-size:13px;background:var(--surface);margin:24px 0}
+.workshop-sources{padding-left:22px;font-size:13px}
+.workshop-sources li{padding:10px 0;overflow-wrap:anywhere}
+.workshop-sources a{display:block;font-size:12px;margin-top:5px}
+.workshop-catalog{max-width:1050px;margin:30px auto;padding:24px;font-size:16px;line-height:1.8}
+.workshop-catalog table{border-collapse:collapse;width:100%;font-size:14px}
+.workshop-catalog td,.workshop-catalog th{padding:14px;text-align:left;border-bottom:1px solid var(--line)}
+@media(max-width:1250px){.workshop-reader .architecture-ladder{grid-template-columns:1fr}}
+@media(max-width:650px){.workshop-methods{grid-template-columns:1fr;gap:18px}.workshop-contract{padding:12px}.workshop-deck{font-size:21px}.workshop-stats span{font-size:10px}.workshop-catalog{padding:18px}.workshop-catalog th,.workshop-catalog td{padding:10px}}
+@media print{.workshop-downloads{display:none}.workshop-reader .architecture-ladder{grid-template-columns:1fr}}

@@ -45,7 +45,7 @@ def build(root, year=2024):
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SemEval {year} · Winner, architecture và ablation · Olympic AI</title>
 <meta name="description" content="Review đầy đủ {len(metadata)} task SemEval {year}: winner/runner-up, {len(figures)} hình paper, kiến trúc nâng dần, bảng experiment và khi nào đổi hướng.">
-<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/section-navigation.css"><link rel="stylesheet" href="../assets/semeval2024.css"><script defer src="../assets/semeval2024.js"></script></head>
+<meta name="color-scheme" content="light dark"><link rel="stylesheet" href="../assets/style.css"><link rel="stylesheet" href="../assets/section-navigation.css?v=vision-workshops-1"><link rel="stylesheet" href="../assets/semeval2024.css"><script defer src="../assets/semeval2024.js"></script></head>
 <body class="semeval-reader"><a class="skip" href="#main">Đến nội dung</a><div id="overlay"></div>
 <aside class="sidebar" id="sidebar"><a class="brand" href="../index.html"><span class="brand-icon">A</span><span>Architecture Review<small>OLYMPIC AI · 2026</small></span></a>
 <div class="semeval-sidebar-label">SEMEVAL / {year}</div><label class="search-label" for="semeval-search">Tìm task hoặc kỹ thuật</label><input id="semeval-search" type="search" placeholder="BiLSTM, số, hierarchy…" autocomplete="off"><p id="semeval-search-status" role="status"></p>

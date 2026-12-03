@@ -85,8 +85,10 @@ try:
             page.wait_for_timeout(100)
             overflow=page.evaluate('document.documentElement.scrollWidth > innerWidth')
             assert not overflow, f'Horizontal page overflow at {width}'
-            for a in page.locator('.section-navigation a').all():
-                box=a.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=width
+            nav=page.locator('.section-navigation')
+            box=nav.bounding_box();assert box and box['x']>=0 and box['x']+box['width']<=width
+            rows=nav.locator('a').evaluate_all('els=>els.map(e=>Math.round(e.getBoundingClientRect().top))')
+            assert len(set(rows))==1
             if width<1000:
                 page.locator('#menu-toggle').click()
                 assert page.locator('#menu-toggle').get_attribute('aria-expanded')=='true'

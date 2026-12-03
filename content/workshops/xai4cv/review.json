@@ -1,0 +1,495 @@
+{
+  "order": 7,
+  "name": "XAI4CV 2026",
+  "short": "XAI4CV 2026",
+  "cover": "XAI4CV",
+  "year": "2026",
+  "subtitle": "Concept phải được dùng.<br/>Explanation phải được kiểm.",
+  "color": "#276B8C",
+  "filename": "07_XAI4CV_2026_Review_VI.pdf",
+  "stats": [
+    "Research + tutorial",
+    "4 hướng đọc sâu",
+    "Faithfulness / concepts / stability"
+  ],
+  "sources": {
+    "X0": [
+      "Official program and accepted papers",
+      "https://xai4cv-workshop.github.io/xai4cv2026/"
+    ],
+    "X4": [
+      "Feature Attribution Stability Suite: How Stable Are Post-Hoc Attributions?",
+      "https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Subramaniakuppusamy_Feature_Attribution_Stability_Suite_How_Stable_Are_Post-Hoc_Attributions_CVPRW_2026_paper.pdf"
+    ],
+    "X2": [
+      "DINO-QPM: Adapting Visual Foundation Models for Globally Interpretable Image Classification",
+      "https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Zimmermann_DINO-QPM_Adapting_Visual_Foundation_Models_for_Globally_Interpretable_Image_Classification_CVPRW_2026_paper.pdf"
+    ],
+    "X1": [
+      "Multi-Granularity Concept Whitening for Neural Network Interpretability",
+      "https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Barton_Multi-Granularity_Concept_Whitening_for_Neural_Network_Interpretability_CVPRW_2026_paper.pdf"
+    ],
+    "X5": [
+      "A Benchmark Study on the Reliability of Explainability Methods",
+      "https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Kowsar_A_Benchmark_Study_on_the_Reliability_of_Explainability_Methods_CVPRW_2026_paper.pdf"
+    ],
+    "X3": [
+      "FaCT, NeurIPS2025; non-proceedings spotlight XAI4CV2026",
+      "https://arxiv.org/pdf/2510.25512"
+    ],
+    "X6": [
+      "FaCT official implementation and C2-Score",
+      "https://github.com/m-parchami/FaCT"
+    ],
+    "X7": [
+      "MGCW official implementation",
+      "https://github.com/rbarton124/MultiGranularityCW"
+    ],
+    "X8": [
+      "DINO-QPM official implementation",
+      "https://github.com/RobertZimm/DINO-QPM"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "BẢN ĐỒ WORKSHOP",
+      "title": "Không có challenge rank để gọi winner",
+      "items": [
+        [
+          "p",
+          "XAI4CV 2026 nhận papers và demos, có proceedings/non-proceedings, spotlights và tutorial. Trang chính thức chưa cho thấy shared-task leaderboard chung. Bốn mục sau là review nghiên cứu và benchmark, không phải bốn solution đạt hạng nhất. [X0]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Hướng trong chương trình",
+              "Câu hỏi",
+              "Đọc sâu ở đây"
+            ],
+            [
+              "Concept whitening / bottleneck",
+              "Feature có semantics ổn định?",
+              "MGCW"
+            ],
+            [
+              "Interpretable frozen foundation model",
+              "Prediction đi qua features nào?",
+              "DINO-QPM"
+            ],
+            [
+              "Mechanistic concept traces",
+              "Contribution có thực sự cộng thành logit?",
+              "FaCT"
+            ],
+            [
+              "Evaluation / robustness",
+              "Explanation ổn định và faithful?",
+              "FASS + reliability benchmark"
+            ],
+            [
+              "Temporal / 3D / VLM / steering",
+              "Giải thích qua thời gian, modality và intervention",
+              "Bản đồ mở rộng ở cuối"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Faithfulness, plausibility, consistency, stability là bốn tính chất khác nhau. Một heatmap nằm trên vật thể có thể hợp mắt nhưng vẫn không chứng minh model dùng đúng evidence."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / MULTI-GRANULARITY CONCEPT WHITENING",
+      "title": "Concept lớn chứa được biến thể nhỏ",
+      "meta": "MGCW · Interpretable representations · Partial concept labels",
+      "io": "Image classifier + class labels và auxiliary concept examples → whitened/rotated intermediate features có hierarchical concept subspaces. [X1]",
+      "why": "CW gán một số axes cho concepts nhưng axes còn lại có thể entangle tùy ý. “Beak” và “hooked beak” là nhãn ở hai mức; bắt tất cả cùng một axis làm mất cấu trúc.",
+      "evidence_table": [
+        [
+          "Thiết kế [X1]",
+          "Concept Whitening",
+          "MGCW"
+        ],
+        [
+          "Semantic unit",
+          "Một số labeled axes",
+          "High-level subspaces + sub-concept axes"
+        ],
+        [
+          "Unlabeled features",
+          "Không được constrain rõ",
+          "Free axes nằm trong semantic group"
+        ],
+        [
+          "Evidence",
+          "Concept purity + accuracy",
+          "CUB và COCO/Places365"
+        ]
+      ],
+      "left_label": "Architecture",
+      "left": "Thay intermediate normalization bằng whitening và orthogonal rotation; chia latent space thành subspaces cho high-level concepts, gồm labeled sub-concepts và free axes. Winner-takes-all hỗ trợ emergent concepts trong group. [X1]",
+      "right_label": "Training",
+      "right": "Phối hợp task classification với concept-alignment objectives ở high/sub-level. Chọn insertion layer vì layer quá sớm hoặc quá muộn thay đổi concept purity và accuracy. [X1]",
+      "figure": "figures/07_whitening.png",
+      "caption": "Hình gốc [X1], Figure 2, PDF tr.3: concept-alignment training và position-wise inference.",
+      "maxh": 150,
+      "lesson": "Có thể constrain nơi thông tin xuất hiện mà không cần annotate mọi biến thể. Tuy nhiên “free axis thuộc subspace beak” không chứng minh nó tương ứng một concept con độc nhất.",
+      "evidence_note": "Masked AUC đo trong semantic subspace và whole-space AUC là hai protocol khác nhau. Paper báo tradeoff theo insertion layer, không bảo đảm accuracy giữ nguyên ở mọi layer.",
+      "lab_title": "Một bottleneck nhỏ, nhãn concept có chủ đích",
+      "spec": [
+        [
+          "A0",
+          "Small CNN → class head; concept probe để biết features hiện có."
+        ],
+        [
+          "A1",
+          "Train concept bottleneck có supervised axes và task loss."
+        ],
+        [
+          "A2",
+          "Group axes theo hierarchy, cho free sub-concepts; evaluate leakage."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Định nghĩa concept",
+          "Ví dụ morphology có hierarchy part→attribute, với missing/unknown labels rõ. Không suy concept labels trực tiếp từ class ID rồi gọi interpretability."
+        ],
+        [
+          "A1 · Accuracy và purity",
+          "Báo task score, concept AUC và ability to predict concept bằng off-group axes. Purity trong group tăng nhưng leakage ngoài group vẫn có thể tồn tại."
+        ],
+        [
+          "A2 · Intervention có giới hạn",
+          "Đổi một concept activation và quan sát prediction; so with no-op/random-axis controls. Intervention trong feature space chưa là causal change của vật thể ngoài đời."
+        ]
+      ],
+      "fail": [
+        "Whitening covariance kém ổn định khi batch nhỏ; cần numerical regularization.",
+        "Concept dataset có background shortcut làm axis alignment sai nghĩa.",
+        "Chọn layer theo test concept annotations tạo leakage."
+      ],
+      "budget": "Ưu tiên cao cho scratch: concept head/group regularization nhỏ dễ hiểu hơn full VLM explanations.",
+      "note": "Đây là method research, không có winner/runner-up challenge để gắn vào bảng."
+    },
+    {
+      "tag": "02 / DINO-QPM",
+      "title": "Prediction chỉ đi qua vài features có thể xem",
+      "meta": "Frozen backbone · Sparse interpretable adapter · CUB / Stanford Cars",
+      "io": "Frozen patch embeddings → MLP feature maps → average-pool → sparse decision layer. Mỗi class dùng số features được chọn cố định bằng QPM. [X2]",
+      "why": "CLS token classifier giỏi nhưng khó nối decision features về vùng ảnh. Post-hoc saliency không làm decision path tự trở nên sparse hoặc class-independent.",
+      "evidence_table": [
+        [
+          "Table 1 / [X2]",
+          "DINOv2 CLS linear probe",
+          "DINO-QPM"
+        ],
+        [
+          "CUB / Cars accuracy %",
+          "87.9 / 91.7",
+          "88.3 / 94.0"
+        ],
+        [
+          "CUB plausibility %",
+          "42.6",
+          "95.0"
+        ]
+      ],
+      "left_label": "Architecture",
+      "left": "MLP xử lý patch tokens trước average pooling nên feature activation còn nối về spatial map. Dense training, quadratic feature selection, sparse fine-tuning tạo compact feature set và binary class-feature assignment. [X2]",
+      "right_label": "Objectives",
+      "right": "CE + diversity và L1 trên feature vectors/maps. Spatial sparsity giúp maps tập trung; contrastive features hỗ trợ positive/negative evidence, không chỉ “vùng sáng”. [X2]",
+      "figure": "figures/07_qpm.png",
+      "caption": "Hình gốc [X2], Figure 4, PDF tr.4: frozen patches → MLP → pooling → decision layer.",
+      "maxh": 145,
+      "lesson": "Interpretability nên đi cùng computation graph: features dùng để dự đoán cũng là features được visualize. Nhưng semantic meaning vẫn cần kiểm bằng nhiều examples và interventions.",
+      "evidence_note": "Plausibility dùng segmentation masks ở CUB và là metric tác giả đề xuất; không gọi 95% là causal faithfulness. Không so khác backbone như gain thuần adapter.",
+      "lab_title": "Sparse head trên backbone tự train",
+      "spec": [
+        [
+          "A0",
+          "Scratch CNN spatial maps + GAP + dense linear head."
+        ],
+        [
+          "A1",
+          "1×1/MLP feature adapter, spatial/feature sparsity và diversity."
+        ],
+        [
+          "A2",
+          "Prune/select features rồi fixed sparse class-feature head; retrain với same data."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Giữ local connection",
+          "Cache feature maps và log class contributions. Phân biệt feature activation lớn với feature contribution lớn do classifier weights."
+        ],
+        [
+          "A1 · Không ép heatmap thành vật thể",
+          "Xem features hỗ trợ background/context có thật sự hữu ích hay shortcut. Đừng chỉ chọn qualitative samples nhìn đẹp."
+        ],
+        [
+          "A2 · Giảm features có kiểm",
+          "Vẽ accuracy–sparsity curve; test removal của selected/non-selected/random features. Đo stability qua seeds của feature identity."
+        ]
+      ],
+      "fail": [
+        "L1 quá mạnh gây dead features hoặc mất classes khó.",
+        "Sparse model vẫn có thể dùng một feature entangled.",
+        "Học adapter trên DINO không tương đương học representation scratch."
+      ],
+      "budget": "Ưu tiên cao về head design; giữ bản nhỏ CNN và sparse linear head trước khi tái tạo quadratic selection solver.",
+      "note": "Các A0–A2 là bài tập mới, không phải cam kết đạt accuracy của DINO-QPM."
+    },
+    {
+      "tag": "03 / FAITHFUL CONCEPT TRACES",
+      "title": "Cộng contributions phải ra đúng logit",
+      "meta": "FaCT · NeurIPS2025 work, XAI4CV2026 non-proceedings spotlight",
+      "io": "B-cos network + bias-free TopK sparse autoencoder ở intermediate layer → reconstructed concepts đi qua phần còn lại của network; trace concept→logit và pixel→concept. [X3]",
+      "why": "Một SAE giải thích feature reconstruction chưa chắc giải thích classifier thật nếu classifier vẫn dùng original features. FaCT buộc downstream computation dùng reconstruction.",
+      "evidence_table": [
+        [
+          "Claim cần kiểm [X3]",
+          "Cơ chế",
+          "Giới hạn"
+        ],
+        [
+          "Concept bottleneck thật",
+          "Downstream dùng reconstructed features",
+          "Có thể mất accuracy"
+        ],
+        [
+          "Logit decomposition",
+          "Sum concept contributions = logit",
+          "Theo dynamic-linear model"
+        ],
+        [
+          "C2-Score",
+          "Consistency trừ random baseline",
+          "Foundation-feature metric, không causal proof"
+        ]
+      ],
+      "left_label": "Architecture",
+      "left": "B-cos layers cho dynamic-linear decomposition; no-bias TopK SAE maps patches→sparse concepts→reconstruction. Class logits chỉ phụ thuộc concept reconstruction nên contribution có đường đi thật. [X3]",
+      "right_label": "Evaluation",
+      "right": "C2-Score dùng pretrained feature similarity của activated regions, trừ random-concept baseline; user study bổ sung readability. Shared concepts không bắt buộc thuộc duy nhất một class. [X3] [X6]",
+      "figure": "figures/07_fact.png",
+      "caption": "Hình gốc [X3], Figure 1, PDF tr.2: faithful contributions qua layers và top-activation examples.",
+      "maxh": 150,
+      "lesson": "Conservation của logit là một kiểm tra toán học; nó khác causal effect khi xóa concept, vì dynamic weights có thể đổi sau intervention.",
+      "evidence_note": "Không đổi paper year thành 2026: đây là NeurIPS2025 paper được workshop 2026 chọn non-proceedings. Không gọi concept traces là chain-of-thought ngôn ngữ.",
+      "lab_title": "Bottleneck thật và surrogate giải thích",
+      "spec": [
+        [
+          "A0",
+          "Classifier trên spatial embedding; SAE reconstruction chỉ làm diagnostic."
+        ],
+        [
+          "A1",
+          "Cho classifier dùng reconstruction, đo accuracy/reconstruction/sparsity."
+        ],
+        [
+          "A2",
+          "Additive concept head hoặc B-cos formulation nếu muốn trace toàn mạng."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Không đánh tráo model",
+          "Nếu dùng surrogate giải thích original classifier, report fidelity trên held-out samples. Surrogate đúng labels nhưng không match original logits vẫn chưa giải thích original."
+        ],
+        [
+          "A1 · Conservation check",
+          "Với additive linear head, sum concept contributions + bias phải bằng logit. Phân biệt test này với semantic interpretability."
+        ],
+        [
+          "A2 · Intervention benchmark",
+          "Ablate high-contribution concepts, recompute output và so random controls. Report distribution shift của activations; không suy một ablation lớn là phản thực tự nhiên."
+        ]
+      ],
+      "fail": [
+        "Concept collapse hoặc dictionary features trùng làm explanation dài mà không thêm thông tin.",
+        "C2-Score phụ thuộc feature extractor và probe distribution.",
+        "Dùng external foundation model để chấm concepts phải khai báo khi áp rules scratch."
+      ],
+      "budget": "Ưu tiên nghiên cứu cao, implementation full B-cos cần thời gian; lab additive bottleneck nhỏ giúp học nguyên tắc ngay.",
+      "note": "Không có universal human concept ground truth; consistency chỉ là một mặt của evaluation."
+    },
+    {
+      "tag": "04 / STABILITY & RELIABILITY",
+      "title": "Explanation thay đổi vì điều gì?",
+      "meta": "FASS + reliability benchmark · Prediction-preserving perturbations",
+      "io": "Original và perturbed images + cùng model → explanations, lọc pairs còn giữ prediction → SSIM, Spearman rank, top-k Jaccard và retention rate. [X4]",
+      "why": "Nếu class đổi, explanation đổi có thể hợp lý. Ngược lại explanation bất biến hoàn toàn có thể do nó không phụ thuộc model. Stability cần prediction control và faithfulness tests riêng.",
+      "evidence_table": [
+        [
+          "FASS axis [X4]",
+          "Đo gì",
+          "Không chứng minh gì"
+        ],
+        [
+          "SSIM",
+          "Spatial resemblance",
+          "Causal correctness"
+        ],
+        [
+          "Spearman",
+          "Ranking consistency",
+          "Localization đúng"
+        ],
+        [
+          "Top-k Jaccard",
+          "Salient-set overlap",
+          "Probability calibration"
+        ],
+        [
+          "Retention",
+          "Bao nhiêu pairs giữ prediction",
+          "Chất lượng explanation trên rejected pairs"
+        ]
+      ],
+      "left_label": "Benchmark",
+      "left": "IG, GradientSHAP, Grad-CAM và LIME trên nhiều architectures/datasets; perturb geometric, photometric, compression. Báo components giúp thấy một composite score che được các kiểu thất bại. [X4]",
+      "right_label": "Đối chiếu",
+      "right": "Reliability benchmark [X5] khảo sát faithfulness/robustness/complexity trên natural và medical images. Ranking đổi theo model/domain; không có một attribution method tốt nhất mọi điều kiện.",
+      "figure": "figures/07_stability.png",
+      "caption": "Hình gốc [X4], Figure 1, PDF tr.4: prediction-invariance filtering trước explanation comparison.",
+      "maxh": 125,
+      "lesson": "Report cả conditional stability và sample retention. Với rotation/translation, phải phân biệt map invariance ở cùng pixels với equivariance sau inverse transform.",
+      "evidence_note": "Nguồn nêu geometric perturbations làm đổi pixel alignment; top-k=100 cố định thay đổi tỷ lệ theo resolution. Review không đọc raw geometric score như evidence attribution intrinsically unstable.",
+      "lab_title": "Một evaluation suite nhỏ nhưng có đối chứng",
+      "spec": [
+        [
+          "A0",
+          "CNN + Grad-CAM/IG trên cùng selected target logit; lưu signed/absolute-map conventions."
+        ],
+        [
+          "A1",
+          "Brightness/noise/JPEG và geometric transforms; report prediction retention."
+        ],
+        [
+          "A2",
+          "Inverse-align geometric maps, common valid region; randomization/deletion controls riêng."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Target cố định",
+          "Giữ original predicted class hoặc GT class theo protocol đã chốt. Không vô tình compare heatmaps của hai classes khác nhau."
+        ],
+        [
+          "A1 · Coverage diagnostics",
+          "Báo retained count, accuracy/confidence theo retained/rejected subsets. Nếu chỉ còn <1% samples, interval uncertainty và selection bias rất lớn."
+        ],
+        [
+          "A2 · Hai phép so geometry",
+          "So A(Tx) với T(A(x)) trên valid overlap để đo equivariance; giữ raw-map comparison nếu muốn đo screen-coordinate shift nhưng đặt tên đúng. Dùng top-k theo phần trăm để so resolutions."
+        ]
+      ],
+      "fail": [
+        "Stable constant heatmap có thể thắng stability nhưng vô dụng.",
+        "Deletion/insertion gây OOD artifacts, phụ thuộc baseline replacement.",
+        "Model/label randomization sanity checks không thay thế toàn bộ faithfulness evaluation."
+      ],
+      "budget": "Ưu tiên rất cao: phần lớn không cần train lại. Dùng để tìm background shortcut cho các bài CV Quân đã làm.",
+      "note": "FASS trends là author-reported; chưa tái lập hoặc chứng nhận universal method ranking."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "METRIC CLINIC",
+      "title": "Bốn câu hỏi không được nhập làm một",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Tính chất",
+              "Ví dụ phép đo",
+              "Control quan trọng"
+            ],
+            [
+              "Plausibility",
+              "Overlap với object/part annotation",
+              "Human masks không là decision GT"
+            ],
+            [
+              "Consistency",
+              "Top activating samples cùng semantics",
+              "Random concepts và diverse probe set"
+            ],
+            [
+              "Faithfulness",
+              "Conservation, causal removal, model dependence",
+              "Randomization + interventions"
+            ],
+            [
+              "Stability",
+              "Aligned maps dưới perturbation nhỏ",
+              "Prediction retention + coordinate handling"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Đối với Medical VQA, có thể giữ câu hỏi cố định rồi thay ảnh/crop và kiểm tra answer logits. Attention weights là cơ chế routing, không tự là causal explanation. Với Robot Chasing, counterfactual grid edits phải giữ instruction, robot orientation và action semantics đồng bộ."
+        ],
+        [
+          "box",
+          "Một explanation chỉ được gọi hữu ích khi trả lời một nhu cầu cụ thể: tìm shortcut, kiểm perception, hoặc dự báo failure. Không chọn method vì heatmap đẹp nhất."
+        ]
+      ]
+    },
+    {
+      "tag": "CHƯƠNG TRÌNH MỞ RỘNG",
+      "title": "Đọc tiếp theo câu hỏi cần giải",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Paper/program group [X0]",
+              "Nên đọc khi"
+            ],
+            [
+              "Concepts in Motion",
+              "Muốn temporal bottlenecks và video reasoning"
+            ],
+            [
+              "Interpretable 3D Neural Object Volumes",
+              "Muốn object-centric 3D conceptual reasoning"
+            ],
+            [
+              "Cross-Layer Transcoders",
+              "Muốn mechanistic analysis qua ViT layers"
+            ],
+            [
+              "Activation steering tutorial",
+              "Muốn concept suppression/amplification có controls"
+            ],
+            [
+              "Counterfactual visual grounding",
+              "Muốn đo grounding khi đổi evidence"
+            ],
+            [
+              "Explainable Visual Anomaly Detection via CBM",
+              "Muốn nối VAND với concept bottlenecks"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Các mục này được xác minh có trong chương trình; chưa được review sâu như bốn mục trước. Tránh hiểu bảng là đã tái lập tất cả accepted papers."
+        ],
+        [
+          "box",
+          "Lộ trình ôn: FASS-style audit trên model hiện có → sparse concept head → MGCW hierarchy → FaCT/B-cos nếu muốn nghiên cứu sâu. Không cần pretrain VLM để bắt đầu kiểm explanation."
+        ]
+      ]
+    }
+  ]
+}

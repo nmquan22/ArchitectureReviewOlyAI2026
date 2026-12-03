@@ -1,0 +1,655 @@
+{
+  "order": 6,
+  "name": "PBVS 2026",
+  "short": "PBVS 2026",
+  "cover": "PBVS",
+  "year": "2026",
+  "subtitle": "Nhiệt, radar, hyperspectral.<br/>Fusion phải có lý do.",
+  "color": "#A26327",
+  "filename": "06_PBVS_2026_Review_VI.pdf",
+  "stats": [
+    "6 active challenges",
+    "6 organizer reports",
+    "Fusion / geometry / tracking"
+  ],
+  "sources": {
+    "P0": [
+      "Official challenges and UPPET postponement",
+      "https://pbvs-workshop.github.io/challenge.html"
+    ],
+    "P1": [
+      "Thermal SR organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Rivadeneira_7th_Thermal_Image_Super-Resolution_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P2": [
+      "MAVIC-C organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_5th_Multi-modal_Aerial_View_Imagery_Challenge_Classification_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P3": [
+      "MAVIC-T organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_4th_Multi-Modal_Aerial_View_Imagery_Challenge_Translation_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P4": [
+      "Thermal MOT organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ahmar_2nd_Thermal_Pedestrian_Multiple_Object_Tracking_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P5": [
+      "HISR organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/De_Kerf_1st_Hyperspectral_Image_Super-Resolution_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P6": [
+      "Mars-LS organizer report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_1st_Mars_Landslide_Segmentation_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf"
+    ],
+    "P7": [
+      "EarthBridge technical paper",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Chen_EarthBridge_A_Solution_for_4th_Multi-modal_Aerial_View_Image_Challenge_CVPRW_2026_paper.pdf"
+    ],
+    "P8": [
+      "DualSwinFusionSeg technical paper",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Kabir_DualSwinFusionSeg_Multimodal_Martian_Landslide_Segmentation_via_Dual_Swin_Transformer_with_CVPRW_2026_paper.pdf"
+    ],
+    "P9": [
+      "Hybrid data-centric thermal MOT technical paper",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Tran_A_Hybrid_Data-Centric_Framework_for_Thermal_Multiple-Object_Tracking_with_Complex_CVPRW_2026_paper.pdf"
+    ],
+    "P10": [
+      "HUNTS: related multi-camera thermal SR",
+      "https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Shuaibu_HUNTS_Hybrid_Unfolded_Networks_for_Fast_and_Accurate_Multi-Camera_Thermal_CVPRW_2026_paper.pdf"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI",
+      "title": "Sáu challenge; pose challenge đã hoãn",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Challenge",
+              "Output",
+              "Điểm cần học"
+            ],
+            [
+              "Thermal SR",
+              "HR thermal ×8 / guided ×8,×16",
+              "Guidance có thể sai hoặc thiếu"
+            ],
+            [
+              "MAVIC-C",
+              "SAR class + ID/OOD score",
+              "EO giúp train; test là SAR"
+            ],
+            [
+              "MAVIC-T",
+              "Translate bốn modality pairs",
+              "Fidelity và hallucination"
+            ],
+            [
+              "Thermal MOT",
+              "Boxes + track IDs",
+              "Detection recall và identity repair"
+            ],
+            [
+              "HISR",
+              "Real ×4 hyperspectral cube",
+              "Spatial lẫn spectral fidelity"
+            ],
+            [
+              "Mars-LS",
+              "Binary landslide mask",
+              "Multimodal + spatial generalization"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "UPPET bị hoãn do annotation/resource issues theo thông báo chính thức; không có winner để review [P0]. Sáu mục dưới đọc từ report đúng kỳ 2026, không lấy người trình bày announcement làm người thắng."
+        ],
+        [
+          "box",
+          "Trang Mars-LS có một đoạn x4 hyperspectral bị chép lẫn. Task đúng là segmentation theo organizer paper. Các rules detector, access modality và metric phải đọc ở track tương ứng."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / THERMAL SUPER-RESOLUTION",
+      "title": "Lấy structure từ RGB, giữ tín hiệu nhiệt",
+      "meta": "Single ×8 và visible-guided ×8/×16 · PSNR / SSIM ↑",
+      "io": "Track 1: LR thermal → HR thermal ×8. Track 2: LR thermal + aligned HR visible guide → HR thermal ×8 hoặc ×16. Guide bắt buộc ở Track 2. [P0] [P1]",
+      "why": "RGB edge không bảo đảm là thermal edge. Guide chất lượng tốt trong train có thể làm model phụ thuộc quá mức và chép texture không thuộc tín hiệu nhiệt.",
+      "evidence_table": [
+        [
+          "2026 report [P1]",
+          "System",
+          "PSNR / SSIM"
+        ],
+        [
+          "Track 1 ×8 / PSNR best",
+          "Tongji-U-FAST",
+          "28.77 / 0.8495"
+        ],
+        [
+          "Track 1 / SSIM joint-best",
+          "ISCAS OPTICS",
+          "28.75 / 0.8501"
+        ],
+        [
+          "Track 2 ×8 / ×16 winner",
+          "SWINRGF",
+          "32.13 / 27.09 dB"
+        ]
+      ],
+      "left_label": "Guided winner",
+      "left": "SWINRGF có Swin feature branches, Channel Attention Fusion và Curriculum Random Guide Dropout. Drop guide giúp hạn chế phụ thuộc và giữ khả năng dùng thermal signal. [P1]",
+      "right_label": "Đối chiếu",
+      "right": "CITYU GISR: 31.94/26.58 dB ở ×8/×16, dùng feature registration/transformer fusion. Track 1 Tongji-U-FAST dùng spatial–frequency learning; ISCAS chủ yếu DRCT/TTA. [P1]",
+      "figure": "figures/06_tisr.png",
+      "caption": "Hình gốc [P1], Figure 8, PDF tr.7: SWINRGF guide dropout và channel-attention fusion.",
+      "maxh": 145,
+      "lesson": "Một guide hữu ích nên làm giảm error có kiểm chứng, không chỉ làm ảnh sắc hơn. Guide dropout và misalignment stress test là hai câu hỏi khác nhau.",
+      "evidence_note": "Không gộp PSNR winner với SSIM winner. Bảng SSIM/parameter count và một số đoạn prose của report có sai biệt; giữ score trong result tables và tránh chốt parameter count mâu thuẫn.",
+      "lab_title": "SR có guide: kiểm tra cả khi guide hỏng",
+      "spec": [
+        [
+          "A0",
+          "Residual CNN + pixel shuffle trên LR thermal; L1/Charbonnier."
+        ],
+        [
+          "A1",
+          "RGB/thermal encoders riêng, aligned multi-scale fusion."
+        ],
+        [
+          "A2",
+          "Guide dropout/gating; evaluate shift, blur và absent guide."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đúng degradation",
+          "Synthetic bicubic ×8 không đại diện real sensor blur/noise. Giữ scale, radiometric range và crop protocol."
+        ],
+        [
+          "A1 · Phép thử guide",
+          "Compare đúng RGB, shuffled RGB và zero guide. Nếu shuffled guide vẫn tăng thì có thể gain từ capacity hoặc shortcut."
+        ],
+        [
+          "A2 · Không chép texture",
+          "Xem false thermal edges nơi RGB contrast mạnh nhưng thermal target phẳng. Báo PSNR/SSIM và edge artifacts riêng."
+        ]
+      ],
+      "fail": [
+        "Registration lệch vài pixels tạo ghosting.",
+        "TTA 72 predictions có cost lớn, không là architecture gain.",
+        "Pretrained RGB SR checkpoint không hợp Olympic nếu cấm nạp weights."
+      ],
+      "budget": "Ưu tiên cao cho multimodal fusion; bản nhỏ CNN dual-branch + gating có thể học được cơ chế.",
+      "note": "HUNTS [P10] là related method, không được tự gắn là winner của challenge."
+    },
+    {
+      "tag": "02 / MAVIC-C",
+      "title": "EO hỗ trợ học, SAR phải tự nhận dạng",
+      "meta": "10 ID classes + OOD · Accuracy và AUC · SAR-only test",
+      "io": "Train có co-registered EO/SAR; final test 4.000 SAR chips 56×56 gồm ID và OOD. Output class của ID và confidence/score ID cho mọi chip. [P2]",
+      "why": "Classification confidence có thể cao trên unknown targets. Fusion train-time phải chuyển được kiến thức sang SAR; không được đòi EO lúc test nếu input release chỉ có SAR.",
+      "evidence_table": [
+        [
+          "Final [P2]",
+          "AeroVision / 1",
+          "Songyq / 2"
+        ],
+        [
+          "Accuracy / AUC",
+          "0.3005 / 0.7690",
+          "0.2895 / 0.7687"
+        ],
+        [
+          "Weighted final score",
+          "0.4176",
+          "0.4093"
+        ],
+        [
+          "OOD TNR@TPR95 best",
+          "IDCOM: 0.2695",
+          "Khác overall winner"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "EO EfficientNet + SAR ResNet50, cross-modal contrastive alignment; auxiliary collaboration bằng MMD/consistency KL, entity-balanced data partition và weighted ensemble. [P2]",
+      "right_label": "Runner-up",
+      "right": "Songyq/ResEffiNet dùng dual-stream features và alignment; IDCOM hạng 3 dùng DINOv3/LoRA, tách OOD qua Mahalanobis distance tới class centroids. [P2]",
+      "figure": "figures/06_mavic_c.png",
+      "caption": "Hình gốc [P2], Figure 2, PDF tr.4: AeroVision cross-modal/auxiliary training.",
+      "maxh": 150,
+      "lesson": "OOD không nên bị coi là một accuracy phụ. Hạng overall có thể ưu tiên classification hơn đội có OOD tốt nhất; đọc weight của endpoint trước thiết kế head.",
+      "evidence_note": "Final score = 0.75 Accuracy + 0.25 AUC theo report. TNR@TPR95 báo riêng, không thay AUC vào công thức bằng nhầm tên.",
+      "lab_title": "Hai đầu ra và ba tập validation",
+      "spec": [
+        [
+          "A0",
+          "Small SAR CNN + CE; max-softmax/energy OOD baseline."
+        ],
+        [
+          "A1",
+          "EO teacher hoặc paired feature alignment khi train; SAR-only inference."
+        ],
+        [
+          "A2",
+          "Distance-based OOD score + calibration trên held-out unknown classes."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Class holdout",
+          "Tách seen-class validation và surrogate unknown classes. Không chọn OOD threshold bằng unknown labels của test."
+        ],
+        [
+          "A1 · Privileged modality",
+          "So SAR-only training với EO-distilled SAR, giữ inference backbone. Kiểm tra EO/SAR pair mapping trước contrastive loss."
+        ],
+        [
+          "A2 · Embedding density",
+          "So cosine centroid, Mahalanobis regularized và energy. Với ít samples, covariance singular cần shrinkage/diagonal approximation."
+        ]
+      ],
+      "fail": [
+        "Unknown detection tốt không cứu ID accuracy thấp dưới scoring rule.",
+        "Batch/domain mix thay đổi contrastive negatives.",
+        "SAR speckle không giống RGB Gaussian noise."
+      ],
+      "budget": "Ưu tiên rất cao: cross-modal distillation + OOD có thể thu nhỏ để train scratch.",
+      "note": "Không giả định EO có sẵn ở evaluation chỉ vì task có chữ multi-modal."
+    },
+    {
+      "tag": "03 / MAVIC-T",
+      "title": "Dịch sensor không phải tô màu tùy ý",
+      "meta": "SAR→EO, SAR→RGB, RGB→IR, SAR→IR · Lower composite score better",
+      "io": "Paired aligned source/target sensors → ảnh target modality. Bốn mappings có thông tin quan sát khác nhau; SAR không xác định duy nhất mọi chi tiết RGB. [P3]",
+      "why": "Pixel loss cho conditional mean mờ; GAN/diffusion cho texture đẹp có thể hallucinate. Cần giữ structure được source hỗ trợ và chấm cả fidelity lẫn distribution.",
+      "evidence_table": [
+        [
+          "Report Table 1 [P3]",
+          "HNU-VPAI",
+          "EarthBridge"
+        ],
+        [
+          "Overall ↓",
+          "0.32",
+          "0.38"
+        ],
+        [
+          "SAR→EO ↓",
+          "0.11",
+          "0.27"
+        ],
+        [
+          "RGB→IR ↓",
+          "0.20",
+          "0.20"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "HNU-VPAI dùng task-specific Pix2PixHD cho SAR→EO và conditional Brownian-bridge diffusion cho mappings còn lại; multi-scale/cross-attention modeling. [P3]",
+      "right_label": "Runner-up",
+      "right": "EarthBridge dùng DBIM cho SAR→EO/RGB và RGB→IR, contrastive adversarial alternative cho SAR→IR; U-Net conditioned on source và timestep. [P3] [P7]",
+      "figure": "figures/06_mavic_t.png",
+      "caption": "Hình gốc [P3], Figure 2, PDF tr.4: HNU-VPAI task-specific GAN và conditional bridge.",
+      "maxh": 140,
+      "lesson": "Một backbone chung cho mọi mapping không bắt buộc là tối ưu. Uncertainty và information loss khác nhau theo chiều chuyển modality.",
+      "evidence_note": "Composite dùng normalized FID, LPIPS, L1; bỏ mapping bị phạt. Score này không là PSNR và không so trực tiếp với NTIRE restoration score.",
+      "lab_title": "Từ deterministic map đến conditional generation",
+      "spec": [
+        [
+          "A0",
+          "Paired U-Net regression, L1/Charbonnier trên đúng ranges."
+        ],
+        [
+          "A1",
+          "Edge/structure loss hoặc PatchGAN; held-out scene-level validation."
+        ],
+        [
+          "A2",
+          "Conditional residual/bridge model nếu residual ambiguity thật sự còn lớn."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Pair alignment",
+          "Visualize overlay/edges của pairs; registration error tạo irreducible pixel error. Split theo scene/geography trước crop."
+        ],
+        [
+          "A1 · Tách fidelity khỏi sharpness",
+          "Đo L1/PSNR và perceptual score cùng qualitative consistency. Ảnh đẹp có thể thêm vật không có ở target."
+        ],
+        [
+          "A2 · Sample variance",
+          "Giữ source cố định, sinh nhiều samples; xem chi tiết nào biến động. Không chọn seed tốt nhất theo target GT lúc test."
+        ]
+      ],
+      "fail": [
+        "Optical-pretrained perceptual metrics có bias khi chấm sensor khác.",
+        "Unpaired translation không tự đảm bảo sample-level correctness.",
+        "Diffusion nhiều steps dễ vượt inference budget."
+      ],
+      "budget": "Ưu tiên trung bình: bắt đầu paired U-Net; bridge model là hướng nghiên cứu sau baseline.",
+      "note": "Review không đề xuất dùng translated images làm ground truth vật lý."
+    },
+    {
+      "tag": "04 / THERMAL PEDESTRIAN MOT",
+      "title": "Box tốt chưa đủ để giữ identity",
+      "meta": "Tracking-by-detection · Detector restrictions · Offline refinement",
+      "io": "Thermal video → boxes và track IDs. Rules dùng YOLOv8s hoặc YOLOv11s, association riêng; cùng parameters cho cả 6 test sequences. [P0] [P4]",
+      "why": "Thermal appearance ít màu/texture, occlusion và abrupt motion phá association. Hạ detector threshold tăng recall nhưng tạo nhiều spurious boxes cần temporal reasoning.",
+      "evidence_table": [
+        [
+          "Final [P4]",
+          "Information Processing Lab",
+          "Tongji-MOT"
+        ],
+        [
+          "Final weighted score",
+          "0.7388",
+          "0.6715"
+        ],
+        [
+          "MOTA / IDF1",
+          "0.9858 / 0.8572",
+          "0.8504 / 0.8621"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "YOLO detection, OC-SORT-style online association, short-gap identity repair rồi offline motion-consistent tracklet stitching. Trọng tâm là phục hồi fragmentation và long gaps. [P4]",
+      "right_label": "Runner-up",
+      "right": "Tongji-MOT kết hợp motion-aware association với appearance/ReID cues và trajectory refinement; IDF1 tốt hơn winner nhưng weighted endpoint thấp hơn. [P4]",
+      "figure": "figures/06_mot.png",
+      "caption": "Hình gốc [P4], Figure 2, PDF tr.4: winner online tracking và offline identity repair.",
+      "maxh": 155,
+      "lesson": "Tách detector error khỏi association error. Đổi detector đồng thời đổi tracker sẽ không cho biết identity repair giúp gì.",
+      "evidence_note": "Report có diễn đạt không nhất quán về chiều MOTP; bảng đánh dấu ↓ nhưng prose/formula khác. Giữ published final ranks, kiểm evaluator/rules trước tái lập; không tự sửa score để đảo rank.",
+      "lab_title": "Cố định detections, học association",
+      "spec": [
+        [
+          "A0",
+          "Cache detector outputs; SORT/ByteTrack/OC-SORT association baseline."
+        ],
+        [
+          "A1",
+          "Gap-aware motion gating và tracklet stitching."
+        ],
+        [
+          "A2",
+          "Small ReID encoder + CE/triplet; train chỉ trên allowed train identities/sequences."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Attribution",
+          "Đo detector recall, FP/frame, ID switches và fragmentation. Chạy tracker trên cùng detection cache để so công bằng."
+        ],
+        [
+          "A1 · Offline có causal không?",
+          "Nếu cho phép cả video thì offline stitching hợp lý; nếu streaming phải giới hạn lookahead và báo latency. Không dùng future GT."
+        ],
+        [
+          "A2 · Motion lẫn appearance",
+          "Kiểm crossing pedestrians, đứng yên và abrupt turns. Gate theo feasible motion/time trước khi appearance merge để tránh nối nhầm hai người giống nhiệt."
+        ]
+      ],
+      "fail": [
+        "Copy threshold pixels giữa resolutions/cameras thường sai.",
+        "Tune per-test-sequence parameters trái rules.",
+        "Interpolation có thể tăng recall nhưng cũng hallucinate trajectory qua occlusion dài."
+      ],
+      "budget": "Ưu tiên rất cao: có thể cải thiện association mà không train lại detector; đây là phần đáng ôn với thời gian ngắn.",
+      "note": "[P9] là technical paper liên quan data-centric MOT; không lấy score benchmark khác thay score challenge."
+    },
+    {
+      "tag": "05 / HYPERSPECTRAL SR",
+      "title": "Sắc nét không đủ; phổ phải còn đúng",
+      "meta": "Real ×4 SR · PSNR ↑ và Spectral Angle Mapper ↓",
+      "io": "Real LR hyperspectral cube từ lens thấp → HR cube cùng sensor/field of view. Không tạo LR bằng bicubic trong task này. [P5]",
+      "why": "Channels biểu thị wavelengths có quan hệ vật lý. Một SR model cải thiện spatial error có thể xoay spectral vector và làm sai downstream material recognition.",
+      "evidence_table": [
+        [
+          "Table 1 [P5]",
+          "PSNR ↑",
+          "SAM radians ↓"
+        ],
+        [
+          "ISCAS OPTICS / best both",
+          "25.31",
+          "0.0484"
+        ],
+        [
+          "qinzhenzhen / next PSNR",
+          "25.15",
+          "0.0583"
+        ],
+        [
+          "anonymous0123",
+          "24.58",
+          "0.0486"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Hai VolFormer-based variants với capacity khác nhau, residual reconstruction và L1 + SAM objectives; weighted output fusion 0.4/0.6 cải thiện spatial/spectral tradeoff. [P5]",
+      "right_label": "Evidence limit",
+      "right": "Report trình bày winner chi tiết, chưa đủ architecture evidence để review qinzhenzhen như một runner-up method độc lập. Chỉ ghi leaderboard entry, không suy đoán team identity. [P5]",
+      "figure": "figures/06_hisr.png",
+      "caption": "Hình gốc [P5], Figure 2, PDF tr.4: một variant của ISCAS OPTICS; không phải toàn bộ ensemble.",
+      "maxh": 145,
+      "lesson": "SAM so góc spectral vectors, PSNR so độ lệch values. Scale đúng có thể giữ angle nhưng sai intensity; phải tối ưu và báo cả hai.",
+      "evidence_note": "v2 single model PSNR cao hơn v1 nhưng SAM kém hơn; fusion không chỉ lấy bigger model. Units SAM trong bảng là radians, không degrees.",
+      "lab_title": "Loss không được bỏ spectral geometry",
+      "spec": [
+        [
+          "Tensor",
+          "[B,C,H,W], C là spectral bands theo release order."
+        ],
+        [
+          "A0",
+          "Residual spatial CNN + ×4 upsampler; L1 normalized đúng sensor range."
+        ],
+        [
+          "A1/A2",
+          "Spectral mixing/3D separable blocks và differentiable SAM loss."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đúng band order",
+          "Giữ wavelength ordering và bad-band mask nếu release có. Normalize theo training statistics, không per-test sample nếu sẽ làm mất absolute radiometry."
+        ],
+        [
+          "A1 · Stable SAM",
+          "Cosine denominator có epsilon, clamp trước acos; tránh near-zero vectors gây exploding gradient. Report SAM masked/unmasked theo exact evaluator."
+        ],
+        [
+          "A2 · Budget công bằng",
+          "So spatial-only và spatial–spectral blocks cùng parameters/patch size. Plot per-band error và spectra tại vài vật liệu thay vì chỉ false-color ảnh."
+        ]
+      ],
+      "fail": [
+        "RGB pretrained first layer không tự xử lý toàn spectral cube.",
+        "SAM thấp không đảm bảo amplitude đúng.",
+        "Train synthetic LR rồi chỉ test real LR che degradation mismatch."
+      ],
+      "budget": "Ưu tiên cao để học tensor và spectral loss; một residual CNN nhỏ đủ làm thí nghiệm formulation.",
+      "note": "Chưa tái lập winner; checkpoints/code phụ thuộc external data và rules của từng cuộc thi."
+    },
+    {
+      "tag": "06 / MARS LANDSLIDE SEGMENTATION",
+      "title": "Nhìn địa hình, không học thuộc địa điểm",
+      "meta": "7 aligned channels · Spatially isolated test · Binary segmentation",
+      "io": "128×128 patches gồm RGB, DEM, slope, thermal inertia, grayscale → landslide mask. Phase 2 ở vùng địa lý unseen có trọng số 0.6 trong final. [P6]",
+      "why": "Các patches gần nhau chia sẻ địa chất và context; random split tạo leakage. Modalities khác độ phân giải và semantics nên concatenate không bảo đảm khai thác topography.",
+      "evidence_table": [
+        [
+          "Table 9 [P6]",
+          "NY Martians",
+          "Sunforever"
+        ],
+        [
+          "Base / isolated mIoU",
+          "0.9023 / 0.7958",
+          "0.8679 / 0.7839"
+        ],
+        [
+          "Final 0.4 base + 0.6 isolated",
+          "0.8384",
+          "0.8175"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Modified multi-scale U-Net experts theo resolution, CBAM, giảm downsampling; project overlapping predictions về global geographic raster, ensemble và geospatial cleanup. [P6]",
+      "right_label": "Runner-up",
+      "right": "DualSegFormer: hai ConvNeXt streams cho geometric-physical và optical-textural channels, stage-wise additive fusion, SegFormer-style MLP decoder. [P6]",
+      "figure": "figures/06_mars.png",
+      "caption": "Hình gốc [P6], Figure 3, PDF tr.3: NY Martians spatial-continuity-aware experts và raster fusion.",
+      "maxh": 150,
+      "lesson": "Geography là đơn vị split và đơn vị reconstruction. Mỗi channel cần giữ semantics: grayscale không giống slope dù đều một band.",
+      "evidence_note": "DualSwinFusionSeg [P8] là Amimulamim hạng 3, không runner-up. Chỉ dùng global coordinates có trong dữ liệu, không test labels.",
+      "lab_title": "Fusion có biết địa hình hay chỉ nhớ texture?",
+      "spec": [
+        [
+          "A0",
+          "7-channel shallow U-Net, BCE+Dice; geographic group split."
+        ],
+        [
+          "A1",
+          "Optical/geometric dual encoders + stage-wise gate/fusion."
+        ],
+        [
+          "A2",
+          "Overlap-aware raster stitching; boundary/connected-component audit."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Kiểm band semantics",
+          "Xác nhận release band order; không copy thứ tự từ MMLSv1. Normalize DEM/slope và nodata khác RGB."
+        ],
+        [
+          "A1 · Modality ablation",
+          "Compare optical-only, geometry-only và fused. Thử shuffle geometry giữa samples để kiểm model có dùng alignment đúng."
+        ],
+        [
+          "A2 · Generalization thật",
+          "Giữ entire region unseen, bỏ buffer quanh train/test boundaries. Global blending chỉ dùng predictions; xử lý no-data boundary mà không dựa vào hidden masks."
+        ]
+      ],
+      "fail": [
+        "Random patch split đánh giá memorization địa điểm.",
+        "Rotations/flips phải áp dụng đồng bộ toàn modalities và mask.",
+        "Remove small components có thể xóa landslides nhỏ thật."
+      ],
+      "budget": "Ưu tiên rất cao: ít data, multimodal fusion và spatial split đều sát bài thi.",
+      "note": "Final mIoU là trung bình foreground/background; không gọi foreground IoU là final mIoU."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "CHỌN BÀI ÔN",
+      "title": "Nếu chỉ làm ba bài trước",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Ưu tiên",
+              "Bài",
+              "Kỹ năng"
+            ],
+            [
+              "1",
+              "Mars-LS",
+              "7-channel preprocessing, modality fusion, geographic split"
+            ],
+            [
+              "2",
+              "Thermal MOT",
+              "Fixed detections, association, error attribution"
+            ],
+            [
+              "3",
+              "MAVIC-C",
+              "Train-time privileged modality và OOD"
+            ],
+            [
+              "Sau đó",
+              "Guided thermal SR / HISR",
+              "Cross-spectral fidelity và specialized losses"
+            ],
+            [
+              "Cuối",
+              "MAVIC-T",
+              "Conditional generation với inference budget"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Mỗi lab chỉ thêm một thay đổi có hypothesis. Nếu failure chính là pairing/band-order/split, sửa data protocol trước khi tăng backbone."
+        ],
+        [
+          "box",
+          "Đã đọc sáu organizer reports và cắt sáu hình architecture gốc. A0–A2 chưa chạy; không hứa runtime 5 giờ cho full systems vốn dùng pretrained ensembles và nhiều ngày train."
+        ]
+      ]
+    },
+    {
+      "tag": "SUBMISSION & RULES",
+      "title": "Điểm bắt đầu đã xác minh",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Track",
+              "Codabench / code"
+            ],
+            [
+              "MAVIC-C",
+              "https://www.codabench.org/competitions/12529/"
+            ],
+            [
+              "MAVIC-T",
+              "https://www.codabench.org/competitions/12566/"
+            ],
+            [
+              "Thermal MOT",
+              "https://www.codabench.org/competitions/12298/"
+            ],
+            [
+              "HISR",
+              "https://www.codabench.org/competitions/12418/"
+            ],
+            [
+              "Mars-LS",
+              "https://www.codabench.org/competitions/12305/"
+            ],
+            [
+              "SWINRGF",
+              "https://github.com/zoniazhong/SWINRGF"
+            ],
+            [
+              "HISR winner code",
+              "https://github.com/NikonD850/PBVS_HISR26"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Thermal SR Track 1/2 links nằm trên [P0]. Server cũ có thể chỉ còn archive; review chưa thử tải toàn data hoặc nộp submission."
+        ],
+        [
+          "box",
+          "Các bất nhất trong source được nêu tại mục liên quan, không âm thầm hợp thức hóa metric hay sửa bảng theo suy đoán."
+        ]
+      ]
+    }
+  ]
+}

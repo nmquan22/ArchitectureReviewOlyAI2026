@@ -1,0 +1,832 @@
+{
+  "order": 2,
+  "name": "NTIRE 2026 Expanded",
+  "short": "NTIRE 2026 Extended",
+  "cover": "NTIRE",
+  "year": "2026 · Bản mở rộng",
+  "subtitle": "Phục hồi, fusion<br/>và đánh giá chất lượng ảnh.",
+  "color": "#8B4D2D",
+  "filename": "02_NTIRE2026_Extended_Review_VI.pdf",
+  "stats": [
+    "8 bài / tracks",
+    "Winner & runner-up",
+    "Model + data + metric"
+  ],
+  "sources": {
+    "ND": [
+      "Image Denoising challenge report",
+      "https://arxiv.org/pdf/2606.16031"
+    ],
+    "NL": [
+      "Low-Light / Joint Denoising + LLIE report",
+      "https://arxiv.org/pdf/2604.17669"
+    ],
+    "NS": [
+      "Shadow Removal challenge report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Vasluianu_Advances_in_Single-Image_Shadow_Removal_Results_from_the_NTIRE_2026_CVPRW_2026_paper.pdf"
+    ],
+    "NR": [
+      "Reflection Removal challenge report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Cai_NTIRE_2026_Challenge_on_Single_Image_Reflection_Removal_in_the_CVPRW_2026_paper.pdf"
+    ],
+    "NE": [
+      "Efficient SR challenge report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Ren_The_Eleventh_NTIRE_2026_Efficient_Super-Resolution_Challenge_Report_CVPRW_2026_paper.pdf"
+    ],
+    "NP": [
+      "RAIM Professional IQA challenge report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Qin_NTIRE_2026_The_3rd_Restore_Any_Image_Model_RAIM_Challenge_CVPRW_2026_paper.pdf"
+    ],
+    "NF": [
+      "RAIM Multi-Exposure Fusion challenge report",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Qu_NTIRE_2026_The_3rd_Restore_Any_Image_Model_RAIM_Challenge_CVPRW_2026_paper.pdf"
+    ],
+    "NI": [
+      "iDiff: winner system paper",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Yue_iDiff_Interpretable_Difference-aware_Framework_for_Pairwise_Image_Quality_Assessment_CVPRW_2026_paper.pdf"
+    ],
+    "NA": [
+      "VLM-Driven Agentic System: runner-up system paper",
+      "https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Liao_A_VLM-Driven_Agentic_System_for_Multi-Dimensional_Pairwise_Image_Quality_Comparison_CVPRW_2026_paper.pdf"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI BẢN MỞ RỘNG",
+      "title": "Năm mục cũ, ba câu hỏi mới",
+      "items": [
+        [
+          "p",
+          "Bản này tích hợp năm mục restoration đã review và bổ sung efficient SR, professional IQA, multi-exposure fusion từ báo cáo 2026. Các phần cũ giữ lộ trình scratch để đối chiếu luật Olympic; toàn bộ review vẫn phân tích pretrained systems khi chúng là lời giải gốc."
+        ],
+        [
+          "table",
+          [
+            [
+              "Nhóm",
+              "Task / track",
+              "Kỹ năng"
+            ],
+            [
+              "Phục hồi một ảnh",
+              "Denoising, LLIE, JDLLIE, shadow, reflection",
+              "Residual, decomposition, global context, refinement"
+            ],
+            [
+              "Super-resolution hiệu quả",
+              "Efficient SR ×4",
+              "Reparameterization, pruning, hardware-aware execution"
+            ],
+            [
+              "Đánh giá cặp ảnh",
+              "RAIM Professional IQA Track 1",
+              "Pairwise preference, explanation, phân tách mục tiêu"
+            ],
+            [
+              "Fusion nhiều ảnh",
+              "RAIM MEF Track 2",
+              "Alignment, reliability gating, exposure robustness"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Đây là tuyển chọn 8 bài/track, không phải toàn bộ NTIRE 2026. Mỗi ranking phải đọc cùng metric, split và constraint. Không có một luật cấm pretrain chung cho mọi track."
+        ],
+        [
+          "p",
+          "Gợi ý đọc: phần mới efficient SR để hiểu vì sao cấu trúc train và cấu trúc chạy có thể khác; IQA để học tách discriminative decision khỏi explanation; fusion để học khi nào thêm input có ích và khi nào gây ghosting."
+        ]
+      ]
+    },
+    {
+      "tag": "METRIC MAP",
+      "title": "Cùng tên “quality”, mục tiêu có thể khác",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Mục",
+              "Ranking / ràng buộc",
+              "Không suy diễn"
+            ],
+            [
+              "Denoising",
+              "Test PSNR",
+              "Ảnh nhìn mượt hơn chưa chắc tốt hơn"
+            ],
+            [
+              "LLIE/JDLLIE",
+              "Reference và Non-Reference riêng",
+              "Không trộn winner giữa hai kiểu ranking"
+            ],
+            [
+              "Shadow",
+              "Mean rank nhiều metrics",
+              "PSNR cao nhất chưa chắc hạng nhất"
+            ],
+            [
+              "Reflection",
+              "Final subjective score",
+              "Validation PSNR không là test score"
+            ],
+            [
+              "Efficient SR",
+              "PSNR gate, sau đó efficiency score",
+              "Không phải thi tối đa PSNR"
+            ],
+            [
+              "Professional IQA",
+              "Final award phối hợp Phase 2/3",
+              "Lựa chọn đúng không đủ chứng minh lý do đúng"
+            ],
+            [
+              "Multi-exposure fusion",
+              "Kết hợp stage scores từ PSNR/SSIM/LPIPS",
+              "PSNR đứng đầu không luôn dẫn final score"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Các A0-A2 là bài tập đề xuất và chưa được train lại. Đặt một comparison trên cùng dữ liệu và budget trước khi dùng hơn một backbone, thêm teacher hoặc đổi toàn bộ loss."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / GAUSSIAN DENOISING",
+      "title": "Khử nhiễu nhưng giữ chi tiết thật",
+      "meta": "NTIRE 2026 · AWGN σ=50 · PSNR ↑",
+      "io": "Ảnh RGB nhiễu Gaussian → ảnh sạch cùng kích thước. Với ảnh float [0,1], σ=50/255. Report dùng DIV2K và LSDIR; official test gồm 100 + 100 ảnh tương ứng.",
+      "why": "Noise và texture đều chứa thành phần tần số cao. Một bộ lọc mạnh có thể làm ảnh mượt hơn nhưng xóa vân thật; model phải dùng context để phân biệt chúng.",
+      "evidence_table": [
+        [
+          "Setting / metric",
+          "Dẫn đầu",
+          "Đội kế tiếp"
+        ],
+        [
+          "Official test / Table 1",
+          "BuptMM<br/>29.90 dB",
+          "I2WM&JNU<br/>29.89 dB"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "HDU fusion ba model Restormer, HAT, MambaIR; dùng edge-based routing để tận dụng khác biệt giữa vùng biên và vùng mượt. Train thêm Unsplash ngoài DIV2K/LSDIR. [ND §5.3]",
+      "right_label": "Runner-up",
+      "right": "Restormer, nhiều nguồn dữ liệu, train nhiều pha và progressive patch; inference self-ensemble + TLC. [ND §5.6]",
+      "figure": "figures/02_old_denoise_winner.png",
+      "caption": "Hình gốc: ND, Figure 2, PDF tr.7. Hybrid Denoising Unit (HDU) của BuptMM; đây là fusion nhiều model, không phải một block đơn.",
+      "maxh": 158,
+      "lesson": "Chỉ chênh 0.01 dB giữa hai đội dẫn đầu chưa đủ suy ra routing là nguyên nhân thắng: data, train và inference đều khác. Giá trị để luyện là kiểm tra xử lý vùng biên/vùng mượt bằng cùng backbone và budget.",
+      "evidence_note": "ND Table 1, §3, §5.3 và §5.6. Track không giới hạn model size/compute; không phải một challenge thuần scratch.",
+      "lab_title": "Một residual model, rồi thêm local/global",
+      "spec": [
+        [
+          "Batch",
+          "Clean crops [B,3,128,128] hoặc 256²; noisy = clean + σ·ε. Tạo noise mới mỗi batch, giữ noise val cố định."
+        ],
+        [
+          "A0",
+          "Residual U-Net/CNN nhỏ: dự đoán residual rồi cộng input. Train toàn bộ từ đầu bằng MSE."
+        ],
+        [
+          "Optim / metric",
+          "AdamW, LR thử khởi điểm 2e-4, cosine; PSNR từng ảnh rồi lấy mean; profile batch/patch trên GPU thật."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đúng mô hình nhiễu",
+          "Reproduce cách tạo noise trong official add_noise.py, gồm data range và clipping. Dùng clean validation tách theo ảnh trước crop. Không để random noise thay đổi giữa hai lần so A0/A1."
+        ],
+        [
+          "A1 · Context bổ sung cho texture",
+          "Thêm một nhánh low-resolution để lấy context rộng; nhánh full-resolution giữ chi tiết. Fuse feature bằng gate học được, so với cộng/concat ở số tham số và training budget gần nhau."
+        ],
+        [
+          "A2 · Tần số và inference",
+          "Nếu MSE tốt nhưng edge lỗi: thêm một loss Haar/gradient nhỏ được chọn trên validation. Sau đó thử overlapping tiles và D4 TTA; report riêng gain model và gain inference."
+        ]
+      ],
+      "fail": [
+        "σ=50 trên [0,1] là sai thang 255 lần. Không tự clip input nếu scorer tạo noise không clip.",
+        "Tính PSNR từ mean MSE toàn tập khác với mean PSNR từng ảnh. Dùng đúng official reduction.",
+        "TTA phải inverse rotation/flip trước average; tile phải có overlap và chuẩn hóa weight map."
+      ],
+      "budget": "Ưu tiên ôn: rất cao. Denoising là bài phục hồi ảnh sạch để học residual, receptive field và metric trong một buổi. Dùng phần train được phép; không kỳ vọng tái lập winner dùng dữ liệu ngoài.",
+      "note": "Không dùng pretrained VGG/LPIPS làm training loss trong bản scratch nghiêm ngặt. Hàm PSNR trong notebook là bản RGB [0,1], không thay scorer thi."
+    },
+    {
+      "tag": "02 / LOW-LIGHT ENHANCEMENT",
+      "title": "Tăng sáng cần biết toàn cảnh",
+      "meta": "NTIRE 2026 · LLIE / Track 1, Reference ranking",
+      "io": "Denoised Low-light Input (DLI) → ảnh sáng và màu hợp lý. Track 1 có 115.376 patch train từ LSD; 24 ảnh validation; test gồm 26 paired và 60 unpaired ảnh.",
+      "why": "Một crop có thể sáng vừa nhưng toàn cảnh vẫn quá tối hoặc lệch màu. Khi xử lý từng tile độc lập, model còn dễ sinh các mức sáng khác nhau ở biên tile.",
+      "evidence_table": [
+        [
+          "Setting / metric",
+          "Dẫn đầu",
+          "Đội kế tiếp"
+        ],
+        [
+          "Reference score / Table 1",
+          "SYSU-FVL<br/>94.80 (20.71 dB)",
+          "WHU-MVP<br/>87.77 (19.75 dB)"
+        ],
+        [
+          "Non-Reference / khác ranking",
+          "AAIR-ARM<br/>80.83",
+          "SNUCV<br/>73.83"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "SYSU-FVL train ESDNet và DarkIR từ đầu, rồi weighted output fusion 0.66/0.34. Objective gồm Charbonnier và perceptual loss. [NL §3.1, Appendix B]",
+      "right_label": "Runner-up",
+      "right": "WHU-MVP dùng coarse enhancement ở độ phân giải thấp, rồi refinement có cross-resolution mutual attention và alignment. [NL §3.2]",
+      "figure": "figures/02_old_llie_winner.png",
+      "caption": "Hình gốc: NL, Figure 1, PDF tr.16. Hai model của SYSU-FVL được train riêng rồi fusion; không phải hai nhánh dùng chung encoder.",
+      "maxh": 132,
+      "lesson": "Đây là track có ví dụ winner train network từ đầu, nhưng perceptual loss vẫn có thể dùng feature extractor pretrained. Với Olympic cấm weight ngoài, cần thay loss đó và kiểm tra lại thay vì nhận nguyên điểm winner.",
+      "evidence_note": "NL Table 1, §2, §3.1–2, Appendix B. Reference score kết hợp normalized PSNR/SSIM/LPIPS; không xếp chỉ bằng PSNR.",
+      "lab_title": "Tách ánh sáng chung và residual cục bộ",
+      "spec": [
+        [
+          "Batch",
+          "Paired crop input/target cùng geometry; kèm thumbnail toàn ảnh [B,3,64,64] nếu thêm global branch."
+        ],
+        [
+          "A0",
+          "U-Net width nhỏ dự đoán RGB residual; Charbonnier/MSE, không tải weights ngoài."
+        ],
+        [
+          "A1",
+          "Thumbnail encoder → global gain/context → FiLM/gating các feature ở decoder local."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Kiểm soát exposure",
+          "Train paired crops nhưng validate full images. Ghi PSNR và error theo brightness bin; xem cả saturated highlights, vùng tối và hue. Không dùng “trông sáng hơn” làm tiêu chí duy nhất."
+        ],
+        [
+          "A1 · Điều kiện hóa bằng toàn ảnh",
+          "Encode thumbnail toàn ảnh, broadcast global code sang mọi tile. Dùng FiLM hoặc attention giữa local features và vài global tokens; model học một tone chung, rồi sửa chi tiết theo vị trí."
+        ],
+        [
+          "A2 · Progressive patch",
+          "Chỉ tăng patch sau khi model học ổn ở patch nhỏ. Nếu thiếu detail, thêm skip độ phân giải cao; nếu lệch brightness giữa tile, sửa global conditioning/blending trước khi tăng backbone."
+        ]
+      ],
+      "fail": [
+        "Augmentation hình học phải đồng bộ input và target; brightness chỉ sửa input khi cố ý mô phỏng degradation.",
+        "GT low-light có thể lệch alignment; pixel loss lớn ở vùng chuyển động chưa chắc là thiếu capacity.",
+        "Không dùng min-max của leaderboard làm metric local: nó phụ thuộc tập các đội tham gia."
+      ],
+      "budget": "Ưu tiên ôn: cao. Bản một backbone + global code là can thiệp kiến trúc phù hợp để luyện. Full training gốc dùng hàng trăm nghìn iterations, không phải recipe 5 giờ.",
+      "note": "Reference và Non-Reference là hai cách xếp hạng trong mỗi track; không gán AAIR-ARM là runner-up của SYSU-FVL."
+    },
+    {
+      "tag": "03 / JOINT DENOISING + LLIE",
+      "title": "Sáng lên cũng khuếch đại nhiễu",
+      "meta": "NTIRE 2026 · JDLLIE / Track 2, Reference ranking",
+      "io": "Noisy Low-light Input (NLI) → ảnh sạch và đủ sáng. Track 2 giữ sensor noise thật; train có 64.318 patch. DLI và NLI là hai biến thể input, không phải hai tên cho cùng setting.",
+      "why": "Denoise mạnh trước enhancement có thể xóa texture; tăng sáng trước lại phóng đại noise. Cần học cách trao đổi thông tin giữa brightness và chrominance/detail.",
+      "evidence_table": [
+        [
+          "Setting / metric",
+          "Dẫn đầu",
+          "Đội kế tiếp"
+        ],
+        [
+          "Reference score / Table 1",
+          "BAU-Vision / Wave-P<br/>98.70 (20.84 dB)",
+          "MiVideoDLLIE<br/>94.02 (20.75 dB)"
+        ],
+        [
+          "Non-Reference / khác ranking",
+          "DH-XHDL-Team<br/>75.34",
+          "MC2<br/>68.97"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Wave-P: tách intensity/chromatic trong HVI, thay sampling bằng DWT/IWT; global light modulation ở bottleneck và lightweight cross-attention giữa hai luồng. [NL §3.5]",
+      "right_label": "Runner-up",
+      "right": "MiDLLIE: NAFNet nhận distillation từ Restormer denoiser, rồi MoCEIR làm enhancement. Teacher pretrained là điểm phải thay khi luyện scratch. [NL §3.20]",
+      "figure": "figures/02_old_wavelet.png",
+      "caption": "Hình gốc: NL, Figure 4, PDF tr.18. Wave-P của BAU-Vision; LL/LH/HL/HH hỗ trợ giữ thông tin qua các mức resolution.",
+      "maxh": 178,
+      "lesson": "Wavelet không tự biết subband nào là nhiễu. Điểm cần học là giữ chi tiết khi giảm resolution và điều kiện hóa việc khôi phục bằng ánh sáng chung, sau đó kiểm tra lợi ích ở vùng texture/tối.",
+      "evidence_note": "NL Table 1, §3.5, §3.20, Appendix B. Cùng winner Reference không đồng nghĩa winner cảm nhận Non-Reference.",
+      "lab_title": "Cho intensity và detail trao đổi tín hiệu",
+      "spec": [
+        [
+          "Representation",
+          "Input RGB + luminance/brightness feature tự tính; full-resolution skip. Không giả lập HVI bằng HSV rồi gọi cùng model."
+        ],
+        [
+          "A0",
+          "Một U-Net chung → RGB; cùng target và split như A1 để so công bằng."
+        ],
+        [
+          "A1 / A2",
+          "Nhánh global light + local denoise, rồi Haar DWT/IWT ở một scale; loss ảnh sạch + consistency có kiểm soát."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Chọn lỗi mục tiêu",
+          "Baseline end-to-end, không giả định phải tách hai model. Đo noise còn lại trong vùng tối, mất chi tiết và color shift. Dùng cùng paired validation cho mọi thứ tự xử lý."
+        ],
+        [
+          "A1 · Tách theo chức năng",
+          "Một nhánh ước lượng ánh sáng chậm theo không gian, một nhánh giữ detail/noise. Cho light feature điều kiện hóa detail bằng gate; so với cascade denoise → enhance ở cùng tổng tham số."
+        ],
+        [
+          "A2 · Wavelet có kiểm chứng",
+          "Thay một down/up stage bằng Haar DWT/IWT khả nghịch; preserve bốn subbands. Cho low-frequency context điều khiển high-frequency blocks. Đo gradient/texture error thay vì chỉ thêm wavelet loss cho đẹp."
+        ]
+      ],
+      "fail": [
+        "Noise thật không luôn là AWGN độc lập; train chỉ Gaussian có thể bỏ qua sensor pattern.",
+        "DWT cần quy tắc pad cho H,W lẻ và inverse tương ứng; kiểm tra round trip.",
+        "Không dùng pseudo-label teacher đã pretrained ngoài nếu protocol Olympic cấm."
+      ],
+      "budget": "Ưu tiên ôn: rất cao sau denoising. Đây là phần có architecture để học thêm rõ nhất: global/local conditioning, decomposition, wavelet và cross-attention. Chọn một thay đổi mỗi lượt.",
+      "note": "Haar functions trong notebook chỉ là phép biến đổi cơ sở. Chúng không tái lập HVI, Wave-P hoặc MoCEIR."
+    },
+    {
+      "tag": "04 / SHADOW REMOVAL",
+      "title": "Bóng tối hay vật thể vốn màu đen?",
+      "meta": "NTIRE 2026 · WSRD+ · Mean rank của nhiều metrics",
+      "io": "Ảnh RGB có bóng → ảnh không bóng. Challenge cung cấp 1.000 training pairs; 75 validation inputs và 75 test images, với reference phía server. Không mặc định có shadow mask ở inference.",
+      "why": "Một vùng tối có thể là bóng đổ, self-shadow hoặc vật thể màu đen. Chỉ tăng gain cục bộ dễ phá màu chất liệu và tạo halo ở biên shadow.",
+      "evidence_table": [
+        [
+          "Setting / metric",
+          "Dẫn đầu",
+          "Đội kế tiếp"
+        ],
+        [
+          "Official final / Table 1",
+          "AIT TUM / rank 1<br/>26.680 dB; LPIPS .0578",
+          "RAS / rank 2<br/>26.137 dB; LPIPS .0708"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "AIT TUM dùng ba stage OmniSR với tham số riêng, depth và DINOv2 semantics; có intermediate/contraction losses để refinement tiến bộ theo stage. [NS §5.1]",
+      "right_label": "Runner-up",
+      "right": "RAS dùng Stable Diffusion, ControlNet và cross-latent VAE decoder; giữ diffusion backbone frozen, học điều khiển và bảo toàn texture. [NS §5.2]",
+      "figure": "figures/02_old_shadow_winner.png",
+      "caption": "Hình gốc: NS, Figure 2, PDF tr.5. Ba stage của winner AIT TUM, có depth và semantic features từ model ngoài.",
+      "maxh": 175,
+      "lesson": "Ý tưởng có thể chuyển là iterative refinement và supervision trung gian. Chuyển sang scratch đòi một nguồn tín hiệu thay thế cho depth/DINO; không chỉ xóa hai encoder rồi kỳ vọng giữ nguyên khả năng phân biệt vật liệu.",
+      "evidence_note": "NS Table 1, §2–5. Ranking tổng hợp PSNR/SSIM/LPIPS/FID; có xét complexity để phân biệt gần nhau. “No extra data” không chứng minh không pretrained.",
+      "lab_title": "Sửa từng bước và giữ vùng đã đúng",
+      "spec": [
+        [
+          "A0",
+          "Residual U-Net nhận RGB; mask chỉ dùng nếu dataset có nhãn hoặc có quy trình tạo pseudo-mask từ train pair."
+        ],
+        [
+          "A1",
+          "Hai stages nhỏ: y1=f1(x), y2=y1+f2(x,y1); đầu ra cuối không cần mask GT."
+        ],
+        [
+          "Loss",
+          "Reconstruction + deep supervision; nếu có mask tin cậy, thêm identity loss ngoài shadow và boundary loss mềm."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Phân vùng lỗi",
+          "Tách dark-material và actual-shadow examples bằng kiểm tra thủ công trên validation. Nếu có aligned pairs, suy ra soft difference map để chẩn đoán; nó không tự động là shadow ground truth."
+        ],
+        [
+          "A1 · Refinement hữu ích",
+          "Stage đầu sửa illumination chính, stage sau nhận cả input gốc và output đầu để khôi phục detail. Deep supervision từng stage; dừng ở hai stage nếu stage tiếp chỉ tăng cost mà không sửa lỗi."
+        ],
+        [
+          "A2 · Bảo toàn vùng sáng",
+          "Thêm identity constraint trên non-shadow đáng tin và ưu tiên vùng biên bị halo. Nếu dùng contraction loss, chặn một vài ảnh misaligned chi phối toàn bộ mục tiêu; theo dõi per-stage error trên holdout."
+        ]
+      ],
+      "fail": [
+        "Không feed mask suy từ target vào model lúc test.",
+        "Black object bị làm sáng là lỗi semantics, không giải quyết chỉ bằng tăng loss weight vùng tối.",
+        "Học từ pairs lệch geometry gây ghosting; audit alignment trước khi thêm stage."
+      ],
+      "budget": "Ưu tiên ôn: khá/cao. Dùng để học refinement có cấu trúc. Winner và runner-up phụ thuộc pretrained; ưu tiên phần thiết kế chuyển được, rồi đo lại từ đầu.",
+      "note": "Deep supervision của bản scratch không gồm LPIPS/VGG pretrained. Official evaluation có thể dùng metric model cố định phía organizer."
+    },
+    {
+      "tag": "05 / REFLECTION REMOVAL",
+      "title": "Hai lớp ảnh trộn vào một quan sát",
+      "meta": "NTIRE 2026 · OpenRR-5k · Subjective final ranking",
+      "io": "Ảnh qua kính có reflection → transmission image cần giữ. OpenRR-5k có khoảng 5.000 training pairs; objective metrics tính trên validation, final ranking dựa subjective score ở test.",
+      "why": "Từ một ảnh, không thể luôn biết đường biên thuộc vật phía sau kính hay reflection. Cần context rộng để tách layer, rồi phục hồi texture đã bị ảnh hưởng.",
+      "evidence_table": [
+        [
+          "Setting / metric",
+          "Dẫn đầu",
+          "Đội kế tiếp"
+        ],
+        [
+          "Final test / subjective",
+          "RRay / rank 1<br/>4.45",
+          "Xreflect Master / rank 2<br/>4.31"
+        ],
+        [
+          "Validation / PSNR khác split",
+          "RRay<br/>36.1688 dB",
+          "Xreflect Master<br/>36.0496 dB"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "RdNafNet: RDNet loại reflection trước, NAFNet refinement sau; bổ sung real/synthetic data, train MSE/gradient/perceptual rồi adversarial. [NR §4.1]",
+      "right_label": "Runner-up",
+      "right": "RDNet-XL mở rộng FocalNet, train progressive patches và diffusion-based distillation trên hard cases. [NR §4.2]",
+      "figure": "figures/02_old_reflection_winner.png",
+      "caption": "Hình gốc: NR, Figure 6, PDF tr.7. Pipeline RdNafNet của RRay; transmission trung gian được chuyển sang refinement.",
+      "maxh": 130,
+      "lesson": "Khác biệt giữa remove và refine có lý do: một model mạnh tay xóa reflection dễ mất texture của transmission. Có thể thử hai stage nhỏ thay vì tăng depth của một model, nhưng phải đo cùng budget.",
+      "evidence_note": "NR Table 2, §2.2–2.4, §4.1–2. Award tiers: Xreflect Master và AIIALab cùng nhận 2nd Prize; bảng numeric vẫn xếp score 4.31 và 4.23.",
+      "lab_title": "Tách layer, rồi bù chi tiết còn thiếu",
+      "spec": [
+        [
+          "A0",
+          "Input RGB → U-Net/NAF-style model nhỏ → transmission estimate T̂. Loss L1/MSE + gradient."
+        ],
+        [
+          "A1",
+          "Hai stage nhỏ có skip từ input gốc; mỗi stage có reconstruction supervision nếu target hợp lệ."
+        ],
+        [
+          "Synthetic",
+          "Chỉ dùng train T và train R; mô phỏng alpha spatial, blur/ghosting. Cùng scene không được lọt sang validation."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Hiểu target đang tối ưu",
+          "Inspect input/target để biết target có do AI edit rồi chỉnh tay không. Ở OpenRR-5k, quy trình này là một phần tạo GT. Model học sự phù hợp với target, chưa chứng minh phân tách vật lý hoàn hảo."
+        ],
+        [
+          "A1 · Separate removal và refinement",
+          "Thêm stage thứ hai nhận T̂ cùng input gốc. Nhánh skip giúp recover texture; supervision từng stage ngăn stage đầu làm hỏng quá nhiều rồi trông chờ stage sau cứu lại."
+        ],
+        [
+          "A2 · Synthetic gần lỗi thật",
+          "Từ train-only pairs, tạo reflection có blur, local mixing và ghosting; so tỉ lệ real/synthetic. Nếu artifact synthetic dễ phân biệt, model chỉ học detector cho mẫu giả; validation thật quyết định."
+        ]
+      ],
+      "fail": [
+        "Final subjective test score không tương đương validation PSNR; không gọi 36.17 dB là test score.",
+        "Clipping và alpha blend đơn giản có thể tạo shortcut saturation không giống reflection thật.",
+        "Không train adversarial trước khi baseline fidelity tốt; GAN loss có thể tạo texture không có thật."
+      ],
+      "budget": "Ưu tiên ôn: cao nếu muốn bài mới ngoài classification/segmentation. Tránh diffusion teacher trong bản scratch; đầu tư vào decomposition, receptive field, data realism và refinement.",
+      "note": "Bảng metric và award tier được ghi riêng để không gọi sai runner-up. Source hình và số: report NR, không phải paper baseline RDNet."
+    },
+    {
+      "tag": "06 / EFFICIENT SUPER-RESOLUTION",
+      "title": "Ít phép tính chưa chắc chạy nhanh",
+      "meta": "NTIRE 2026 · Efficient SR ×4 · Main track",
+      "io": "Ảnh LR → HR ×4. Model phải đạt ngưỡng PSNR trên validation và test rồi mới xếp hiệu quả chạy. Main score kết hợp runtime, FLOPs và parameters; runtime có trọng số 0.8. [NE]",
+      "why": "Các tensor nhỏ có thể bị giới hạn bởi memory traffic và kernel launch. Cắt FLOPs nhưng tăng số lần đọc/ghi feature có thể làm latency tệ hơn.",
+      "evidence_table": [
+        [
+          "Table 1 / main track",
+          "XiaomiMM",
+          "BOE AIoT"
+        ],
+        [
+          "Overall score ↓ / rank",
+          "4.43 / 1",
+          "5.95 / 2"
+        ],
+        [
+          "Average runtime / model size",
+          "5.256 ms / 0.139 M",
+          "6.724 ms / 0.142 M"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "SPANV2: learned 1×1 attention, fused CUDA operator và near-pixel upsampling branch. Tách low-frequency identity prior khỏi deep residual processing. [NE §4.1]",
+      "right_label": "Runner-up",
+      "right": "Prune tail channels của SPANF từ 32 xuống 20; distillation phục hồi chất lượng để qua PSNR gate. Không đổi mọi block cùng lúc. [NE §4.2]",
+      "figure": "figures/02_efficient.png",
+      "caption": "Hình gốc: [NE], Figure 1, PDF tr.8. SPANV2 và SPABV2; đây là hệ thống có cả architecture và kernel optimization.",
+      "maxh": 180,
+      "lesson": "Mục tiêu luyện không nhất thiết là deployment: điều đáng học là tách model function, training parameterization và execution graph. Ba thứ có thể được cải thiện độc lập.",
+      "evidence_note": "Report benchmark trên RTX A6000, PyTorch 2.5.1+cu124. PSNR gate: 26.90 dB valid / 26.99 dB test. Số runtime không dùng như lời hứa trên Kaggle GPU. [NE]",
+      "lab_title": "Ablate function trước, execution sau",
+      "spec": [
+        [
+          "A0",
+          "CNN residual SR nhỏ + PixelShuffle; paired LR/HR; L1/MSE và đúng Y/RGB scorer."
+        ],
+        [
+          "A1",
+          "Một block multi-branch tuyến tính tương thích → deploy convolution; verify numerical equivalence."
+        ],
+        [
+          "A2",
+          "Prune một bottleneck hoặc profile memory/kernel; giữ quality gate và ảnh eval."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Hai trục quality và cost",
+          "Đo PSNR cùng params/FLOPs/latency. Warm up, synchronize CUDA, giữ batch/image size/dtype. Điểm thấp ở quality gate khiến mọi tối ưu tốc độ chưa có ý nghĩa."
+        ],
+        [
+          "A1 · Reparameterization đúng điều kiện",
+          "Train các nhánh convolution/identity có cùng output geometry; fold BN ở eval nếu có, pad kernel rồi cộng. Không gộp qua ReLU/gating như thể chúng tuyến tính."
+        ],
+        [
+          "A2 · Đo nút nghẽn",
+          "So một thay đổi channel width với một thay đổi execution graph. Nếu FLOPs giảm mà latency tăng, xem memory layout/kernel launch trước khi kết luận kiến trúc kém."
+        ]
+      ],
+      "fail": [
+        "Không đồng nhất structural reparameterization với fused CUDA kernel; chúng giải quyết hai lớp khác nhau.",
+        "Không benchmark có data transfer ở một model và bỏ transfer ở model còn lại.",
+        "Teacher distillation có thể giúp đạt gate nhưng làm tăng chi phí training; log đầy đủ."
+      ],
+      "budget": "Ưu tiên ôn: chọn lọc. Lấy reparameterization và residual/decomposition làm bài tập; không cần viết CUDA để học được ý tưởng. Đừng để constraint deployment lấn mục tiêu giải bài Olympic.",
+      "note": "Không trích hạng runtime riêng thành hạng main track; score và hardware phải đi cùng nhau."
+    },
+    {
+      "tag": "07 / PROFESSIONAL PAIRWISE IQA",
+      "title": "Chọn đúng ảnh và nói đúng lý do",
+      "meta": "RAIM Track 1 · Final Award Ranking, không chỉ Phase 3",
+      "io": "Hai ảnh chất lượng cao gần nhau → lựa chọn A/B và rationale chuyên môn. Các yếu tố như texture, noise và artifacts có thể xung đột; một scalar score không giải thích được trade-off.",
+      "why": "Model có thể nói lý do trôi chảy nhưng chọn sai, hoặc chọn đúng nhờ cue mà lý do không bám ảnh. Cần đo hai output thay vì coi văn bản dài là reasoning tốt.",
+      "evidence_table": [
+        [
+          "Verified final / Table 1 [NP]",
+          "IH-VQA / iDiff",
+          "VCIP Pi Group"
+        ],
+        [
+          "Final Award Score / rank",
+          "0.7305 / 1",
+          "0.7253 / 2"
+        ],
+        [
+          "Phase 3 score (khác ordering)",
+          "0.7667",
+          "0.7679"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "iDiff tách Answer Model cho preference và Thinking Model cho rationale; dùng global/local views, content-aware branching và answer-aware instruction design. [NI]",
+      "right_label": "Runner-up",
+      "right": "Planner–Executor–Summarizer phối hợp dimension-specific IQA tools; SFT+GRPO huấn luyện tools và core agent theo mục tiêu riêng. [NA]",
+      "figure": "figures/02_idiff.png",
+      "caption": "Hình gốc: [NI], Figure 1, PDF tr.2. Hai nhánh độc lập phối hợp; không phải chỉ gắn hai heads vào một encoder chung.",
+      "maxh": 185,
+      "lesson": "Câu hỏi joint hay tách phải theo lỗi và chi phí: preference cần đối chiếu có cấu trúc, rationale cần evidence có thể diễn đạt. Chia nhiệm vụ rõ có thể giúp kiểm tra lỗi và tránh mục tiêu text chi phối decision.",
+      "evidence_note": "Final award là 0.5×Phase 2 + 0.5×Phase 3 theo report. VCIP dẫn Phase 3 nhưng IH-VQA dẫn award chung. Không gọi Phase 3 winner thành overall winner. [NP]",
+      "lab_title": "Một encoder chung có đủ không?",
+      "spec": [
+        [
+          "Data",
+          "Image pairs, preference labels, optional rationale/attributes; group theo scene và variants của cùng ảnh."
+        ],
+        [
+          "A0",
+          "Siamese encoder → pair feature/difference → binary preference; CE hoặc pairwise logistic."
+        ],
+        [
+          "A1",
+          "Thêm attribute heads/crops để định vị evidence; rationale là output riêng nếu có dữ liệu/decoder."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Kiểm tra symmetry",
+          "Đổi thứ tự A/B phải đổi preference đúng hướng. So global-only với local detail crops; giữ pair source ở cùng split để không học content leakage."
+        ],
+        [
+          "A1 · Tách objective",
+          "So shared encoder + hai heads với decision model rồi rationale conditioner. Ghi preference accuracy và evidence agreement riêng; không lấy một metric text làm mục tiêu duy nhất."
+        ],
+        [
+          "A2 · Can thiệp evidence",
+          "Blur/crop vùng được rationale nêu và xem decision có đổi hợp lý không. Nếu lời giải thích nói face noise mà output vẫn phụ thuộc background, cần xem lại grounding."
+        ]
+      ],
+      "fail": [
+        "Answer-aware rationale có thể hợp lý hóa một answer sai; cần đánh giá conditioned và end-to-end riêng.",
+        "LLM-as-a-judge không là bằng chứng nhân quả về feature model dùng.",
+        "Không dùng explanation label hoặc winner answer GT ở inference."
+      ],
+      "budget": "Ưu tiên học ý tưởng: cao. Bản pairwise classifier + attribute heads nhỏ phù hợp một buổi; nguyên hệ MLLM/GRPO của các đội dẫn đầu là phạm vi lớn hơn.",
+      "note": "Rationale được review để hiểu design, không đề nghị train lại nhiều MLLM trong 5 giờ."
+    },
+    {
+      "tag": "08 / MULTI-EXPOSURE FUSION",
+      "title": "Thêm frame có thể thêm ghosting",
+      "meta": "RAIM Track 2 · Dynamic scenes · Verified two-stage final score",
+      "io": "Exposure bracket → ảnh fusion display-ready. Data gồm 100 train sequences, mỗi sequence 7 exposure levels; test 100 sequences với 5 levels. Scene motion và handheld jitter làm các frame lệch nhau. [NF]",
+      "why": "Frame sáng giúp vùng tối nhưng có thể clip highlights; frame tối giữ highlights nhưng nhiễu. Nếu alignment hoặc reliability sai, fusion tạo double edges và texture giả.",
+      "evidence_table": [
+        [
+          "Table 1 / verified final",
+          "WHU-VIP",
+          "SHL"
+        ],
+        [
+          "Final score ↑",
+          "58.889",
+          "58.034"
+        ],
+        [
+          "Test stage 2 PSNR / LPIPS",
+          "27.556 / .080",
+          "28.825 / .101"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "AFUNet dùng ba frames 0/±2 EV; SFT và data-consistency reliability gating, curriculum từ alignment đến dynamic/perceptual robustness. [NF §4.1]",
+      "right_label": "Runner-up",
+      "right": "Global thumbnail guidance + Neighboring Pixel Relationships loss; train các restoration backbones từ đầu và fuse predictions. [NF §4.2]",
+      "figure": "figures/02_fusion.png",
+      "caption": "Hình gốc: [NF], Figure 2, PDF tr.3. AFUNet với Spatial Feature Transform và Data Consistency Module with Reliability Gating.",
+      "maxh": 180,
+      "lesson": "Winner không dùng tất cả available frames. Số input hữu ích phụ thuộc information bổ sung sau alignment, không chỉ số ảnh được concat. Global context và reliability giải quyết hai loại lỗi khác nhau.",
+      "evidence_note": "Đây là sRGB multi-exposure fusion, không mặc định là linear radiometric HDR reconstruction. Bảng final dùng validated scores của hai test stages. [NF]",
+      "lab_title": "Đo alignment và confidence riêng",
+      "spec": [
+        [
+          "Batch",
+          "Exposure frames cùng sequence + reference fusion target; random spatial transforms đồng bộ mọi frame."
+        ],
+        [
+          "A0",
+          "Reference-only rồi concat fusion; cùng decoder để đo gain từ exposures."
+        ],
+        [
+          "A1",
+          "Warp/align auxiliary features về reference; gate theo saturation, difference và learned confidence."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Biết frame nào giúp vùng nào",
+          "So reference-only, ba frames và năm frames. Đo errors theo saturated/dark/moving regions; một PSNR tổng có thể che ghosting ở object nhỏ."
+        ],
+        [
+          "A1 · Reliability trước attention lớn",
+          "Tạo gate feature-conditioned cho mỗi exposure sau alignment; mask/gate phải dự đoán từ input. Thử misalignment chủ động để xem model bỏ auxiliary frame khi nào."
+        ],
+        [
+          "A2 · Global consistency",
+          "Cho cùng global context vào tiles hoặc decoder. So gate-only với gate+global guidance để tách giảm ghosting khỏi giảm tone inconsistency."
+        ]
+      ],
+      "fail": [
+        "Không apply crop hoặc brightness transform độc lập làm hỏng correspondence/target giữa frames.",
+        "Train 7-frame concat cứng có thể không chạy khi test chỉ có 5 frames.",
+        "Fusion target là reference cần đọc rõ; không tự đổi thành brightest frame."
+      ],
+      "budget": "Ưu tiên ôn: cao nếu muốn học multi-input fusion. Bắt đầu reference-only + một gate, rồi thêm alignment; không đổi cùng lúc exposure count, backbone và scorer.",
+      "note": "PSNR stage 2 của SHL cao hơn không đồng nghĩa final score dẫn đầu vì metric còn xét perceptual fidelity."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "ARCHITECTURE CLINIC / REPARAMETERIZATION",
+      "title": "Ba lớp tối ưu khác nhau",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Lớp quyết định",
+              "Ví dụ",
+              "Cần kiểm chứng"
+            ],
+            [
+              "Function / representation",
+              "Thêm global/near-pixel residual path",
+              "Output quality và lỗi mục tiêu"
+            ],
+            [
+              "Training parameterization",
+              "Nhiều nhánh conv/identity → một conv khi deploy",
+              "Forward numerical equivalence ở eval"
+            ],
+            [
+              "Execution",
+              "Fuse conv/add/multiply trong một kernel",
+              "Cùng function, latency/memory traffic thực"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Với các nhánh tuyến tính cùng stride/padding, có thể pad kernel 1×1 vào tâm kernel 3×3, biểu diễn identity bằng delta kernel rồi cộng weights/bias. Nếu có BatchNorm, dùng running mean/variance để fold ở eval; không fold bằng batch statistics đang train."
+        ],
+        [
+          "p",
+          "Nếu nhánh chứa activation, input-dependent gating hoặc attention, tổng không còn tương đương một convolution tĩnh theo cách trên. Kernel fusion vẫn có thể thực hiện cả chuỗi thao tác nhưng không biến nonlinear function thành conv tuyến tính."
+        ],
+        [
+          "box",
+          "Một ablation hữu ích: kiểm tra max absolute error của train-form eval và deploy-form, rồi benchmark cùng dtype/image size. Không dùng FLOPs một mình để kết luận speedup."
+        ]
+      ]
+    },
+    {
+      "tag": "ARCHITECTURE CLINIC / IQA",
+      "title": "Đội nhì tổ chức evidence như công cụ",
+      "items": [
+        [
+          "fig",
+          "figures/02_iqa_runner.png",
+          "Hình gốc: [NA], Figure 3, PDF tr.5. Planner–Executor–Summarizer và dimension-specific tool evidence.",
+          190
+        ],
+        [
+          "p",
+          "Có thể rút thành một bài nhỏ: attribute heads dự đoán local quality, một controller chọn vùng/thuộc tính cần đọc, rồi decision head tổng hợp. Lợi ích phải đến từ evidence bổ sung, không chỉ nhiều lần gọi cùng model."
+        ],
+        [
+          "table",
+          [
+            [
+              "Ablation",
+              "Câu hỏi"
+            ],
+            [
+              "Same backbone, nhiều crops",
+              "Gain có chỉ do nhìn nhiều pixels hơn?"
+            ],
+            [
+              "Shuffle tool labels/evidence",
+              "Controller có dùng đúng semantic output?"
+            ],
+            [
+              "Oracle attribute vs predicted attribute",
+              "Bottleneck ở perception hay aggregation?"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Các công cụ và output explanation là dữ liệu được model xử lý, không phải bảo đảm tính đúng. Một pipeline có nhiều thành phần vẫn phải đánh giá end-to-end."
+        ]
+      ]
+    },
+    {
+      "tag": "DATA & PROTOCOL",
+      "title": "Chọn release và scorer trước khi code",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Task / source",
+              "Điểm bắt đầu",
+              "Lưu ý"
+            ],
+            [
+              "Restoration 5 mục",
+              "Các report ND/NL/NS/NR",
+              "Giữ dataset/version và reference/non-reference setting"
+            ],
+            [
+              "Efficient SR",
+              "https://github.com/Amazingren/NTIRE2026_ESR",
+              "SPAN baseline, quality gate, hardware/timing code"
+            ],
+            [
+              "Professional IQA",
+              "https://github.com/narthchin/RAIM-PIQA",
+              "Preference + rationale, phases và evidence format"
+            ],
+            [
+              "Multi-exposure",
+              "https://github.com/qulishen/RAIM-HDR",
+              "Sequence-level split, train/test exposure count"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Không xác nhận đã train hoặc tải mọi archive. Low-light LSD có gói patch lớn; ưu tiên release đủ cho một bài luyện có holdout. Tài nguyên train-only và fixed eval networks cần ghi riêng khi áp dụng luật Olympic."
+        ],
+        [
+          "box",
+          "Thứ tự ôn đề xuất: denoising → JDLLIE → exposure fusion → reflection → pairwise IQA. Efficient SR là nhánh để hiểu parameterization/runtime, không bắt buộc đưa deployment vào mọi bài."
+        ]
+      ]
+    }
+  ]
+}

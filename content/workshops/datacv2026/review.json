@@ -1,0 +1,500 @@
+{
+  "order": 8,
+  "name": "DataCV 2026",
+  "short": "DataCV 2026",
+  "cover": "DataCV",
+  "year": "2026",
+  "subtitle": "Ảo giác, counterfactuals.<br/>Và dữ liệu đáng để học.",
+  "color": "#9B4259",
+  "filename": "08_DataCV_2026_Review_VI.pdf",
+  "stats": [
+    "2 actual challenge tasks",
+    "2 data-centric studies",
+    "Grounding / selection / SSL"
+  ],
+  "sources": {
+    "C0": [
+      "Official challenge rules and data access",
+      "https://sites.google.com/view/datacv-2026-cvpr/challenge"
+    ],
+    "C1": [
+      "Final code-review results and rankings",
+      "https://github.com/zlsbksdxl/datacv2026_Code_From_Top_Teams"
+    ],
+    "C2": [
+      "Task I winner: Seeing the Evidence, Missing the Answer",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Wang_Seeing_the_Evidence_Missing_the_Answer_Tool-Guided_Vision-Language_Models_on_CVPRW_2026_paper.pdf"
+    ],
+    "C3": [
+      "Task I runner-up: qualitative routing prompt and API code",
+      "https://github.com/sifan077/DataCV2026-task1/blob/main/main.py"
+    ],
+    "C4": [
+      "Task II winner: Edit, Crop, and Prompt",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Bao_Edit_Crop_and_Prompt_Training-Free_Visual_Question_Answering_via_Preprocessing_CVPRW_2026_paper.pdf"
+    ],
+    "C5": [
+      "Task II runner-up: pipeline and solver implementation",
+      "https://github.com/liangc001/DataCV2026-Task2-yangfanqihang"
+    ],
+    "C6": [
+      "VIA-Bench: Seeing Is Believing?",
+      "https://arxiv.org/pdf/2602.01816"
+    ],
+    "C7": [
+      "Which Frames Matter? SHIFT frame selection",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Avena_Which_Frames_Matter_Frame_Selection_for_Training_Object_Detectors_on_CVPRW_2026_paper.pdf"
+    ],
+    "C8": [
+      "Gen-SIS: generative self-augmentation",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Belagali_Gen-SIS_Generative_Self-augmentation_Improves_Self-supervised_Learning_CVPRW_2026_paper.pdf"
+    ],
+    "C9": [
+      "Task I official starter and data",
+      "https://github.com/marvinli00/cvpr2026-VI-Probe-Competition"
+    ],
+    "C10": [
+      "Task II official starter and data",
+      "https://github.com/WenjinHou/DataCV-2026-Challenge-CVPR-Task-II-Competition"
+    ],
+    "C11": [
+      "Task I winner reproduction code",
+      "https://github.com/Davidxswang/cvpr_2026_datacv_submission"
+    ],
+    "C12": [
+      "Task II winner reproduction code",
+      "https://github.com/Jingwei-Bao/Edit-Crop-and-Prompt-Engineering"
+    ],
+    "C13": [
+      "Published preprocessing method; not used as official winning-rank evidence",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Zha_Illusion-Aware_Visual_Preprocessing_and_Anti-Illusion_Prompting_for_Classic_Illusion_Understanding_CVPRW_2026_paper.pdf"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI & RANK ĐÃ KIỂM",
+      "title": "Inference-only không có nghĩa train scratch",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Task",
+              "Output",
+              "Final rank sau code review [C1]"
+            ],
+            [
+              "I · Classic illusions",
+              "Yes/No",
+              "1 snowpine007; 2 sifan077; 3 yiming_zhang"
+            ],
+            [
+              "II · Real-world illusions/anomalies",
+              "A/B/C/D",
+              "1 hugh-bao; 2 yangfanqihang; 3 snowpine007; 4 ziplab"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Cả hai cấm training/finetuning. Task I còn cấm deterministic measurement-based answer pipelines; basic presentation adjustment khác với dùng ruler/pixel statistics để quyết định đáp án. Task II cho phép strategies rộng hơn theo rules riêng. [C0]"
+        ],
+        [
+          "p",
+          "Rank lấy từ final reviewed list, không từ self-claimed paper title hay raw leaderboard trước kiểm code. Review chưa chạy API để tái lập điểm, và không biến một published paper thành winner nếu thiếu xác nhận."
+        ],
+        [
+          "box",
+          "Mức phù hợp Olympic: học counterfactual validation và visual grounding rất có ích; original API solutions không phù hợp kỳ thi cấm pretrained checkpoints. Hai nghiên cứu data-centric cuối giúp chuyển bài học sang train models nhỏ."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / CLASSIC ILLUSION UNDERSTANDING",
+      "title": "Nhận ra template nhưng bỏ qua ảnh đã đổi",
+      "meta": "VI-Probe-style binary VQA · Frozen VLM · Inference-only",
+      "io": "Ảnh optical illusion + Yes/No question → binary answer. Có images được counterfactually chỉnh để phá illusion, nên nhớ “loại này thường như thế” không đủ. [C0] [C2]",
+      "why": "Một model có thể biết tên illusion và câu trả lời kinh điển nhưng vẫn sai khi stimulus thay đổi. Cần matched positive/negative controls để kiểm evidence sensitivity.",
+      "evidence_table": [
+        [
+          "Official final review [C1]",
+          "snowpine007",
+          "sifan077"
+        ],
+        [
+          "Rank / status",
+          "1 / Passed",
+          "2 / Passed"
+        ],
+        [
+          "Method evidence",
+          "Paper + runnable repo",
+          "main.py prompt/routing"
+        ],
+        [
+          "Exact final accuracy",
+          "Không suy từ rank",
+          "Không có verified score trong source dùng"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Gemini Flash-family agent + prompt routing, generic crop/compare/draw visual aids. Mỗi tool tạo image resource mới, immutable registry giữ lineage để agent quay lại evidence cũ. [C2] [C11]",
+      "right_label": "Runner-up",
+      "right": "GPT-5.2 API code, qualitative scene decomposition và counterargument; routes riêng cho color/alignment. Explicit no-measurement prompt và conservative no khi evidence yếu. [C3]",
+      "figure": "figures/08_task1winner.png",
+      "caption": "Hình gốc [C2], Figure 1, PDF tr.3: routing, immutable image registry và bounded tool loop.",
+      "maxh": 155,
+      "lesson": "Tách perception, evidence representation và decision. Tool vẽ đúng reference vẫn không bảo đảm VLM suy luận đúng binary relation từ hình vừa tạo.",
+      "evidence_note": "Danh sách Passed là kết luận organizer tại nguồn [C1]. Không suy mọi tool trong paper hợp lệ cho cả hai tasks: Task I có restrictions riêng và không cho answer-determining measurements.",
+      "lab_title": "Scratch adaptation là một bài mới có nhãn",
+      "spec": [
+        [
+          "Data",
+          "Procedural illusion/control pairs; split theo template family và rendering parameters."
+        ],
+        [
+          "A0",
+          "Small image CNN + question embedding + binary CE."
+        ],
+        [
+          "A1/A2",
+          "Relation/cross-attention head; counterfactual consistency hoặc paired objectives."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Positive và negative cùng template",
+          "Giữ nuisance như màu nền/style gần nhau giữa hai nhãn. Report balanced accuracy và per-template accuracy để tránh always-yes shortcut."
+        ],
+        [
+          "A1 · Kiểm visual dependence",
+          "Giữ question, đổi ảnh sang paired control; prediction phải đổi khi relation đổi. Shuffle images hoặc text-only baseline để đo shortcut."
+        ],
+        [
+          "A2 · Generalize geometry",
+          "Hold out orientations, spacing và novel combinations. Đừng cho cùng generated seed/template parameters vào cả train và test chỉ khác compression."
+        ]
+      ],
+      "fail": [
+        "Bản scratch có training nên không phải legal original challenge submission.",
+        "Prompt conservative no có thể chỉ đổi label bias, cần per-class recall.",
+        "Crop/normalization có thể xóa chính context tạo illusion."
+      ],
+      "budget": "Ưu tiên cao về formulation và counterfactual validation; original API agent ưu tiên thấp cho scratch Olympic.",
+      "note": "Các labs là đề tự tạo theo ý tưởng, không tuyên bố thay thế dataset/metric chính thức."
+    },
+    {
+      "tag": "02 / REAL-WORLD ILLUSIONS & ANOMALIES",
+      "title": "Có crop đúng vẫn có thể kết luận sai",
+      "meta": "VIA-Bench-derived MCQ · 6 categories · 755 competition questions",
+      "io": "Image + question + bốn options → một lựa chọn. Categories: visual anomaly, color, motion, Gestalt, geometric/spatial và visual illusion. [C6] [C10]",
+      "why": "Global image resize làm mất chi tiết; crop có thể phục hồi nhưng phá holistic arrangement. Generative cleaning có thể xóa một anomaly thật cùng background.",
+      "evidence_table": [
+        [
+          "Reviewed rank [C1]",
+          "hugh-bao",
+          "yangfanqihang"
+        ],
+        [
+          "Final rank / status",
+          "1 / Passed",
+          "2 / Passed"
+        ],
+        [
+          "Method",
+          "Edit/crop/prompt/hints",
+          "Category/task-specific solvers"
+        ],
+        [
+          "Author paper accuracy [C4]",
+          "85.70% on 755 questions",
+          "Không suy score chưa nêu"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Gemini Pro locates regions, native-resolution crops + original cho QA; anomaly branch dùng Gemini image editor; motion/color có direct prompts; 86 samples có human-crafted observation hints. [C4] [C12]",
+      "right_label": "Runner-up",
+      "right": "GPT-5.2 API-oriented pipeline có template/category router, specialized count/color/Gestalt/numeric routes và guarded fallbacks. Code runtime khác packaging script mặc định dùng archived output. [C5]",
+      "figure": "figures/08_task2winner.png",
+      "caption": "Hình gốc [C4], Figure 1, PDF tr.3: bốn strategies, gồm human hints; không là một universal fully automatic model.",
+      "maxh": 150,
+      "lesson": "Winner combines automation và sample-specific human work. Không lấy final score làm evidence rằng generic image editing tự giải quyết ảo giác.",
+      "evidence_note": "85.70% là paper-reported result, rank là organizer-reviewed result. API models/versions và preprocessing artifacts ảnh hưởng rerun; temperature 0 không bảo đảm bitwise deterministic.",
+      "lab_title": "Global + local phải giữ evidence của cùng ảnh",
+      "spec": [
+        [
+          "A0",
+          "CNN image features + small text encoder + 4-choice scoring CE."
+        ],
+        [
+          "A1",
+          "Original view và candidate region crops; shared encoder + cross-attention fusion."
+        ],
+        [
+          "A2",
+          "Task routing/count/object-relation heads nếu train labels hỗ trợ."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Option permutation",
+          "Shuffle A/B/C/D và remap labels; đo consistency để phát hiện answer-position shortcut. Giữ same-image related questions trong cùng split."
+        ],
+        [
+          "A1 · Crop audit",
+          "Log box coverage và minimum native detail. Compare original-only, crop-only và combined; Gestalt tasks có thể cần global context hơn detail."
+        ],
+        [
+          "A2 · Không thay evidence bằng giả ảnh",
+          "Nếu dùng generative edit, giữ original để đối chiếu và kiểm số lượng/shape vật thể còn nguyên. Report automatic pipeline riêng human-assisted variants."
+        ]
+      ],
+      "fail": [
+        "Image editor có thể chuẩn hóa extra fingers thành bàn tay bình thường.",
+        "Motion câu hỏi về perceptual effect khác physical animation; đọc question semantics.",
+        "Packaging cached predictions không là tái chạy inference và không đo reproducibility."
+      ],
+      "budget": "Ưu tiên khá cao để học fusion/grounding. Original solution cần large API models; lab scratch là proposal chưa train.",
+      "note": "Không suy all per-sample hints chuyển được sang test set mới mà không thêm human effort."
+    },
+    {
+      "tag": "03 / WHICH FRAMES MATTER?",
+      "title": "Ít frame hơn, nhiều thông tin hơn",
+      "meta": "SHIFT · Data selection for driving-video object detection · Research benchmark",
+      "io": "Unlabeled densely sampled driving videos + annotation budget K → subset frames đáng annotate → train detector. Output đầu là selection indices, không phải predicted boxes. [C7]",
+      "why": "Adjacent frames gần trùng làm phí labels và overweight common scenes. Uniform time sampling vẫn có thể chọn nhiều frames cùng visual content khi xe đứng yên.",
+      "evidence_table": [
+        [
+          "AVADiP benchmark / Table 2 [C7]",
+          "UFS",
+          "SHIFT"
+        ],
+        [
+          "3.3% frames",
+          "21.7 mAP",
+          "31.3 mAP"
+        ],
+        [
+          "33.3% frames",
+          "26.3 mAP",
+          "31.9 mAP"
+        ],
+        [
+          "Full dataset baseline",
+          "25.3 mAP",
+          "Same gradient-update budget"
+        ]
+      ],
+      "left_label": "Temporal allocation",
+      "left": "Tích lũy visual change thành information-rate curve rồi sample theo cumulative information thay vì timestamps đều. Candidate pool dành nhiều slots hơn cho đoạn thay đổi. [C7]",
+      "right_label": "Feature diversity",
+      "right": "Từ candidates chọn subset bằng greedy log-det/entropy objective trong embedding space, giảm redundancy còn lại giữa frames xa nhau nhưng giống nội dung. [C7]",
+      "figure": "figures/08_frames.png",
+      "caption": "Hình gốc [C7], Figure 4, PDF tr.5: temporal information allocation rồi feature-space entropy selection.",
+      "maxh": 140,
+      "lesson": "Data quantity không bằng effective diversity. Gain so full data cần đọc cả optimization budget: tác giả giữ tổng gradient updates, không giữ epochs.",
+      "evidence_note": "Detector dùng COCO pretrained weights trong benchmark. Đây không là challenge-winning score và không chứng minh mọi dataset nên bỏ 97% frames.",
+      "lab_title": "Thực hành data selection không cần model lớn",
+      "spec": [
+        [
+          "A0",
+          "Uniform/random frame subset ở fixed K, train cùng small detector/encoder."
+        ],
+        [
+          "A1",
+          "Temporal change scores: SSIM/feature distance, sample cumulative change."
+        ],
+        [
+          "A2",
+          "Diversity selection trên candidate embeddings; compare same total steps."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Unit là video",
+          "Split entire drives/videos trước selection; tránh neighbor leakage. Track rare-class và lighting coverage trong subset."
+        ],
+        [
+          "A1 · Change không đồng nghĩa useful",
+          "Camera shake, rain hoặc noise có change lớn nhưng ít label novelty. So selected examples và coverage, không chỉ score curve."
+        ],
+        [
+          "A2 · Fair budget",
+          "Báo annotation count, selection runtime, train steps và total compute. Nếu pretrained features dùng để chọn subset phải khai báo thêm knowledge/compute."
+        ]
+      ],
+      "fail": [
+        "Diversity có thể ưu tiên outliers và corrupted frames.",
+        "Full-data baseline với same epochs có updates khác, trả lời câu hỏi khác.",
+        "Selection dễ bỏ rare event chỉ xuất hiện trong ít frames."
+      ],
+      "budget": "Ưu tiên rất cao khi GPU/time ít: rút video redundancy có thể cho nhiều iteration model hơn.",
+      "note": "Nếu data thi không phải video, chuyển sang group-aware coreset; không áp temporal score cho ảnh độc lập."
+    },
+    {
+      "tag": "04 / GENERATIVE SELF-AUGMENTATION",
+      "title": "SSL cần views mới, nhưng vẫn giữ semantics",
+      "meta": "Gen-SIS / Gen-DINO · Unlabeled-domain generative augmentation",
+      "io": "Unlabeled images → vanilla SSL encoder → embedding-conditioned diffusion → synthetic/interpolated views → train SSL encoder mới. Không cần text captions để condition generator. [C8]",
+      "why": "Handcrafted crop/jitter có diversity giới hạn; generic text-to-image pretrain có thể không hợp medical domain. Generator theo embeddings trong domain có thể tạo views phù hợp hơn.",
+      "evidence_table": [
+        [
+          "ImageNet / Table 1 [C8]",
+          "DINO",
+          "Gen-DINO"
+        ],
+        [
+          "ViT-S kNN / linear probe",
+          "69.4 / 74.0",
+          "70.93 / 74.5"
+        ],
+        [
+          "ViT-T kNN / linear probe",
+          "59.1 / 65.0",
+          "64.8 / 67.9"
+        ]
+      ],
+      "left_label": "Pipeline",
+      "left": "Train DINO conditioning encoder; E-LDM sinh view theo source embedding hoặc interpolated pair embeddings. Student dùng real và generated views, teacher giữ targets từ source images. [C8]",
+      "right_label": "Pretext task",
+      "right": "Disentangling interpolated synthetic images dùng teacher outputs của hai source images. Khác với giả định mọi ảnh blend là một positive đơn giản của một source. [C8]",
+      "figure": "figures/08_gensis.png",
+      "caption": "Hình gốc [C8], Figure 2, PDF tr.3: self-augmentation và disentanglement pretext task.",
+      "maxh": 150,
+      "lesson": "Augmentation quality là quan hệ giữa view và target invariance. Sinh thêm data không tự tốt nếu view xóa lesion hoặc trộn identity mà loss vẫn ép cùng semantics.",
+      "evidence_note": "Không cần text labels cho conditioning không đồng nghĩa toàn pipeline không có pretrained dependencies/extra stages. Đọc initialization, autoencoder và compute trước gọi scratch hay 5-hour feasible.",
+      "lab_title": "Kiểm invariance trước khi train generator",
+      "spec": [
+        [
+          "A0",
+          "BYOL/DINO/SimCLR nhỏ trên permitted images; handcrafted views bảo toàn target."
+        ],
+        [
+          "A1",
+          "Augmentation audit: lesion/identity evidence, local/global coverage và collapse diagnostics."
+        ],
+        [
+          "A2",
+          "Nếu generator đã hợp rules/budget, thêm generated views hoặc embedding interpolation target."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Không đo SSL loss đơn độc",
+          "Dùng held-out downstream labels cho evaluation đúng protocol, kNN/linear probe, feature variance và nearest neighbors. Loss giảm vẫn có thể mất useful semantics."
+        ],
+        [
+          "A1 · Sát Brain Tumor của Quân",
+          "Mạnh hơn không đồng nghĩa tốt hơn: check crop có giữ lesion, photometric transform có xóa contrast, false positives giữa patients. Split theo patient trước augmentation."
+        ],
+        [
+          "A2 · So cùng compute",
+          "Generator pretraining và synthetic generation phải tính vào total budget. So spend extra time on encoder với spend on generator; không chỉ compare encoder epochs."
+        ]
+      ],
+      "fail": [
+        "Generator thuộc domain khác có thể làm synthetic shortcuts.",
+        "Interpolated views chưa chắc label-preserving ở mọi task.",
+        "Pipeline nhiều stage khó đáng đầu tư trong một lượt train 5 giờ."
+      ],
+      "budget": "Ưu tiên ý tưởng cao, full reproduction thấp cho thi ngắn. Bài học thực tế là audit positive-pair semantics trước khi tăng augmentation.",
+      "note": "Không có train/run mới trong review; các score là author-reported, không từ notebook của Quân."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "DATA-CENTRIC CLINIC",
+      "title": "Counterfactual là phép kiểm, không chỉ thêm data",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Giữ cố định",
+              "Can thiệp",
+              "Phải quan sát gì"
+            ],
+            [
+              "Question và template",
+              "Change target relation",
+              "Answer đổi đúng direction"
+            ],
+            [
+              "Target object",
+              "Change irrelevant background",
+              "Answer ổn định"
+            ],
+            [
+              "Image/question semantics",
+              "Permute answer options",
+              "Choice remap consistent"
+            ],
+            [
+              "Video và budget",
+              "Change selection policy",
+              "Coverage và downstream gain"
+            ],
+            [
+              "Source image semantics",
+              "Change augmentation strength",
+              "Useful features còn được giữ"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Mỗi can thiệp cần label semantics hợp lệ. Xoay ảnh có thể đổi left/right; crop có thể đổi count; generated cleanup có thể xóa chính anomaly cần phát hiện. Nếu label không còn đúng, consistency regularization sẽ huấn luyện model sai."
+        ],
+        [
+          "box",
+          "Với thi 5 giờ: ưu tiên split/group audit, duplicate removal, pair mapping, label semantics và failure-specific augmentation. Đó là data-centric work có thể kiểm chứng trước khi thêm backbone lớn."
+        ]
+      ]
+    },
+    {
+      "tag": "REPRODUCIBILITY & ĐƯỜNG ĐỌC",
+      "title": "Từ source code đến một claim có thể kiểm",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Nguồn",
+              "Nói được gì"
+            ],
+            [
+              "Final reviewed ranking [C1]",
+              "Team/rank/status chính thức"
+            ],
+            [
+              "Paper [C2][C4]",
+              "Method và author-reported findings"
+            ],
+            [
+              "Runnable code [C3][C5][C11][C12]",
+              "Routing, preprocessing và API dependencies"
+            ],
+            [
+              "Archived predictions",
+              "Một output lịch sử; không là inference rerun"
+            ],
+            [
+              "Research [C7][C8]",
+              "Benchmarks có protocol; không có shared-task rank"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Runner-up Task II có packaging script mặc định dùng archived snapshot, online rerun là entry khác. Winner Task I có mixed-model repair do API failures; report exact model versions và repair coverage khi tái lập. Đây là giới hạn tái lập cần ghi, không phải suy đoán về tính hợp lệ của kết quả đã Passed."
+        ],
+        [
+          "box",
+          "Thứ tự ôn đề xuất: SHIFT/data coverage → counterfactual binary VQA nhỏ → global/local MCQ fusion → Gen-SIS đọc ý tưởng. Original API competitions dành để học inference/data interfaces."
+        ]
+      ]
+    }
+  ]
+}

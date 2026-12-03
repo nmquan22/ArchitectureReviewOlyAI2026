@@ -1,0 +1,464 @@
+{
+  "order": 5,
+  "name": "DG-EBF 2026",
+  "short": "DG-EBF 2026",
+  "cover": "DG–EBF",
+  "year": "2026",
+  "subtitle": "Khi train và test<br/>khác miền dữ liệu.",
+  "color": "#63569A",
+  "filename": "05_DG_EBF_2026_Review_VI.pdf",
+  "stats": [
+    "Research workshop",
+    "4 paper đọc sâu",
+    "Domain shift & validation"
+  ],
+  "sources": {
+    "D0": [
+      "Official workshop and motivation",
+      "https://dg-ebf.github.io/2026/"
+    ],
+    "D1": [
+      "Accepted papers: oral, archival, non-archival",
+      "https://dg-ebf.github.io/2026/accepted-papers.html"
+    ],
+    "D2": [
+      "Domain-Agnostic Feature Modulation for SSDG, version May 2026",
+      "https://arxiv.org/pdf/2503.20897"
+    ],
+    "D3": [
+      "Magnitude-Aware Phase Jittering for DG segmentation",
+      "https://openaccess.thecvf.com/content/CVPR2026W/DG-EBF/papers/Kanie_Magnitude-Aware_Phase_Jittering_for_Domain-Generalized_Semantic_Segmentation_CVPRW_2026_paper.pdf"
+    ],
+    "D4": [
+      "BiCLIP: Domain Canonicalization via Structured Geometric Transformation",
+      "https://arxiv.org/pdf/2603.08942"
+    ],
+    "D5": [
+      "CrossFlowDG: Cross-modal Flow Matching",
+      "https://arxiv.org/pdf/2604.16892"
+    ],
+    "D6": [
+      "CrossFlowDG official code",
+      "https://github.com/ajkrit/CrossFlowDG"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "PHẠM VI ĐÃ KIỂM TRA",
+      "title": "Có benchmark; chưa thấy challenge leaderboard",
+      "items": [
+        [
+          "p",
+          "Trang chính thức liệt kê paper submissions, oral/archival/non-archival và chương trình. Không tìm thấy một competition có shared data, submission server và winner leaderboard riêng. Vì vậy bốn mục sau là review paper/benchmark, không là bốn challenge thắng giải. [D0] [D1]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Setting",
+              "Được thấy target lúc train?",
+              "Khác biệt cần nhớ"
+            ],
+            [
+              "Domain generalization",
+              "Không target samples",
+              "Giữ target domain hoàn toàn held out"
+            ],
+            [
+              "Unsupervised adaptation",
+              "Có unlabeled target",
+              "Không gọi kết quả này là DG"
+            ],
+            [
+              "Semi-supervised DG",
+              "Ít source labels + unlabeled source",
+              "Thiếu label và shift cùng lúc"
+            ],
+            [
+              "Few-shot target adaptation",
+              "Có một ít target labels",
+              "BiCLIP thuộc hướng adaptation này"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "BiCLIP là oral của workshop nhưng thí nghiệm few-shot target adaptation không tự chứng minh generalization sang domain chưa thấy. Tên venue không thay thế protocol của paper."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / FEATURE MODULATION",
+      "title": "Pseudo labels tự tin vẫn có thể mang domain bias",
+      "meta": "Domain-Agnostic Feature Modulation · Semi-supervised DG",
+      "io": "Labeled và unlabeled source images từ nhiều domains, không cần domain labels → classifier cho domain mới. Chỉ 5 hoặc 10 labeled samples mỗi class trong các setting được báo. [D2]",
+      "why": "Confidence filtering giữ nhiều pseudo labels sai dưới shift. Feature averaging/prototypes có thể làm yếu domain cues, nhưng kéo mọi class về cùng vector sẽ xóa class discrimination.",
+      "evidence_table": [
+        [
+          "OfficeHome top-1 / Table 1",
+          "FixMatch",
+          "Feature Modulation"
+        ],
+        [
+          "5 labels/class",
+          "55.1 ± 0.5",
+          "57.2 ± 0.3"
+        ],
+        [
+          "10 labels/class",
+          "57.8 ± 0.3",
+          "61.0 ± 0.3"
+        ]
+      ],
+      "left_label": "Cơ chế",
+      "left": "Class prototypes từ labeled source → similarity-weighted Similar Average Representations. Learnable M trộn instance feature với các SAR; variance-based initialization giảm trọng số các chiều dao động mạnh. [D2]",
+      "right_label": "Supervision",
+      "right": "MC-dropout 5 lần ước lượng uncertainty; pseudo-label selection/weighting dùng cả confidence lẫn uncertainty, rồi weak–strong training. Không cần domain-ID supervision. [D2]",
+      "figure": "figures/05_dafm.png",
+      "caption": "Hình gốc [D2], Figure 3, PDF tr.4: SAR generation, weak/strong branches và feature modulator.",
+      "maxh": 155,
+      "lesson": "Một modulator nhỏ có thể thay đổi thành phần thông tin classifier dùng. Phải đo pseudo-label precision cùng keep rate: tăng coverage nhưng thêm nhãn sai không là tiến bộ.",
+      "evidence_note": "Trung bình 5 trials; không tốt nhất mọi dataset. Ví dụ PACS 5-label: method 75.4 trong khi StyleMatch 78.4 [D2]. Không khái quát gain OfficeHome sang mọi shift.",
+      "lab_title": "Đo chất lượng pseudo labels trước khi thêm data",
+      "spec": [
+        [
+          "Data",
+          "Group theo domain; hide một phần source labels để kiểm chứng PL, target không dùng chọn checkpoint."
+        ],
+        [
+          "A0",
+          "CNN + FixMatch: supervised CE và weak→strong pseudo-label CE."
+        ],
+        [
+          "A1/A2",
+          "Prototype modulation; sau đó uncertainty-aware acceptance ở matched keep rate."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Hai trục của PL",
+          "Vẽ PL precision và keep rate theo threshold. Đo theo class/domain để majority domain không che minority failure."
+        ],
+        [
+          "A1 · Modulation có giữ identity?",
+          "So raw features, prototype pull và SAR modulation cùng backbone. Đo within-class cross-domain distance lẫn between-class separation."
+        ],
+        [
+          "A2 · Confidence có đáng tin?",
+          "MC dropout cần bật đúng dropout, tránh vô tình update BatchNorm statistics. So pmax với pmax-minus-uncertainty ở cùng coverage và inference cost."
+        ]
+      ],
+      "fail": [
+        "Không có domain labels không có nghĩa mọi domain balance đã được giải.",
+        "Prototype từ ít labels có thể bị một source domain chi phối.",
+        "Target validation để chọn threshold sẽ đổi protocol."
+      ],
+      "budget": "Ưu tiên cao: phù hợp data ít và tận dụng unlabeled train. Bắt đầu CE/FixMatch ổn định rồi mới thêm modulator nhỏ.",
+      "note": "Bản paper có arXiv ID 2025 nhưng version và accepted listing 2026; không đổi tên năm để tạo một challenge giả."
+    },
+    {
+      "tag": "02 / FREQUENCY ROBUSTNESS",
+      "title": "Perturb appearance mà giữ cấu trúc",
+      "meta": "Magnitude-Aware Phase Jittering · Domain-generalized segmentation",
+      "io": "Source segmentation images + masks → pixel classes trên unseen weather/domain. MAPJ perturb Fourier phase của intermediate features khi train, giữ magnitude spectrum. [D3]",
+      "why": "Uniform phase noise có thể phá geometry cần cho mask. Ngược lại, perturb quá nhẹ không làm model bớt dựa vào texture/illumination dễ đổi.",
+      "evidence_table": [
+        [
+          "mIoU / [D3]",
+          "SoMA baseline",
+          "SoMA + Gamma + MAPJ"
+        ],
+        [
+          "Cityscapes → ACDC",
+          "71.73",
+          "73.80"
+        ],
+        [
+          "GTA5 → 3 real domains avg",
+          "67.22",
+          "68.41"
+        ]
+      ],
+      "left_label": "Architecture",
+      "left": "Nền DINOv2/SoMA với SVD-guided parameter-efficient adaptation. MAPJ ưu tiên high-frequency, small-magnitude components; tác động nhẹ hơn vào low-frequency và high-magnitude structure. [D3]",
+      "right_label": "Evidence limit",
+      "right": "Gain bảng là Gamma + MAPJ phối hợp. Không gán toàn bộ +2.07 mIoU cho riêng MAPJ; đọc các augmentation ablations, và giữ backbone/pretraining cố định khi so. [D3]",
+      "figure": "figures/05_mapj.png",
+      "caption": "Hình gốc [D3], Figure 3, PDF tr.4: SoMA weight adaptation cùng MAPJ.",
+      "maxh": 145,
+      "lesson": "Augmentation cần bảo toàn thông tin liên quan label. “Phase=structure, magnitude=style” chỉ là heuristic thô; paper dùng mask theo frequency và magnitude vì can thiệp đồng đều có hại.",
+      "evidence_note": "Đây là benchmark segmentation, không leaderboard challenge. Điểm pretrained DINOv2-L không là dự báo cho scratch CNN.",
+      "lab_title": "Một can thiệp frequency có làm hỏng mask? ",
+      "spec": [
+        [
+          "A0",
+          "Small U-Net/segmentation CNN; CE hoặc CE+Dice; domain-disjoint evaluation."
+        ],
+        [
+          "A1",
+          "Gamma/photometric augmentation riêng để có baseline tăng cường hợp lệ."
+        ],
+        [
+          "A2",
+          "Feature FFT phase perturbation có mask; cùng train iterations và seeds."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Giữ hình học",
+          "Không warp image mà quên warp mask. Log rare-class IoU, small-object và boundary quality bên cạnh mIoU."
+        ],
+        [
+          "A1 · Tách source của gain",
+          "So baseline, Gamma, MAPJ, Gamma+MAPJ. Nếu chỉ combo tăng thì ghi tương tác, không kết luận module đơn lẻ thắng."
+        ],
+        [
+          "A2 · FFT đúng toán",
+          "Đảm bảo output real-valued và handling conjugate symmetry/rFFT đúng; kiểm tra inverse transform. Sweep strength trên held-out source domain trước target."
+        ]
+      ],
+      "fail": [
+        "Perturb quá mạnh phá boundaries và label-preserving assumption.",
+        "Frequency mask scale phụ thuộc feature resolution.",
+        "Synthetic weather tốt không bảo đảm transfer camera/site thật."
+      ],
+      "budget": "Ưu tiên khá cao: học augmentation có cấu trúc. Làm ở một feature stage trước; không đồng thời thay decoder và resolution.",
+      "note": "Scratch adaptation là đề xuất thử nghiệm mới, không phải một reproduction của SoMA pretrained."
+    },
+    {
+      "tag": "03 / GEOMETRIC ALIGNMENT",
+      "title": "Bilinear head có thể sửa feature geometry",
+      "meta": "BiCLIP · Oral accepted · Few-shot domain adaptation",
+      "io": "Frozen VLM image/text features + vài labeled examples của task/domain đích → class logits. Score đổi từ i·t sang i W t; W initialized identity, constrained upper-triangular. [D4]",
+      "why": "Linear feature extraction mạnh vẫn có image/text alignment lệch trên specialized domain. Unconstrained MLP adapter với ít labels có thể overfit và phá pretrained geometry.",
+      "evidence_table": [
+        [
+          "16-shot avg top-1 / Table 1",
+          "Zero-shot base",
+          "Adapted"
+        ],
+        [
+          "CLIP → BiCLIP",
+          "65.31",
+          "80.47"
+        ],
+        [
+          "SigLIP → BiSigLIP",
+          "73.22",
+          "81.91"
+        ]
+      ],
+      "left_label": "Cấu trúc",
+      "left": "Train bilinear W thay dot product, image/text encoders frozen. Upper-triangular matrix giảm số tham số còn D(D+1)/2; identity start bảo toàn baseline ban đầu. [D4]",
+      "right_label": "Diễn giải đúng",
+      "right": "W không bị ràng buộc là orthogonal rotation. Paper nói canonicalization gồm non-rigid transformation; near-orthogonality đo sau train không là chứng minh mọi domain chỉ khác phép quay. [D4]",
+      "figure": "figures/05_biclip.png",
+      "caption": "Hình gốc [D4], Figure 2, PDF tr.5: frozen encoders và bilinear score matrix.",
+      "maxh": 155,
+      "lesson": "Có thể sửa decision geometry bằng module nhỏ trước khi retrain backbone. Nhưng so zero-shot với 16-shot dùng thêm supervision, không phải cùng data budget.",
+      "evidence_note": "Không đọc bảng +15.16 như gain thuần architecture ở cùng nhãn. Task dùng target examples nên khác strict DG và khác Olympic cấm external checkpoints.",
+      "lab_title": "Bilinear metric trong model nhỏ",
+      "spec": [
+        [
+          "A0",
+          "Train image embedding trên source; class prototypes từ data được phép thay text encoder nếu scratch."
+        ],
+        [
+          "A1",
+          "Freeze embedding, learn W từ train/support labels với identity initialization."
+        ],
+        [
+          "A2",
+          "So full/diagonal/triangular/low-rank W, matched validation protocol."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Baseline công bằng",
+          "So cùng số support labels: cosine nearest prototype, linear probe và bilinear. Không chỉ so có labels với zero-shot rồi quy cho W."
+        ],
+        [
+          "A1 · Regularization quanh identity",
+          "Theo dõi norm, condition number và held-out accuracy. Nếu W phóng đại vài chiều thì regularize hoặc giảm rank; không tự gọi là rotation."
+        ],
+        [
+          "A2 · Kiểm tra transfer",
+          "Chốt W trên domains train rồi test domain mới nếu muốn đánh giá DG. Nếu fit W bằng target support thì ghi adaptation và báo riêng."
+        ]
+      ],
+      "fail": [
+        "Feature basis thay đổi sau backbone finetune làm W cũ không còn cùng nghĩa.",
+        "Triangular matrix là inductive bias theo coordinate basis, không bảo đảm nhân quả.",
+        "VLM text anchors chứa pretrained semantics mạnh."
+      ],
+      "budget": "Ưu tiên trung bình/cao để học head design; bản scratch dùng prototypes và cần kiểm chứng độc lập.",
+      "note": "Oral selection là hình thức presentation, không là hạng nhất của challenge."
+    },
+    {
+      "tag": "04 / CROSS-MODAL FLOW",
+      "title": "Contrastive gần nhau vẫn còn modality gap",
+      "meta": "CrossFlowDG · VMamba + CLIP text · Noise-free flow matching",
+      "io": "Source images + class-conditioned stylistic prompts → image/text latents; học transport từ image latent sang semantic text latent rồi classify. [D5]",
+      "why": "Cosine contrastive alignment có thể sắp xếp đúng class nhưng hai modality distributions vẫn tách nhau. Text anchors giúp ổn định semantics, song cần cơ chế alignment rõ.",
+      "evidence_table": [
+        [
+          "TerraIncognita avg top-1",
+          "Score",
+          "Ghi chú"
+        ],
+        [
+          "CrossFlowDG",
+          "58.0",
+          "Full method"
+        ],
+        [
+          "Replace flow by ResNet mapping",
+          "52.4",
+          "Ablation —XFM"
+        ],
+        [
+          "OfficeHome CrossFlow / DGFamba",
+          "75.6 / 78.5",
+          "Không tốt nhất mọi dataset"
+        ]
+      ],
+      "left_label": "Representation",
+      "left": "VMamba image encoder, frozen CLIP text encoder, riêng image/text VAEs và four-way contrastive losses. Random class-consistent style prompts làm đa dạng text representations. [D5]",
+      "right_label": "Transport",
+      "right": "Noise-free flow matching học velocity field dọc path image→text latent. Inference tích phân transport rồi classification; không phải diffusion sinh ảnh và không khởi tạo noise ảnh. [D5]",
+      "figure": "figures/05_crossflow.png",
+      "caption": "Hình gốc [D5], Figure 1, PDF tr.3: encoders, VAEs, latent alignment và flow to classifier.",
+      "maxh": 150,
+      "lesson": "Nếu hypothesis là geometry gap, cần đo gap và class separation ngoài accuracy. Alignment tốt mà collapse classes vẫn là thất bại.",
+      "evidence_note": "Bảng so có backbones/pretraining khác nhau. Ablation gần cấu hình full có sức giải thích hơn việc so raw accuracy với ResNet đời cũ.",
+      "lab_title": "Transport nhỏ trước khi dùng ODE phức tạp",
+      "spec": [
+        [
+          "A0",
+          "Embedding + classifier, same backbone và source protocol."
+        ],
+        [
+          "A1",
+          "Residual MLP map đến class prototypes; cosine/metric loss."
+        ],
+        [
+          "A2",
+          "Time-conditioned velocity MLP, regression toward paired endpoint displacement; evaluate integration steps."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Xác định endpoint",
+          "Chỉ dùng class prototypes hoặc text anchors hợp rules. Nếu anchors chứa external knowledge phải khai báo."
+        ],
+        [
+          "A1 · Kiểm tra nonlinear mapping đã đủ chưa",
+          "So residual MLP với flow ở cùng params/data; gap accuracy phải đặt cạnh latency do nhiều ODE steps."
+        ],
+        [
+          "A2 · Generalization và collapse",
+          "Đo within-class alignment, between-class margins và held-out domain accuracy. Endpoint loss giảm không tự chứng minh giữ semantic boundaries."
+        ]
+      ],
+      "fail": [
+        "Class-consistent prompts vẫn có domain assumptions, không phải text hoàn toàn domain-free.",
+        "More integration steps có thể tăng cost mà không tăng accuracy.",
+        "Không dùng target embeddings để chỉnh transport rồi báo strict DG."
+      ],
+      "budget": "Ưu tiên nghiên cứu hơn luyện 5 giờ. Học ý tưởng anchor/transport trước; thử MLP map là kiểm chứng rẻ và có ích.",
+      "note": "Code chính thức [D6]; chưa chạy tái lập hoặc benchmark GPU tại đây."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "VALIDATION CLINIC",
+      "title": "Split sai có thể xóa toàn bộ bài toán DG",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Lỗi",
+              "Vì sao score đẹp",
+              "Cách sửa"
+            ],
+            [
+              "Random image split",
+              "Camera/site/style xuất hiện cả hai phía",
+              "Group theo acquisition/domain"
+            ],
+            [
+              "Tune bằng target test",
+              "Method được chọn theo unseen domain",
+              "Leave-one-source-domain-out selection"
+            ],
+            [
+              "Dùng unlabeled target cho BN",
+              "Thực tế đã adaptation",
+              "Khai báo data access và report riêng"
+            ],
+            [
+              "Chỉ báo average",
+              "Worst domain thất bại bị che",
+              "Per-domain và worst-domain score"
+            ],
+            [
+              "So khác pretraining",
+              "Extra knowledge bị tính thành module gain",
+              "Matched-backbone ablation"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Bài thi có thể không đưa domain ID. Khi đó suy luận groups từ metadata/camera/source file chỉ để xây split hợp lý; không dùng nhãn test hoặc thủ công tìm subgroup có score thuận lợi."
+        ],
+        [
+          "box",
+          "Nếu chỉ còn một buổi: ưu tiên feature modulation + leave-domain-out validation. Đó là thay đổi gần với data nhỏ và semi-supervision hơn tái tạo flow với VLM lớn."
+        ]
+      ]
+    },
+    {
+      "tag": "NGUỒN & MỨC CHẮC CHẮN",
+      "title": "Đọc claim cùng điều kiện đo",
+      "items": [
+        [
+          "p",
+          "Các hình là original architecture figures từ bốn papers đã đọc. Điểm là author-reported benchmarks; review không chứng nhận SOTA độc lập. Dữ liệu/version/model-selection policy phải khớp trước khi so."
+        ],
+        [
+          "table",
+          [
+            [
+              "Paper",
+              "Độ sát scratch Olympic"
+            ],
+            [
+              "Feature Modulation",
+              "Cao: prototype + PL; kiểm chứng backbone nhỏ"
+            ],
+            [
+              "MAPJ",
+              "Khá: augmentation idea portable, pretrained score không portable"
+            ],
+            [
+              "BiCLIP",
+              "Vừa: head idea có thể chuyển sang prototypes"
+            ],
+            [
+              "CrossFlowDG",
+              "Nghiên cứu: text prior + pretrained encoder là dependency lớn"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Không có global challenge winner/runner-up được xác minh cho DG-EBF 2026. Không biến ranking trong bảng benchmark hoặc oral award thành competition rank."
+        ]
+      ]
+    }
+  ]
+}

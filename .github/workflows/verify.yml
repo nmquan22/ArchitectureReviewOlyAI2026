@@ -16,11 +16,14 @@ jobs:
           python-version: '3.12'
       - run: pip install -r requirements-site.txt
       - run: python scripts/build_site.py
+      - run: python scripts/build_v2.py
+      - run: python scripts/build_projects.py
       - run: python scripts/validate_repo.py
       - run: python scripts/validate_semeval2024.py
       - run: python scripts/validate_semeval_editions.py
+      - run: python scripts/validate_workshops.py
       - run: python tests/semeval_mechanisms.py
-      - run: git diff --exit-code -- docs SOURCES.md index.html semeval2024 semeval2025 semeval2026
+      - run: git diff --exit-code -- docs SOURCES.md index.html semeval2024 semeval2025 semeval2026 workshops content/workshops projects
   examples:
     runs-on: ubuntu-latest
     strategy:

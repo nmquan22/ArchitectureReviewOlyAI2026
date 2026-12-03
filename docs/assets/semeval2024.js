@@ -17,7 +17,7 @@
   $('#semeval-search').addEventListener('input',()=>{
     const words=fold($('#semeval-search').value).split(/\s+/).filter(Boolean);let count=0;
     $$('.semeval-task-link').forEach(a=>{a.hidden=!words.every(word=>(index.get(a.dataset.task)||'').includes(word));if(!a.hidden)count++});
-    $('#semeval-search-status').textContent=words.length?`${count} task phù hợp · nội dung vẫn hiển thị đầy đủ`:'';
+    $('#semeval-search-status').textContent=words.length?`${count} ${document.body.dataset.reviewUnit||'task'} phù hợp · nội dung vẫn hiển thị đầy đủ`:'';
   });
   $$('article table').forEach(table=>{const wrap=document.createElement('div');wrap.className='table-scroll';table.before(wrap);wrap.appendChild(table)});
   $$('article pre').forEach(pre=>{

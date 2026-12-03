@@ -1,0 +1,83 @@
+﻿workshop,key,title,url
+Image Matching 2026,I0,Trang workshop 2026 và trạng thái challenge,https://image-matching-workshop.github.io/
+Image Matching 2026,I1,IMC 2025 Ongoing: evaluation,https://www.kaggle.com/competitions/image-matching-challenge-2025-ongoing/overview/evaluation
+Image Matching 2026,I2,ns64: 1st place solution IMC 2025,https://www.kaggle.com/competitions/image-matching-challenge-2025/discussion/583058
+Image Matching 2026,I3,Nazarko99: 2nd place solution IMC 2025,https://www.kaggle.com/competitions/image-matching-challenge-2025/writeups/nazarko99-2nd-place-solution
+Image Matching 2026,I4,Grounding Image Matching in 3D with MASt3R,https://arxiv.org/pdf/2406.09756
+Image Matching 2026,I5,LightGlue: Local Feature Matching at Light Speed,https://arxiv.org/pdf/2306.13643
+Image Matching 2026,I6,Who Handles Orientation? v1,https://arxiv.org/pdf/2604.11809
+Image Matching 2026,I7,MARCO: Navigating the Unseen Space of Semantic Correspondence,https://arxiv.org/pdf/2604.18267
+Image Matching 2026,I8,Are Pretrained Image Matchers Good Enough for SAR-Optical Satellite Registration? v4,https://arxiv.org/pdf/2604.10217v4
+NTIRE 2026 Extended,ND,Image Denoising challenge report,https://arxiv.org/pdf/2606.16031
+NTIRE 2026 Extended,NL,Low-Light / Joint Denoising + LLIE report,https://arxiv.org/pdf/2604.17669
+NTIRE 2026 Extended,NS,Shadow Removal challenge report,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Vasluianu_Advances_in_Single-Image_Shadow_Removal_Results_from_the_NTIRE_2026_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NR,Reflection Removal challenge report,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Cai_NTIRE_2026_Challenge_on_Single_Image_Reflection_Removal_in_the_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NE,Efficient SR challenge report,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Ren_The_Eleventh_NTIRE_2026_Efficient_Super-Resolution_Challenge_Report_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NP,RAIM Professional IQA challenge report,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Qin_NTIRE_2026_The_3rd_Restore_Any_Image_Model_RAIM_Challenge_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NF,RAIM Multi-Exposure Fusion challenge report,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Qu_NTIRE_2026_The_3rd_Restore_Any_Image_Model_RAIM_Challenge_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NI,iDiff: winner system paper,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Yue_iDiff_Interpretable_Difference-aware_Framework_for_Pairwise_Image_Quality_Assessment_CVPRW_2026_paper.pdf
+NTIRE 2026 Extended,NA,VLM-Driven Agentic System: runner-up system paper,https://openaccess.thecvf.com/content/CVPR2026W/NTIRE/papers/Liao_A_VLM-Driven_Agentic_System_for_Multi-Dimensional_Pairwise_Image_Quality_Comparison_CVPRW_2026_paper.pdf
+VAND 2025-2026,V0,VAND 4.0 official challenge page,https://sites.google.com/view/vand4-cvpr2026/challenge
+VAND 2025-2026,V1,"VAND 4.0 organizer report, October 2026",https://arxiv.org/pdf/2610.04392
+VAND 2025-2026,V2,"VAND 3.0 organizer report, September 2025",https://arxiv.org/pdf/2509.17615
+VAND 2025-2026,V3,"SuperADD, 2026 industrial winner",https://arxiv.org/pdf/2605.14808
+VAND 2025-2026,V4,"ISVL++, 2026 industrial runner-up",https://github.com/ISVL119/isvl-plusplus/blob/main/isvl++.pdf
+VAND 2025-2026,V5,"UniVAD: base method, not full UniVAD++ submission",https://openaccess.thecvf.com/content/CVPR2025/papers/Gu_UniVAD_A_Training-free_Unified_Model_for_Few-shot_Visual_Anomaly_Detection_CVPR_2025_paper.pdf
+VAND 2025-2026,V6,"LogSAD: base method, not full FastLogSAD submission",https://openaccess.thecvf.com/content/CVPR2025/papers/Zhang_Towards_Training-free_Anomaly_Detection_with_Vision_and_Language_Foundation_Models_CVPR_2025_paper.pdf
+VAND 2025-2026,V7,"BALM technical report, zero-shot industrial winner",https://github.com/Serena-cooper/BALM/blob/main/BALM.pdf
+VAND 2025-2026,V8,Kaputt 2 runner-up: Diversity by Input View,https://github.com/durga-sandeep/kaputt-defect-detection-cvpr2026/blob/main/techical_report.pdf
+VAND 2025-2026,V9,VAND 3.0 official challenge results,https://sites.google.com/view/vand30cvpr2025/challenge
+FGVC13 2026,F0,FGVC13 official competitions,https://sites.google.com/view/fgvc13/competitions
+FGVC13 2026,F1,AnimalCLEF2026 organizer overview,https://ceur-ws.org/Vol-4283/paper316.pdf
+FGVC13 2026,F2,"M.I.A: calibrated similarity and graph clustering, winner",https://ceur-ws.org/Vol-4283/paper336.pdf
+FGVC13 2026,F3,"Ram Lab: global embeddings, local matching and validation overfitting, runner-up",https://ceur-ws.org/Vol-4283/paper372.pdf
+FGVC13 2026,F4,PlantCLEF2026 organizer overview,https://ceur-ws.org/Vol-4283/paper320.pdf
+FGVC13 2026,F5,"DS@GT ARC: multi-scale ViT, habitat priors and kNN, global rank 3",https://arxiv.org/pdf/2607.14509
+FGVC13 2026,F6,"ARM Wision / ANU: global rank 7, experiments and negative results",https://arm-wision.github.io/
+FGVC13 2026,F7,FathomNetCLEF2026 organizer overview,https://ceur-ws.org/Vol-4283/paper318.pdf
+FGVC13 2026,F8,"HSU Lab: frozen detectors and PU-aware late fusion, winner",https://ceur-ws.org/Vol-4283/paper326.pdf
+FGVC13 2026,F9,"FAU CAAI: multi-architecture ensemble, runner-up",https://ceur-ws.org/Vol-4283/paper373.pdf
+FGVC13 2026,F10,BirdCLEF+2026 organizer overview,https://ceur-ws.org/Vol-4283/paper317.pdf
+FGVC13 2026,F11,BirdCLEF first-place team writeup,https://www.kaggle.com/competitions/birdclef-2026/writeups/1st-place-solution-noisy-student-meets-distillati
+FGVC13 2026,F12,BirdCLEF second-place team writeup,https://www.kaggle.com/competitions/birdclef-2026/writeups/2nd-place-diverse-ensemble-with-pseudo-labeling-a
+DG-EBF 2026,D0,Official workshop and motivation,https://dg-ebf.github.io/2026/
+DG-EBF 2026,D1,"Accepted papers: oral, archival, non-archival",https://dg-ebf.github.io/2026/accepted-papers.html
+DG-EBF 2026,D2,"Domain-Agnostic Feature Modulation for SSDG, version May 2026",https://arxiv.org/pdf/2503.20897
+DG-EBF 2026,D3,Magnitude-Aware Phase Jittering for DG segmentation,https://openaccess.thecvf.com/content/CVPR2026W/DG-EBF/papers/Kanie_Magnitude-Aware_Phase_Jittering_for_Domain-Generalized_Semantic_Segmentation_CVPRW_2026_paper.pdf
+DG-EBF 2026,D4,BiCLIP: Domain Canonicalization via Structured Geometric Transformation,https://arxiv.org/pdf/2603.08942
+DG-EBF 2026,D5,CrossFlowDG: Cross-modal Flow Matching,https://arxiv.org/pdf/2604.16892
+DG-EBF 2026,D6,CrossFlowDG official code,https://github.com/ajkrit/CrossFlowDG
+PBVS 2026,P0,Official challenges and UPPET postponement,https://pbvs-workshop.github.io/challenge.html
+PBVS 2026,P1,Thermal SR organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Rivadeneira_7th_Thermal_Image_Super-Resolution_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P2,MAVIC-C organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_5th_Multi-modal_Aerial_View_Imagery_Challenge_Classification_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P3,MAVIC-T organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_4th_Multi-Modal_Aerial_View_Imagery_Challenge_Translation_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P4,Thermal MOT organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ahmar_2nd_Thermal_Pedestrian_Multiple_Object_Tracking_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P5,HISR organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/De_Kerf_1st_Hyperspectral_Image_Super-Resolution_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P6,Mars-LS organizer report,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Ramos_1st_Mars_Landslide_Segmentation_Challenge_-_PBVS_2026_CVPRW_2026_paper.pdf
+PBVS 2026,P7,EarthBridge technical paper,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Chen_EarthBridge_A_Solution_for_4th_Multi-modal_Aerial_View_Image_Challenge_CVPRW_2026_paper.pdf
+PBVS 2026,P8,DualSwinFusionSeg technical paper,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Kabir_DualSwinFusionSeg_Multimodal_Martian_Landslide_Segmentation_via_Dual_Swin_Transformer_with_CVPRW_2026_paper.pdf
+PBVS 2026,P9,Hybrid data-centric thermal MOT technical paper,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Tran_A_Hybrid_Data-Centric_Framework_for_Thermal_Multiple-Object_Tracking_with_Complex_CVPRW_2026_paper.pdf
+PBVS 2026,P10,HUNTS: related multi-camera thermal SR,https://openaccess.thecvf.com/content/CVPR2026W/PBVS/papers/Shuaibu_HUNTS_Hybrid_Unfolded_Networks_for_Fast_and_Accurate_Multi-Camera_Thermal_CVPRW_2026_paper.pdf
+XAI4CV 2026,X0,Official program and accepted papers,https://xai4cv-workshop.github.io/xai4cv2026/
+XAI4CV 2026,X4,Feature Attribution Stability Suite: How Stable Are Post-Hoc Attributions?,https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Subramaniakuppusamy_Feature_Attribution_Stability_Suite_How_Stable_Are_Post-Hoc_Attributions_CVPRW_2026_paper.pdf
+XAI4CV 2026,X2,DINO-QPM: Adapting Visual Foundation Models for Globally Interpretable Image Classification,https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Zimmermann_DINO-QPM_Adapting_Visual_Foundation_Models_for_Globally_Interpretable_Image_Classification_CVPRW_2026_paper.pdf
+XAI4CV 2026,X1,Multi-Granularity Concept Whitening for Neural Network Interpretability,https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Barton_Multi-Granularity_Concept_Whitening_for_Neural_Network_Interpretability_CVPRW_2026_paper.pdf
+XAI4CV 2026,X5,A Benchmark Study on the Reliability of Explainability Methods,https://openaccess.thecvf.com/content/CVPR2026W/XAI4CV/papers/Kowsar_A_Benchmark_Study_on_the_Reliability_of_Explainability_Methods_CVPRW_2026_paper.pdf
+XAI4CV 2026,X3,"FaCT, NeurIPS2025; non-proceedings spotlight XAI4CV2026",https://arxiv.org/pdf/2510.25512
+XAI4CV 2026,X6,FaCT official implementation and C2-Score,https://github.com/m-parchami/FaCT
+XAI4CV 2026,X7,MGCW official implementation,https://github.com/rbarton124/MultiGranularityCW
+XAI4CV 2026,X8,DINO-QPM official implementation,https://github.com/RobertZimm/DINO-QPM
+DataCV 2026,C0,Official challenge rules and data access,https://sites.google.com/view/datacv-2026-cvpr/challenge
+DataCV 2026,C1,Final code-review results and rankings,https://github.com/zlsbksdxl/datacv2026_Code_From_Top_Teams
+DataCV 2026,C2,"Task I winner: Seeing the Evidence, Missing the Answer",https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Wang_Seeing_the_Evidence_Missing_the_Answer_Tool-Guided_Vision-Language_Models_on_CVPRW_2026_paper.pdf
+DataCV 2026,C3,Task I runner-up: qualitative routing prompt and API code,https://github.com/sifan077/DataCV2026-task1/blob/main/main.py
+DataCV 2026,C4,"Task II winner: Edit, Crop, and Prompt",https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Bao_Edit_Crop_and_Prompt_Training-Free_Visual_Question_Answering_via_Preprocessing_CVPRW_2026_paper.pdf
+DataCV 2026,C5,Task II runner-up: pipeline and solver implementation,https://github.com/liangc001/DataCV2026-Task2-yangfanqihang
+DataCV 2026,C6,VIA-Bench: Seeing Is Believing?,https://arxiv.org/pdf/2602.01816
+DataCV 2026,C7,Which Frames Matter? SHIFT frame selection,https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Avena_Which_Frames_Matter_Frame_Selection_for_Training_Object_Detectors_on_CVPRW_2026_paper.pdf
+DataCV 2026,C8,Gen-SIS: generative self-augmentation,https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Belagali_Gen-SIS_Generative_Self-augmentation_Improves_Self-supervised_Learning_CVPRW_2026_paper.pdf
+DataCV 2026,C9,Task I official starter and data,https://github.com/marvinli00/cvpr2026-VI-Probe-Competition
+DataCV 2026,C10,Task II official starter and data,https://github.com/WenjinHou/DataCV-2026-Challenge-CVPR-Task-II-Competition
+DataCV 2026,C11,Task I winner reproduction code,https://github.com/Davidxswang/cvpr_2026_datacv_submission
+DataCV 2026,C12,Task II winner reproduction code,https://github.com/Jingwei-Bao/Edit-Crop-and-Prompt-Engineering
+DataCV 2026,C13,Published preprocessing method; not used as official winning-rank evidence,https://openaccess.thecvf.com/content/CVPR2026W/DataCV/papers/Zha_Illusion-Aware_Visual_Preprocessing_and_Anti-Illusion_Prompting_for_Classic_Illusion_Understanding_CVPRW_2026_paper.pdf

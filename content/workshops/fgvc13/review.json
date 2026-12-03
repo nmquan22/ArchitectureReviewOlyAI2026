@@ -1,0 +1,481 @@
+{
+  "order": 4,
+  "name": "FGVC13 2026",
+  "short": "FGVC13 2026",
+  "cover": "FGVC13",
+  "year": "2026",
+  "subtitle": "Nhìn thấy một loài.<br/>Nhận ra một cá thể.<br/>Học khi nhãn chưa đủ.",
+  "color": "#30745A",
+  "filename": "04_FGVC13_2026_Review_VI.pdf",
+  "stats": [
+    "4 competitions",
+    "3 ảnh + 1 âm thanh",
+    "Identity / sets / PU detection"
+  ],
+  "sources": {
+    "F0": [
+      "FGVC13 official competitions",
+      "https://sites.google.com/view/fgvc13/competitions"
+    ],
+    "F1": [
+      "AnimalCLEF2026 organizer overview",
+      "https://ceur-ws.org/Vol-4283/paper316.pdf"
+    ],
+    "F2": [
+      "M.I.A: calibrated similarity and graph clustering, winner",
+      "https://ceur-ws.org/Vol-4283/paper336.pdf"
+    ],
+    "F3": [
+      "Ram Lab: global embeddings, local matching and validation overfitting, runner-up",
+      "https://ceur-ws.org/Vol-4283/paper372.pdf"
+    ],
+    "F4": [
+      "PlantCLEF2026 organizer overview",
+      "https://ceur-ws.org/Vol-4283/paper320.pdf"
+    ],
+    "F5": [
+      "DS@GT ARC: multi-scale ViT, habitat priors and kNN, global rank 3",
+      "https://arxiv.org/pdf/2607.14509"
+    ],
+    "F6": [
+      "ARM Wision / ANU: global rank 7, experiments and negative results",
+      "https://arm-wision.github.io/"
+    ],
+    "F7": [
+      "FathomNetCLEF2026 organizer overview",
+      "https://ceur-ws.org/Vol-4283/paper318.pdf"
+    ],
+    "F8": [
+      "HSU Lab: frozen detectors and PU-aware late fusion, winner",
+      "https://ceur-ws.org/Vol-4283/paper326.pdf"
+    ],
+    "F9": [
+      "FAU CAAI: multi-architecture ensemble, runner-up",
+      "https://ceur-ws.org/Vol-4283/paper373.pdf"
+    ],
+    "F10": [
+      "BirdCLEF+2026 organizer overview",
+      "https://ceur-ws.org/Vol-4283/paper317.pdf"
+    ],
+    "F11": [
+      "BirdCLEF first-place team writeup",
+      "https://www.kaggle.com/competitions/birdclef-2026/writeups/1st-place-solution-noisy-student-meets-distillati"
+    ],
+    "F12": [
+      "BirdCLEF second-place team writeup",
+      "https://www.kaggle.com/competitions/birdclef-2026/writeups/2nd-place-diverse-ensemble-with-pseudo-labeling-a"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "BẢN ĐỒ CHALLENGE",
+      "title": "Fine-grained không chỉ là thêm lớp",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Competition",
+              "Input → output",
+              "Khó ở đâu"
+            ],
+            [
+              "AnimalCLEF",
+              "Ảnh animal → identity cluster",
+              "Cá thể mới chưa có trong gallery"
+            ],
+            [
+              "PlantCLEF",
+              "Quadrat → tập species",
+              "Train single-plant, test nhiều loài"
+            ],
+            [
+              "FathomNetCLEF",
+              "Ảnh biển → boxes + 32 classes",
+              "Unlabeled objects không là negatives"
+            ],
+            [
+              "BirdCLEF+",
+              "Audio → species / 5 giây",
+              "Audio domain shift; không phải vision"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Ba bài ảnh thay đổi ba giả định khác nhau: danh sách identity không đóng; một ảnh không chỉ có một nhãn; mọi vật thể chưa gán nhãn không mặc nhiên là background. Đây là lý do đáng ôn FGVC hơn việc chỉ đổi classifier head. [F0]"
+        ],
+        [
+          "box",
+          "PlantCLEF: DS@GT ARC đứng đầu nhóm nộp working notes nhưng hạng 3 toàn Kaggle. Bản review không gọi đội này là global winner. BirdCLEF được giữ để đủ danh sách chính thức nhưng ưu tiên đọc sau ba bài ảnh."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / ANIMALCLEF",
+      "title": "Match cá thể cũ, khám phá cá thể mới",
+      "meta": "Open-set re-identification · Adjusted Rand Index ↑",
+      "io": "Query images từ bốn nhóm động vật + gallery cá thể đã biết → identity cho mỗi query; query có thể thuộc cá thể chưa từng xuất hiện trong gallery.",
+      "why": "Softmax theo gallery identities buộc cá thể mới vào lớp cũ. Reject tất cả unknown thành một lớp cũng sai: nhiều cá thể mới phải thành nhiều clusters.",
+      "evidence_table": [
+        [
+          "Final selected / [F2][F3]",
+          "M.I.A / rank 1",
+          "Ram Lab / rank 2"
+        ],
+        [
+          "Private ARI",
+          "0.70393",
+          "0.70050"
+        ],
+        [
+          "Public ARI",
+          "0.72124",
+          "0.81876"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Segment/species-specific crop → MiewID global embedding + ALIKED/DISK local matching → calibrated WildFusion scores → query graph, re-ranking, Chinese Whispers → attach confident clusters to known IDs. [F2]",
+      "right_label": "Runner-up",
+      "right": "Species-specific pipelines kết hợp fine-tuned embeddings và local patterns; hierarchical clustering với ngưỡng hoặc target cluster count theo species. Public cao hơn nhiều nhưng private thấp hơn winner. [F3]",
+      "figure": "figures/04_animal.png",
+      "caption": "Hình gốc [F2], Figure 1, PDF tr.2: similarity-to-clustering và attachment vào gallery.",
+      "maxh": 155,
+      "lesson": "Học similarity và quyết định identity là hai bước. Calibration giữa global/local branches và graph connectivity có thể quan trọng ngang backbone.",
+      "evidence_note": "0.71087 trong [F2] là biến thể hậu phân tích tốt hơn, không phải selected winning score. Giữ 0.70393 cho bảng chính thức.",
+      "lab_title": "Từ metric embedding đến open-set graph",
+      "spec": [
+        [
+          "Data",
+          "Identity-disjoint validation; một phần identities có gallery, phần khác hoàn toàn unseen."
+        ],
+        [
+          "A0",
+          "CNN embedding + normalized ArcFace/SupCon; cosine nearest-gallery + reject threshold."
+        ],
+        [
+          "A1/A2",
+          "Query-query graph; connected components/agglomerative rồi attach cluster vào gallery."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Đúng protocol trước",
+          "Train từ đầu trên images được phép. Report seen retrieval và unseen clustering riêng; split theo identity/session để kiểm tra leakage."
+        ],
+        [
+          "A1 · Global và local bổ sung",
+          "Thử regional/body-pattern features trước matcher lớn. Calibrate similarity bằng validation pairs; không average scores khác scale một cách mù quáng."
+        ],
+        [
+          "A2 · Chặn chain merge",
+          "Một edge sai có thể nối hai identity lớn. So mutual-kNN, edge threshold và cluster-level consistency; log số clusters và false merges bên cạnh ARI."
+        ]
+      ],
+      "fail": [
+        "Unknown không phải một identity chung.",
+        "Crop bỏ mất hoa văn định danh hoặc giữ background sẽ đổi similarity theo cách sai.",
+        "Public tuning quá nhiều có thể học cluster-count đặc thù split."
+      ],
+      "budget": "Ưu tiên rất cao: representation → graph → decision rule. Một backbone nhỏ + graph head đủ để học cơ chế; full winner dùng nhiều pretrained models.",
+      "note": "Tách exploratory scores, selected submission và hậu phân tích; không chọn model bằng private labels."
+    },
+    {
+      "tag": "02 / PLANTCLEF",
+      "title": "Một nhãn lúc train, nhiều loài lúc test",
+      "meta": "Multi-species vegetation plots · Transect-averaged sample F1 ↑",
+      "io": "Train chủ yếu ảnh single-plant; query là quadrat độ phân giải lớn, nhiều loài chồng lấp → tập species hiện diện. Đây là multi-label set prediction, không là semantic segmentation.",
+      "why": "Global resize mất cây nhỏ. Multi-crop giữ evidence nhưng một loài phổ biến có thể thống trị nhiều tiles, còn max pooling dễ kéo false positives lên.",
+      "evidence_table": [
+        [
+          "Documented methods",
+          "DS@GT ARC",
+          "ANU / ARM Wision"
+        ],
+        [
+          "Global Kaggle rank",
+          "3",
+          "7"
+        ],
+        [
+          "Private selected F1",
+          "0.43902",
+          "0.40283"
+        ]
+      ],
+      "left_label": "Hạng 3",
+      "left": "DINOv2 ViT-L, multi-scale tiles 3×3 đến 6×6, max pooling; kNN retrieval, repeated-visit fusion và habitat-fit demotion. Query decoder và SAM instance crops không tăng điểm trong setup này. [F5]",
+      "right_label": "Hạng 7",
+      "right": "BioCLIP2.5 chỉ unfreeze bốn blocks cuối, hai độ phân giải 224/336, softmax-mean và prior logit adjustment. Phenology và thêm encoder không tự tạo gain. [F6]",
+      "figure": "figures/04_plant.png",
+      "caption": "Hình gốc [F5], Figure 3, PDF tr.6: 86 tiles và max aggregation. Đây là hệ global rank 3.",
+      "maxh": 155,
+      "lesson": "Pooling, cardinality và domain priors quyết định output set. Không suy ra softmax single-label training buộc inference chỉ trả một species.",
+      "evidence_note": "Metric official tính sample F1 rồi average trong transect và giữa transects [F4]. Nguồn working notes chưa đủ để phân tích hai global top teams; không gán hạng 1/2 giả.",
+      "lab_title": "Multiple-instance learning có kiểm soát",
+      "spec": [
+        [
+          "Batch",
+          "[B,T,C,H,W] tiles; split theo plot/transect, không theo tile."
+        ],
+        [
+          "A0",
+          "Single-plant CNN classifier; tile scores → max/mean → set threshold."
+        ],
+        [
+          "A1/A2",
+          "MIL pooling hoặc attention head + pseudo-quadrat compositing; BCE trên multi-label synthetic sets."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Pooling và cardinality",
+          "Đo recall loài nhỏ, false-positive species và số species dự đoán. So fixed top-k với threshold trên grouped validation; top-k không phù hợp mọi quadrat."
+        ],
+        [
+          "A1 · Giảm source-target mismatch",
+          "Ghép cây/multiple crops tạo pseudo-quadrat có nhãn set. Giữ một real-quadrat holdout nếu có; synthetic-only validation không chứng minh domain transfer."
+        ],
+        [
+          "A2 · Retrieval và priors",
+          "Thêm prototype/kNN hoặc region prior từng cái một. Chỉ dùng metadata có sẵn lúc inference; repeated visits của một plot không được rơi sang hai phía split."
+        ]
+      ],
+      "fail": [
+        "Resize nhỏ rồi crop không phục hồi detail đã mất.",
+        "Habitat prior có thể loại nhầm species hiếm/ngoài vùng.",
+        "Tuning nhiều nghìn configurations trên public tạo selection bias."
+      ],
+      "budget": "Ưu tiên rất cao cho data ít: học MIL, source-target gap và set decoding. Bắt đầu một scale rồi mới tăng tile count vì inference cost nhân theo T.",
+      "note": "Không gọi hạng 1 trong working-note subset là hạng 1 toàn Kaggle."
+    },
+    {
+      "tag": "03 / FATHOMNETCLEF",
+      "title": "Không có box không có nghĩa không có vật",
+      "meta": "Positive-unlabeled detection · COCO mAP@[.50:.95] ↑",
+      "io": "Train 6.463 images với 22.225 boxes nhãn thưa; test 1.425 images được expert gán nhãn phủ hơn → boxes và 32 categories. [F7]",
+      "why": "Detector loss thông thường coi vùng chưa annotate là background, phạt cả correct detections. Train và test còn khác nguồn/resolution nên validation theo sparse labels có thể đánh giá sai.",
+      "evidence_table": [
+        [
+          "Private / public [F7–F9]",
+          "HSU Lab / rank 1",
+          "FAU CAAI / rank 2"
+        ],
+        [
+          "COCO mAP private",
+          "0.3042",
+          "0.2964"
+        ],
+        [
+          "COCO mAP public",
+          "0.3210",
+          "0.3035"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Frozen marine detectors → map taxonomy về 32 classes → cluster overlapping same-class boxes → train lightweight PU-aware scorer bằng verified positives; không finetune detector trên incomplete labels. [F8]",
+      "right_label": "Runner-up",
+      "right": "DETR-family trained models + frozen MBARI donor detectors, external marine images, per-class Soft-NMS và resolution-aware TTA. Native 720/1920 views có ích hơn các intermediate scales. [F9]",
+      "figure": "figures/04_fathom.png",
+      "caption": "Hình gốc [F8], Figure 3, PDF tr.4: PU-aware cluster-level late fusion; detector weights frozen.",
+      "maxh": 150,
+      "lesson": "Supervision semantics có thể làm finetuning tệ hơn frozen inference. Giải bài toán bằng cách sửa cách dùng nhãn trước khi tăng training.",
+      "evidence_note": "Tên rút gọn workshop từng ghi hierarchical classification; organizer report và 2026 challenge thực tế là PU detection. Không dùng nhãn test hoàn chỉnh để train lại.",
+      "lab_title": "Thiết kế loss khi negatives chưa được xác nhận",
+      "spec": [
+        [
+          "A0",
+          "Detector chuẩn làm diagnostic baseline; annotate audit subset nhỏ và đầy đủ nếu protocol cho phép."
+        ],
+        [
+          "A1",
+          "Ignore uncertain unmatched regions; high-confidence proposals phục vụ pseudo labels theo rules."
+        ],
+        [
+          "A2",
+          "PU-aware reranker/loss; giữ detector fixed để đo gain của supervision."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Audit false negatives của nhãn",
+          "Xem prediction unmatched với box train: đó là FP hay positive bị bỏ sót? Không dùng sparse-label precision làm ground truth tuyệt đối."
+        ],
+        [
+          "A1 · Tách objectness khỏi taxonomy",
+          "Map classes theo ontology rõ ràng; giữ ambiguous labels ở parent hợp lệ. Fine-to-coarse mapping không được tạo box lặp với nhiều class không tương thích."
+        ],
+        [
+          "A2 · Ensemble theo contribution",
+          "Đánh giá thêm mỗi member ở ensemble cố định; standalone proxy F1 không bảo đảm marginal gain. Dùng fully annotated holdout để chọn suppression/fusion."
+        ]
+      ],
+      "fail": [
+        "Pseudo labels đồng thuận vẫn có thể cùng sai.",
+        "Threshold bỏ các unmatched boxes dễ ưu tiên object lớn, rõ.",
+        "External in-domain pretrain là lợi thế lớn, không suy ra scratch sẽ đạt cùng điểm."
+      ],
+      "budget": "Ưu tiên cao nếu đề detection ít nhãn. Bài thực hành nhỏ nên tập trung ignore masks và PU risk; không cần sao chép ensemble 15 models.",
+      "note": "mAP phụ thuộc ranking trong class, nhưng probability calibration vẫn cần nếu output dùng cho decision threshold ngoài benchmark."
+    },
+    {
+      "tag": "04 / BIRDCLEF+ — AUDIO",
+      "title": "Distill biểu diễn, giữ chi tiết hiếm",
+      "meta": "Âm thanh Pantanal · 234 target species · 5-second predictions",
+      "io": "Soundscape audio → probability từng loài theo cửa sổ 5 giây; đây là sound-event classification/detection, không phải challenge ảnh dù spectrogram có thể đi qua CNN. [F10]",
+      "why": "Focal recordings khác tiếng nền tự nhiên; foundation audio model nặng không hợp CPU inference limit. Student cần giữ representation lẫn phân biệt species hiếm.",
+      "evidence_table": [
+        [
+          "Nguồn primary",
+          "First place [F11]",
+          "Second place [F12]"
+        ],
+        [
+          "Cơ chế chính",
+          "KD + noisy student",
+          "Diverse ensemble + PL"
+        ],
+        [
+          "Exact scores",
+          "Organizer và writeup có sai biệt nhỏ",
+          "Không chốt exact score trong review"
+        ]
+      ],
+      "left_label": "Winner",
+      "left": "Distill Perch embedding vào student rồi low-LR supervised finetune; noisy-student/pseudo labels và specialist theo nhóm. Đây là học representation trước, task adaptation sau. [F11]",
+      "right_label": "Runner-up",
+      "right": "Perch, distilled SED và CNN riêng cùng insect specialist; pseudo-label rounds, BCE/soft-AUC và ensemble đa dạng. Selection cần validation soundscape thay vì chỉ focal clips. [F12]",
+      "figure": "figures/04_bird.png",
+      "caption": "Hình gốc [F10], Figure 3, PDF tr.12: top-team ROC-AUC theo taxonomic group; không phải sơ đồ architecture.",
+      "maxh": 145,
+      "lesson": "Bài học chuyển sang vision là representation distillation và specialist cho subdomain khó. Không thể coi log-mel augmentation hay ecological priors là recipe áp nguyên cho ảnh.",
+      "evidence_note": "Overview dùng các số first-place 0.965 và 0.96588 ở các đoạn, trong khi writeups ghi xấp xỉ khác. Vì không cần exact score để hiểu method, giữ rank và cơ chế, không hợp nhất giả.",
+      "lab_title": "Chỉ đọc sau ba bài ảnh",
+      "spec": [
+        [
+          "A0",
+          "Log-mel CNN/SED và grouped split theo recording/site."
+        ],
+        [
+          "A1",
+          "Teacher embedding distillation nếu rules cho phép; supervised head riêng."
+        ],
+        [
+          "A2",
+          "Student pseudo-label learning; evaluate trên real soundscapes."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Tránh clip leakage",
+          "Mọi segment của cùng recording cùng phía. Đo theo taxonomic groups để phát hiện aggregate che lớp khó."
+        ],
+        [
+          "A1 · Teacher không biết mọi class",
+          "Kiểm tra vocabulary mapping, unknown labels và embedding transfer; distillation không chỉ là copy teacher probabilities."
+        ],
+        [
+          "A2 · PL có control set",
+          "Tách confidence/coverage của pseudo labels. Giữ seed, budget và validation cố định trước khi thêm specialist."
+        ]
+      ],
+      "fail": [
+        "Không phải đề vision nên không ưu tiên khi thời gian ôn hạn chế.",
+        "Inference time là constraint chính thức, khác giả định train 5 giờ.",
+        "AUC cao không suy ra probability calibrated hoặc event timing chính xác."
+      ],
+      "budget": "Ưu tiên thấp cho mục tiêu CV hiện tại; dành một lượt đọc để học KD/PL, rồi quay lại Animal/Plant/PU detection.",
+      "note": "Không coi BirdCLEF là challenge ảnh chỉ vì thuộc FGVC competitions page."
+    }
+  ],
+  "extra": [
+    {
+      "tag": "KẾ HOẠCH ÔN",
+      "title": "Ba bài, ba lần thay formulation",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Thứ tự",
+              "Bản nhỏ nên làm",
+              "Câu hỏi phải trả lời"
+            ],
+            [
+              "1 · Animal",
+              "Embedding + graph clustering",
+              "Sai similarity hay sai cluster decision?"
+            ],
+            [
+              "2 · Plant",
+              "Tile CNN + MIL pooling",
+              "Mất local detail hay sai set cardinality?"
+            ],
+            [
+              "3 · Fathom",
+              "Detector + uncertain-region ignore",
+              "Model sai hay annotation thiếu?"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Giữ mỗi lần thay đổi trả lời một câu hỏi. Không dành cả buổi đổi ResNet sang ConvNeXt nếu formulation đang buộc unknown vào closed-set classes hoặc background đang chứa positives."
+        ],
+        [
+          "box",
+          "Các A0–A2 là đề xuất học của bản review, chưa chạy. Điểm số là từ nguồn đã dẫn; không có tuyên bố tái lập trên GPU của Quân."
+        ]
+      ]
+    },
+    {
+      "tag": "DATA & CODE",
+      "title": "Release đi cùng protocol",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Challenge",
+              "Điểm bắt đầu"
+            ],
+            [
+              "AnimalCLEF2026",
+              "https://www.kaggle.com/competitions/animal-clef-2026"
+            ],
+            [
+              "PlantCLEF2026",
+              "https://www.kaggle.com/competitions/plantclef-2026"
+            ],
+            [
+              "DS@GT code",
+              "https://github.com/dsgt-arc/plantclef-2026"
+            ],
+            [
+              "ARM Wision code",
+              "https://github.com/arm-wision/PlantCLEF2026"
+            ],
+            [
+              "FathomNet2026",
+              "https://github.com/fathomnet/fgvc-comp-2026"
+            ],
+            [
+              "BirdCLEF2026",
+              "https://www.kaggle.com/competitions/birdclef-2026"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Trước thực hành kiểm tra license, external-data rules và access của release. Một method được phép dùng public pretrained weights ở FGVC không tự hợp lệ trong kỳ Olympic cấm checkpoint."
+        ],
+        [
+          "box",
+          "Đã đối chiếu organizer overviews, technical papers và original figures. Chưa tải toàn dataset hoặc xác nhận evaluation server còn nhận nộp."
+        ]
+      ]
+    }
+  ]
+}

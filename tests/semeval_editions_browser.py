@@ -1,4 +1,4 @@
-"""Chromium regression checks for all editions and narrow four-tab navigation."""
+"""Chromium regression checks for all editions and single-row twelve-section navigation."""
 from functools import partial
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from pathlib import Path
@@ -29,7 +29,7 @@ try:
             assert page.locator('.architecture-stage').count()==4*count
             assert page.locator('.copy-code').count()==count+1
             nav=page.get_by_role('navigation',name='Chuyên mục')
-            assert nav.get_by_role('link').count()==4
+            assert nav.get_by_role('link').count()==12
             assert nav.locator('[aria-current="page"]').inner_text()==f'SemEval {year}'
             imgs=page.locator('article figure img')
             imgs.evaluate_all("els=>els.forEach(i=>i.loading='eager')")
@@ -54,10 +54,10 @@ try:
             for path in ['docs/index.html','docs/semeval2024/index.html','docs/semeval2025/index.html','docs/semeval2026/index.html','docs/v2/index.html','docs/projects/index.html']:
                 page.goto(base+path,wait_until='networkidle')
                 nav=page.get_by_role('navigation',name='Chuyên mục')
-                for link in nav.get_by_role('link').all():
-                    assert link.is_visible(),(width,path,'hidden tab')
-                    box=link.bounding_box()
-                    assert box and box['x']>=0 and box['x']+box['width']<=width,(width,path,box)
+                box=nav.bounding_box()
+                assert box and box['x']>=0 and box['x']+box['width']<=width,(width,path,box)
+                rows=nav.get_by_role('link').evaluate_all('els=>els.map(e=>Math.round(e.getBoundingClientRect().top))')
+                assert len(set(rows))==1,(width,path,'wrapped tabs')
                 assert not page.evaluate('document.documentElement.scrollWidth>innerWidth'),(width,path,'overflow')
             page.goto(base+'docs/semeval2026/',wait_until='networkidle')
             if width<1000:
@@ -66,7 +66,7 @@ try:
                 assert page.locator('#menu-toggle').get_attribute('aria-expanded')=='false'
                 page.wait_for_timeout(250)
             page.screenshot(path=str(OUT/f'semeval-editions-{width}.png'))
-            checks.append(f'{width}px: all four tabs visible; study/2024/2025/2026/V2/projects fit')
+            checks.append(f'{width}px: twelve tabs stay in a scrollable row; study/editions/V2/projects fit')
         # Follow the top bar, rather than merely checking href strings.
         for label in ['SemEval 2025','SemEval 2024','SemEval 2026','Ôn tập']:
             page.get_by_role('navigation',name='Chuyên mục').get_by_role('link',name=label,exact=True).click()

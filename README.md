@@ -10,6 +10,25 @@ Bản **SemEval 2024** có 10 task, winner/runner-up theo đúng track, 13 hình
 
 Thanh điều hướng đã thêm **SemEval 2025** và **SemEval 2026**: đọc đủ 11 và 13 task, đối chiếu 48 system papers, 24 hình/bảng gốc, 24 block cơ chế và 96 bậc kiến trúc tự đề xuất. Mỗi task có experiments, điều kiện đổi hướng và nguồn chính thức; best-paper awards, leaderboard, các đội đồng hạng và trường hợp thiếu system paper được phân biệt rõ. [Nguồn 2025](content/semeval2025/README.md) · [Nguồn 2026](content/semeval2026/README.md).
 
+## 8 workshop Vision
+
+Đọc trọn **38 mục phân tích sâu**, có motivation, architecture, hình từ paper gốc, kết quả và giới hạn bằng chứng, failure modes và lộ trình A0–A2 chưa chạy. Mỗi workshop có tab riêng ở trên cùng: **một hàng cuộn ngang**, nút trái/phải, kéo bằng chuột hoặc vuốt và danh sách mở/thu gọn; dùng chung cho Ôn tập, SemEval, v2 và Projects.
+
+| Workshop | Đọc sâu | Website |
+| --- | ---: | --- |
+| Image Matching 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/image-matching/) |
+| NTIRE 2026 mở rộng | 8 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/ntire2026/) |
+| VAND 2025–2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/vand/) |
+| FGVC13 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/fgvc13/) |
+| DG-EBF 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/dg-ebf/) |
+| PBVS 2026 | 6 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/pbvs2026/) |
+| XAI4CV 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/xai4cv/) |
+| DataCV 2026 | 4 | [Đọc](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/workshops/datacv2026/) |
+
+[Bản đồ và tất cả PDF](https://nmquan22.github.io/ArchitectureReviewOlyAI2026/docs/workshops/) · [Nguồn JSON/Markdown, hình và PDF](content/workshops/README.md).
+
+Phân biệt competition rankings với research benchmarks. DG-EBF/XAI4CV có các paper benchmark; DataCV original challenge là inference-only; BirdCLEF là audio. Pretrained results và bài tập scratch được ghi riêng, không hứa tái lập trong 5 giờ. **129 trang review**, bản gộp **133 trang** gồm 4 trang hướng dẫn đọc.
+
 Mỗi chương: bài toán và tensor contract → baseline → điểm yếu → động cơ nâng cấp → kiến trúc → loss/decoding/metric → code → ablation5h → failure modes → câu tự kiểm tra → nguồn chính thức.
 
 ## Bắt đầu
