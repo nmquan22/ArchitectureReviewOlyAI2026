@@ -12,6 +12,7 @@ Nội dung đầy đủ, PDF và mục thực hành cho từng workshop. Nguồn
 - [DataCV 2026](datacv2026/README.md) · 4 mục
 - [W-NUT · Noisy Text](wnut/README.md) · 4 mục
 - [BEA · Educational NLP](bea/README.md) · 4 mục
+- [SIGMORPHON · String Transduction](sigmorphon/README.md) · 4 mục
 
 [PDF gộp](Vision_8_Workshops_Complete_Review_VI.pdf) · [Bản đồ đọc](00_Vision_Workshops_Reading_Map_VI.pdf) · [Nguồn CSV](Vision_8_Workshops_Sources.csv)
 

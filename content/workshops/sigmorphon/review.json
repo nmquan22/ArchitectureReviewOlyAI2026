@@ -1,0 +1,506 @@
+{
+  "order": 3,
+  "name": "SIGMORPHON · String Transduction",
+  "short": "SIGMORPHON",
+  "cover": "SIGMORPHON",
+  "year": "2017 → 2024",
+  "subtitle": "Alignment, copy và học biến đổi chuỗi ít dữ liệu",
+  "color": "#8C5686",
+  "filename": "03_SIGMORPHON_NLP_Review_VI.pdf",
+  "review_date": "04/12/2026",
+  "stats": [
+    "4 mục đọc sâu",
+    "Inflection · G2P",
+    "Data efficiency"
+  ],
+  "sources": {
+    "W": [
+      "SIGMORPHON shared-task archive",
+      "https://sigmorphon.github.io/sharedtasks/"
+    ],
+    "A": [
+      "2024 Inflection: oracle, penalties and baseline",
+      "https://github.com/sigmorphon/2024InflectionST"
+    ],
+    "H": [
+      "Hard Monotonic Attention for Morphological Inflection",
+      "https://aclanthology.org/P17-1183/"
+    ],
+    "HC": [
+      "Hard-attention original implementation",
+      "https://github.com/roeeaharoni/morphological-reinflection"
+    ],
+    "G": [
+      "G2P 2020 official overview and rankings",
+      "https://aclanthology.org/2020.sigmorphon-1.2/"
+    ],
+    "C": [
+      "CLUZH G2P 2020: imitation learning edit transducer",
+      "https://aclanthology.org/2020.sigmorphon-1.19/"
+    ],
+    "D": [
+      "DeepSPIN 2020: sparse multilingual seq2seq",
+      "https://aclanthology.org/2020.sigmorphon-1.4/"
+    ],
+    "GD": [
+      "G2P 2024 official data and baselines",
+      "https://github.com/sigmorphon/2024G2PST"
+    ],
+    "T": [
+      "Subword Tokenization 2024 task protocol",
+      "https://github.com/sigmorphon/2024TokenST"
+    ],
+    "R": [
+      "Team Ryu tokenizer submission, preprint",
+      "https://arxiv.org/abs/2410.17094"
+    ],
+    "K": [
+      "Script diversity and tokenization for Sorani Kurdish",
+      "https://aclanthology.org/2024.sigmorphon-1.6/"
+    ],
+    "F": [
+      "Ye Olde French: data contamination and evaluation",
+      "https://aclanthology.org/2024.sigmorphon-1.5/"
+    ]
+  },
+  "intro": [
+    {
+      "tag": "BẢN ĐỒ",
+      "title": "Một chuỗi ngắn vẫn cần inductive bias",
+      "items": [
+        [
+          "p",
+          "SIGMORPHON tổ chức task về morphology/phonology. Archive xác minh được có ba nhánh 2024: data-efficient inflection, G2P và subword tokenization. Bản này dùng đúng những edition có nguồn; không dựng một leaderboard “2026” khi chưa xác minh được. [W]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Bài toán",
+              "Input → output",
+              "Điều cần học"
+            ],
+            [
+              "Inflection",
+              "Lemma + tags → inflected form",
+              "Copy stem, đổi affix, bất quy tắc"
+            ],
+            [
+              "Active fieldwork 2024",
+              "Pool lemma/tags + oracle → predictions",
+              "Giá trị của mỗi lần lấy nhãn"
+            ],
+            [
+              "G2P",
+              "Orthographic word → phone sequence",
+              "Alignment khi hai alphabet khác nhau"
+            ],
+            [
+              "Tokenization 2024",
+              "Corpus → tokenizer → small LM",
+              "Segmentation phải giúp downstream"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Ví dụ tự tạo: walk + V;PST → walked. Model có thể sinh cả sáu ký tự, hoặc copy bốn ký tự rồi thêm “ed”. Nhưng go → went không thể giải bằng suffix đơn giản. So sánh kiến trúc phải có slice regular/irregular."
+        ],
+        [
+          "p",
+          "Task đặc biệt phù hợp luyện scratch: alphabet nhỏ, target ngắn, kiểm exact dễ. Tuy vậy, “ít token” không có nghĩa task dễ; form lạ, biến đổi giữa thân từ và unseen feature combination buộc model tổng quát hóa."
+        ]
+      ]
+    },
+    {
+      "tag": "CONTRACT",
+      "title": "Đừng nhầm ba kiểu tổng quát hóa",
+      "items": [
+        [
+          "table",
+          [
+            [
+              "Split",
+              "Mô hình cần làm gì"
+            ],
+            [
+              "Form-held-out",
+              "Thấy lemma khác form; hoàn thành paradigm"
+            ],
+            [
+              "Lemma-held-out",
+              "Inflect từ gốc chưa có trong train"
+            ],
+            [
+              "Feature-combination-held-out",
+              "Kết hợp tags quen theo cách chưa thấy"
+            ],
+            [
+              "Language-held-out",
+              "Transfer sang ngôn ngữ mới; khó hơn và cần protocol riêng"
+            ]
+          ]
+        ],
+        [
+          "p",
+          "Inflection chấm exact form accuracy, edit distance bổ sung. G2P dùng word error rate (tỷ lệ từ có ít nhất một phone sai) và phone edit error; đừng nhầm WER này với word-edit WER của ASR. Macro theo ngôn ngữ khác micro theo số mẫu. [G]"
+        ],
+        [
+          "box",
+          "Lưu Unicode normalization rõ ràng. Ký tự hiển thị giống nhau có thể là code-point khác; IPA có combining marks. Không dùng normalize làm thay đổi hệ phone gold rồi vô tình được lợi/sai scorer."
+        ],
+        [
+          "p",
+          "Tensor đề xuất: source chars [B,Lx], tags [B,Lf], target chars/phones [B,Ly]. Có BOS/EOS/PAD riêng, mask source/target; teacher forcing chỉ dùng target prefix khi train, inference phải tự decode tới EOS."
+        ],
+        [
+          "small",
+          "Data: [A] inflection 2024; [GD] G2P 2024; [T] tokenization. Kho cũ và oracle server chưa được chạy lại trong review; nếu endpoint không còn hoạt động, mô phỏng oracle cục bộ từ training paradigms."
+        ]
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "tag": "01 / SHARED TASK 2024",
+      "title": "Lấy nhãn nào đáng tiền?",
+      "meta": "Data-efficient inflection · simulation of fieldwork",
+      "io": "Lemma + morphological tags → form. Oracle cho lấy form hoặc kiểm prediction; mỗi truy vấn có thể tạo penalty. [A]",
+      "why": "Mục tiêu không phải hỏi hết rồi train accuracy cao. Hệ thống phải cân bằng sai cuối cùng với chi phí nhờ người bản ngữ cung cấp/đính chính nhãn.",
+      "evidence_table": [
+        [
+          "Tình huống [A]",
+          "Penalty cost"
+        ],
+        [
+          "Retrieve không prediction",
+          "1"
+        ],
+        [
+          "Check prediction đúng",
+          "0"
+        ],
+        [
+          "Check prediction sai, nhận gold",
+          "1"
+        ],
+        [
+          "Không hỏi/check nhưng dự đoán cuối sai",
+          "1"
+        ]
+      ],
+      "left_label": "Official baseline",
+      "left": "Char Transformer; bắt đầu 500 mẫu ngẫu nhiên, rồi dùng confidence chọn pool: 100 ít tự tin để lấy gold và 300 rất tự tin để check. Đây là baseline, không phải winner.",
+      "right_label": "Điểm so sánh",
+      "right": "Random sampling, uncertainty sampling và diversity sampling cần cùng oracle cost, không chỉ cùng số vòng. Correct checks không tốn penalty theo bảng rules. [A]",
+      "lesson": "Uncertainty chỉ phản ánh model hiện tại. Nếu model tự tin sai một lớp biến tố, chỉ hỏi chỗ entropy cao sẽ bỏ lớp đó mãi; coverage theo lemma/tag giúp bổ sung.",
+      "evidence_note": "Penalty dương trong sách là độ lớn chi phí; kho dùng điểm âm cho sự kiện bị phạt. Normalized score = (total forms − penalty)/total forms; cao hơn tốt hơn. Chưa xác nhận winner task này.",
+      "lab_title": "Thực hành: Lấy nhãn nào đáng tiền?",
+      "spec": [
+        [
+          "Data",
+          "Tạo hidden-label pool chỉ từ train; fixed dev/test tuyệt đối không làm oracle."
+        ],
+        [
+          "Model",
+          "Char seq2seq nhỏ; lưu confidence length-normalized để tránh bias từ dài."
+        ],
+        [
+          "Score",
+          "Tách retrieval cost, wrong-check cost, final-unqueried errors."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Random",
+          "Hỏi random một budget cố định; train và đo learning curve theo cost."
+        ],
+        [
+          "A1 · Uncertainty",
+          "Hỏi entropy cao hoặc margin thấp; so random cùng cost thực, cùng seed khởi tạo."
+        ],
+        [
+          "A2 · Diversity",
+          "Phủ tags/paradigm và nhóm edit; chọn batch vừa uncertain vừa khác nhau. Có thể check high-confidence nhưng phải log đúng loại event."
+        ]
+      ],
+      "fail": [
+        "Dùng dev gold làm oracle tạo leakage.",
+        "Đếm API call batch thay cho số form làm cost sai.",
+        "Query nhiều form cùng lemma nhưng không học rule mới."
+      ],
+      "budget": "5 giờ: mô phỏng cục bộ với vài budget 100/300/1000 form; không chạy lại protocol baseline 2,000 epoch chỉ vì README dùng vậy.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    },
+    {
+      "tag": "02 / CORE ARCHITECTURE",
+      "title": "Hard monotonic attention: con trỏ có thứ tự",
+      "meta": "ACL 2017 paper · không phải leaderboard mới",
+      "io": "Lemma chars + feature tags → sequence gồm WRITE(character) và STEP tiến con trỏ input; bỏ STEP để lấy surface form. [H]",
+      "why": "Phần lớn ký tự stem giữ thứ tự. Soft attention phải tự học alignment; hard monotonic ép con trỏ chỉ tiến, giảm không gian tìm kiếm khi dữ liệu ít.",
+      "evidence_table": [
+        [
+          "Thành phần [H]",
+          "Vai trò"
+        ],
+        [
+          "BiLSTM encoder",
+          "Mỗi ký tự có ngữ cảnh cả hai phía"
+        ],
+        [
+          "LSTM decoder + tag embeddings",
+          "Chọn hành động theo form đích"
+        ],
+        [
+          "Monotonic alignment train",
+          "Suy chuỗi hành động supervision"
+        ],
+        [
+          "STEP action",
+          "Tiến con trỏ; không sinh ký tự"
+        ]
+      ],
+      "left_label": "Hard attention",
+      "left": "Decoder đọc encoder state tại vị trí con trỏ, feature embeddings và lịch sử action. Học bằng alignment dẫn xuất; tìm derivation tốt không đồng nhất marginalize mọi derivation.",
+      "right_label": "Soft attention",
+      "right": "Làm đối chứng cùng encoder/decoder size; không kết luận hard tốt chỉ vì dùng ít parameters hoặc schedule khác. Beam không thay thế việc học alignment.",
+      "lesson": "STEP/WRITE không tự động bằng COPY action: COPY là một mở rộng khác. Cơ chế con trỏ giúp locality nhưng không phù hợp biến đổi đảo trật tự lớn.",
+      "evidence_note": "Paper gốc dùng benchmark morphology nhiều ngôn ngữ; review không gán số mới hoặc tuyên bố thắng task 2024. Code cũ DyNet cần port nếu dùng PyTorch. [HC]",
+      "lab_title": "Thực hành: Hard monotonic attention: con trỏ có thứ tự",
+      "spec": [
+        [
+          "Data",
+          "Derive alignment/actions trên train; dev metric trên surface form."
+        ],
+        [
+          "Model",
+          "Char BiLSTM + LSTM decoder; tags được encode riêng."
+        ],
+        [
+          "Loss",
+          "Action CE; illegal actions masked; guard decode length/EOS."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Suffix rule",
+          "LCS/edit template từ train; giữ fallback copy. Slice irregular để biết trần."
+        ],
+        [
+          "A1 · Soft seq2seq",
+          "Attention BiLSTM hoặc Transformer nhỏ; học generate chars toàn bộ."
+        ],
+        [
+          "A2 · Monotonic",
+          "Giữ size/budget, thay decoder action space; kiểm tỷ lệ invalid/unfinished derivation và accuracy form."
+        ]
+      ],
+      "fail": [
+        "Alignment heuristic chọn path không hợp nên action supervision nhiễu.",
+        "Model chỉ copy, đạt cao trên regular nhưng sai irregular.",
+        "Không cho STEP cuối hoặc EOS đúng làm decoder loop."
+      ],
+      "budget": "Đây là một upgrade có giả thuyết rõ: thứ tự alignment. Nếu lỗi chính là thiếu kiến thức irregular, constraint monotonic tự nó không tạo thêm dữ liệu.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/03_sig_hard.png",
+      "caption": "Hình gốc: [H], Figure 1, trang PDF 3: mạng hard-attention với con trỏ.",
+      "maxh": 150
+    },
+    {
+      "tag": "03 / SHARED TASK 2020",
+      "title": "G2P: khi COPY không còn là lời giải",
+      "meta": "G2P 2020 ranking · nối sang data 2024",
+      "io": "Word graphemes → IPA phone sequence. WER = % word có phone sequence sai; PER theo scorer edit-normalized. 2020 gồm 15 ngôn ngữ. [G]",
+      "why": "Inflection có alphabet input/output chồng lấp, G2P thì phần lớn tách biệt. Edit transducer cần SUBSTITUTE, không chỉ COPY/DELETE/INSERT.",
+      "evidence_table": [
+        [
+          "Best team submission [G]",
+          "Macro WER / PER (%)"
+        ],
+        [
+          "IMS",
+          "13.81 / 2.76"
+        ],
+        [
+          "CLUZH",
+          "14.13 / 2.82"
+        ],
+        [
+          "DeepSPIN-3",
+          "14.15 / 2.92"
+        ],
+        [
+          "LSTM baseline",
+          "16.84 / 3.99"
+        ]
+      ],
+      "left_label": "CLUZH",
+      "left": "Neural edit transducer học imitation learning; weighted finite-state expert cho cost-to-go, thêm substitution khi alphabet khác nhau; ensemble. Hạng 2 theo WER. [C]",
+      "right_label": "DeepSPIN",
+      "right": "RNN/Transformer multilingual với sparse attention/loss (entmax/sparsemax), khuyến khích alignment cục bộ nhưng vẫn gradient-based. Không phải winner WER. [D]",
+      "lesson": "Không đọc “LSTM vs Transformer” tách khỏi alignment, language sharing và tuning. PER thấp có thể vẫn WER cao nếu mỗi từ chỉ sai một phone.",
+      "evidence_note": "Ranking là 2020. Kho 2024 công bố task/data khác, có IPA augmentation; không chuyển nguyên số 2020 sang 2024. Không có winner 2024 được chốt ở đây. [GD]",
+      "lab_title": "Thực hành: G2P: khi COPY không còn là lời giải",
+      "spec": [
+        [
+          "Data",
+          "Grapheme vocab và phone vocab riêng, giữ tokenizer phone theo scorer."
+        ],
+        [
+          "Model",
+          "Char/phone seq2seq; language ID cho multilingual."
+        ],
+        [
+          "Loss",
+          "CE hoặc action imitation loss nếu port expert; evaluate WER/PER."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Dictionary/rules",
+          "Exact word lookup chỉ từ train, fallback grapheme-phone mapping."
+        ],
+        [
+          "A1 · Neural",
+          "BiLSTM-attention scratch; measure theo length, unseen grapheme và language."
+        ],
+        [
+          "A2 · Alignment bias",
+          "Thử monotonic/substitution transducer hoặc sparse attention; cùng compute. Beam chỉ tune sau khi xem n-best recall."
+        ]
+      ],
+      "fail": [
+        "IPA combining marks tách sai thành phone độc lập.",
+        "OOV alphabet hoặc normalization train/test lệch.",
+        "Joint model bị ngôn ngữ lớn chi phối; macro che per-language collapse."
+      ],
+      "budget": "Một ngôn ngữ trước, multilingual sau nếu dữ liệu cho phép. Có thể áp dụng cho romanization/khôi phục chuỗi, nhưng phải kiểm target contract thay vì xem mọi task là translation.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": "figures/03_sig_edit.png",
+      "caption": "Hình gốc: [C], Figure 2, trang PDF 2: stochastic edit distance dùng cho expert policy.",
+      "maxh": 115
+    },
+    {
+      "tag": "04 / SHARED TASK + PAPER",
+      "title": "Tokenizer đẹp chưa chắc LM học tốt",
+      "meta": "Tokenization 2024 · Team Ryu và Sorani Kurdish",
+      "io": "Train tokenizer → pretrain small LM → fine-tune Word–Definition, Word–Word, Word–Morphology. Track MT bị gạch khỏi README 2024. [T]",
+      "why": "Tách sát morpheme có vẻ tốt về ngôn ngữ học, nhưng sequence length, frequency và embedding budget cũng đổi. Cần chấm downstream, không chỉ boundary F1.",
+      "evidence_table": [
+        [
+          "So sánh",
+          "Giữ công bằng"
+        ],
+        [
+          "BPE / Unigram / morphology-aware",
+          "Cùng corpus, cùng vocab budget nếu có thể"
+        ],
+        [
+          "Joint script vs single script",
+          "Kiểm lượng dữ liệu lặp từ transliteration"
+        ],
+        [
+          "LM metric",
+          "Không so raw token perplexity giữa vocab khác nhau"
+        ]
+      ],
+      "left_label": "Team Ryu",
+      "left": "Preprint mô tả nhiều tokenizer, neural morphological segmentation và đánh giá small LM; là system report để học thiết kế, không có ranking chung đã xác nhận. [R]",
+      "right_label": "Sorani Kurdish",
+      "right": "Paper so single/joint Perso-Arabic và Latin script, vocab size và morphological segmentation. Kết quả về segmentation không tự chứng minh gain ở mọi downstream LM. [K]",
+      "lesson": "Vocab lớn tăng parameters embedding; token ít hơn tăng context theo số chữ. Vì vậy “cùng layers/hidden” vẫn có thể khác compute/capacity.",
+      "evidence_note": "Không đồng nhất morphological segmentation với subword compression. Kết luận giới hạn ở corpus/script/protocol đã đọc; không lấy BPE làm luôn thắng hoặc luôn thua.",
+      "lab_title": "Thực hành: Tokenizer đẹp chưa chắc LM học tốt",
+      "spec": [
+        [
+          "Data",
+          "Tokenizer fit train only; freeze trước dev/test; OOV character audit."
+        ],
+        [
+          "Model",
+          "Cùng encoder random init; log embedding params và tokens/word."
+        ],
+        [
+          "Loss",
+          "LM CE; downstream loss theo task, so byte/character-normalized NLL khi cần."
+        ]
+      ],
+      "steps": [
+        [
+          "A0 · Character",
+          "Vocab ký tự; downstream nhỏ làm mốc chịu OOV tốt."
+        ],
+        [
+          "A1 · BPE/Unigram",
+          "So ở ít nhất hai vocab sizes; report length, throughput và task accuracy."
+        ],
+        [
+          "A2 · Morphology-aware",
+          "Add boundary constraints hoặc token dropout; kiểm gain ngoài training lexicon và same-compute setting."
+        ]
+      ],
+      "fail": [
+        "Test corpus lọt vào tokenizer training.",
+        "Model short-sequence có lợi speed nhưng mất phân giải morphology.",
+        "So perplexity/token khác alphabet rồi kết luận model tốt hơn."
+      ],
+      "budget": "Bài thi 5 giờ: chọn tokenizer bằng dữ liệu và latency đo được. Chỉ làm tokenizer mới khi lỗi UNK/fragmentation có bằng chứng; đừng thay vì hình minh họa đẹp.",
+      "note": "Chọn checkpoint bằng validation; test chỉ dùng một lần cho báo cáo cuối. Ghi seed, số tham số, thời gian thực đo và cấu hình GPU.",
+      "figure": null,
+      "caption": "",
+      "maxh": 150
+    }
+  ],
+  "extra": [
+    {
+      "tag": "DATA AUDIT",
+      "title": "Đôi khi lỗi nằm ở gold, không ở attention",
+      "items": [
+        [
+          "p",
+          "Ye Olde French 2024 kiểm lại dữ liệu inflection và phát hiện Old/Middle French lẫn trong các split dùng như French hiện đại; tác giả tái chạy baseline với dữ liệu làm sạch. Một form hợp lệ cũng có thể bị chấm sai nếu gold chỉ giữ một biến thể. [F]"
+        ],
+        [
+          "table",
+          [
+            [
+              "Audit",
+              "Ý nghĩa"
+            ],
+            [
+              "Lemma thuộc giai đoạn/ngôn ngữ nào?",
+              "Phân biệt extraction noise với irregular morphology"
+            ],
+            [
+              "Gold có free variants không?",
+              "Exact match không bao trọn tính đúng ngôn ngữ"
+            ],
+            [
+              "Split theo lemma hay form?",
+              "Biết model đang nhớ paradigm hay học rule"
+            ],
+            [
+              "Tag schema có đồng nhất?",
+              "Một form sai tags không được sửa bằng Unicode cleanup"
+            ]
+          ]
+        ],
+        [
+          "box",
+          "Không tự xóa mẫu test vì nghi gold sai. Dùng taxonomy lỗi và báo cáo score gốc trước, audit riêng sau. Trong Olympic, train label audit ưu tiên lỗi systematic; không “clean” bằng cảm giác từ vài ví dụ."
+        ],
+        [
+          "p",
+          "Lộ trình ôn: suffix baseline → char soft attention → monotonic/edit actions → active-learning simulation. Mỗi upgrade cần một counterexample: irregular stem, insertion giữa từ, feature combination mới, alphabet mới."
+        ],
+        [
+          "small",
+          "Checklist submission: đúng cột lemma/tags/prediction, đúng thứ tự mẫu, normalization thống nhất, không dùng teacher-forced accuracy làm điểm inference. Tất cả A0–A2 trong sách là đề xuất chưa chạy."
+        ]
+      ]
+    }
+  ]
+}

@@ -72,5 +72,14 @@
     "pdf": "02_BEA_NLP_Review_VI.pdf",
     "track": "NLP",
     "pages": 14
+  },
+  {
+    "slug": "sigmorphon",
+    "label": "SIGMORPHON",
+    "title": "SIGMORPHON · String Transduction",
+    "topics": 4,
+    "pdf": "03_SIGMORPHON_NLP_Review_VI.pdf",
+    "track": "NLP",
+    "pages": 14
   }
 ]
